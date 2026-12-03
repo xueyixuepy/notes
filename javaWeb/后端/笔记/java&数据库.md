@@ -144,6 +144,11 @@
   spring.datasource.username=root
   spring.datasource.password=123456
   ```
+  ```
+  #配置mybatis的日志输出，检索和返回会在控制台生成了
+  mybatis.configuration.log-impl=org.apache.ibatis.logging.stdout.StdOutImpl
+
+  ```
 
 ### 3.操作数据库
 - 在类上使用@Mapper注解
@@ -172,5 +177,59 @@
 		
 	}
   ```
-  然后就可以使用了
-  
+  然后就可以使用了，在**测试**用例中
+
+ ### 4.数据库连接池
+- 作用
+  管理数据库连接
+  允许程序重复使用一个数据库连接
+  释放长时间未使用的数据库连接
+- 常用有两类
+  一是SpringBoot默认的Hikari
+  二是阿里的Druid
+- 可以把连接池切换为阿里的
+
+### 5.增删改查
+- 删
+  ```java
+  @Delete("delete from user where id = #{id}")
+  public void deleteById(Integer id);
+  ```
+  >#{}占位符,可以传参,同时是预编译形式
+  >**单个参数**可以这样
+  ![alt text](image-14.png)
+- 增
+  ```java
+  @Insert("INSERT INTO user(username,password,name,age) values  (#{username},#{password},#{name},#{age})")
+  public void insert(User user);
+  ```
+  >直接用类型注入,键赋值,没有的则是null
+  >id会自增
+  ```java
+  @Test 
+	public void testInsert(){
+		User user = new User(null,"gaoyuanyuan","666888","高圆圆",18);
+		userMapper.insert(user);
+	}
+  ```
+  测试里这样写
+- 更新
+  @Update
+  同理
+- 查
+  ```java
+  @Select("SELECT * FROM user WHERE username = #{username} AND password = #{password}")
+  public List<User> selectByUAP(@Param("username") String username,@Param("password") String password);
+  }
+  ```
+  ```java
+  @Test 
+	public void testFindAllByUsernameAndPasssword(){
+		List<User> userList = userMapper.selectByUAP("lvbu","123456");
+		System.out.print(userList);
+	}
+  ```
+  测试用例
+
+>如果不使用类的方法要使用多个参数,不能直接取名对应,没法识别,是按顺序注入
+>要使用@Param("")注解来给形参取个注入名
