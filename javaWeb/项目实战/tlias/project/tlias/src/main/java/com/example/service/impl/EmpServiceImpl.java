@@ -1,0 +1,69 @@
+package com.example.service.impl;
+
+
+import java.time.LocalDate;
+import java.util.Arrays;
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+
+import org.springframework.stereotype.Service;
+
+import com.example.mapper.EmpMapper;
+import com.example.pojo.Emp;
+import com.example.pojo.EmpQueryParam;
+import com.example.pojo.PageResult;
+import com.example.service.EmpService;
+
+import lombok.extern.slf4j.Slf4j;
+
+import com.github.pagehelper.Page;
+import com.github.pagehelper.PageHelper;
+
+@Slf4j
+@Service
+public class EmpServiceImpl implements EmpService {
+
+  @Autowired
+  private EmpMapper empMapper;
+  
+  // @Override
+  // public PageResult<Emp> page(Integer page ,Integer pageSize,String name,Integer gender,LocalDate begin, LocalDate end){
+  //   //不使用PageHelper的原始做法
+  //   // List<Emp> list = empMapper.pageList((page-1)*pageSize, pageSize);
+  //   // Long count = empMapper.count();
+  //   // PageResult<Emp> pageResult = new  PageResult<>(count,list);
+  //   PageHelper.startPage(page,pageSize);
+  //   //List<Emp> list = empMapper.list();
+  //   List<Emp> list = empMapper.conList(name,gender,begin,end);
+  //   Page<Emp> pageList = (Page<Emp>) list;
+  //   PageResult<Emp> pageResult = new  PageResult<>(pageList.getTotal(),pageList.getResult());
+
+  //   pageList.close();
+  //   return pageResult;
+  // } 
+
+  @Override
+  public PageResult<Emp> page(EmpQueryParam empQueryParam){
+    PageHelper.startPage(empQueryParam.getPage(),empQueryParam.getPageSize());
+    List<Emp> list = empMapper.conList(empQueryParam);
+    Page<Emp> pageList = (Page<Emp>) list;
+    PageResult<Emp> pageResult = new  PageResult<>(pageList.getTotal(),pageList.getResult());
+
+    pageList.close();
+    return pageResult;
+
+  }
+
+  @Override
+  public void deleteByIds(String ids){
+    List<Integer> list = Arrays.stream(ids.split(","))
+            .map(Integer::parseInt)
+            .toList();
+    for(int i = 0;i<list.size();i++){
+      empMapper.deleteById(list.get(i));
+    }
+
+  }
+
+}

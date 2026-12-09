@@ -27,6 +27,8 @@ spring-boot-starter-test：包含了单元测试所需要的常见依赖。
   贴在类上，Spring 识别后会将该类注册为 Web 控制器，自动负责接收 HTTP 请求、把方法返回值转为响应数据。
 - `@RequestMapping("/hello")`：
   贴在方法上，告诉 Spring「路径为 `/hello` 的请求，由这个方法来处理」，建立 URL 和业务方法的映射关系。
+  >@RequestMapping(value = "/request",method = RequestMethod.GET)->请求方式必须是GET,也就是url地址访问;等价于GetMapping("/request")
+  >也有DeleteMapping,PostMapping
   **路径不能重复**
 - `@GetMapping` :
   是 `@RequestMapping` 的**派生简化注解**，专门用来限定「只接收 GET 方式的请求」；而 `@RequestMapping` 不指定请求方式时，默认支持 GET、POST、PUT、DELETE 等所有 HTTP 请求方法。
@@ -45,7 +47,7 @@ spring-boot-starter-test：包含了单元测试所需要的常见依赖。
 - 获取请求数据
   使用方法
   ```java
-  @RequestMapping(/request)
+  @RequestMapping("/request")
   public String request(HttpServletRequest request){
 
     ...
@@ -53,6 +55,8 @@ spring-boot-starter-test：包含了单元测试所需要的常见依赖。
   ```
   调用HttpServletRequest类的方法就好了
   ```@RequestMapping(/request)```表示访问路径/request的都会交给该方法处理
+
+
 ### 2.响应数据格式
 ![alt text](image-9.png)
 - 响应行
@@ -66,7 +70,7 @@ spring-boot-starter-test：包含了单元测试所需要的常见依赖。
   - 法一 
     使用方法
     ```java
-    @RequestMapping(/response)
+    @RequestMapping("/response")
     public void response(HttpServletResponse response){
 
       ...
@@ -76,7 +80,7 @@ spring-boot-starter-test：包含了单元测试所需要的常见依赖。
   - 法二
     使用方法
     ```java
-    @RequestMapping(/response)
+    @RequestMapping("/response")
     public ResponseEntity<String> response(){
       return ResponseEntity.status().header().body();
     }
@@ -201,7 +205,7 @@ spring-boot-starter-test：包含了单元测试所需要的常见依赖。
     - 对象创建完成后，这个变量就不能再指向其他对象，也不能被重新赋值。
   因此,另外两种方法不能使用final,因为属性注入和set方法都是在对象创建完成后再执行的
   >对于该方法,如果当前类中只存在一个构造函数,@AutoWired可以省略
-- set方法注入
+- set方法注入(方法名字任取)
   ```java
   @RestController
   public class UserController(){

@@ -68,7 +68,7 @@
   >SELECT Title + '(' + Country + ')' AS Movie FROM Movies;
 
   >函数RTRIM(),作用是除去值的右边的所有括号,在字段拼接中常用
- 
+
   >除了||也可能是+,大概
 ## 7.列之间计算
 - 使用+,-,*,/,%
@@ -287,7 +287,7 @@ SELECT 列1, 列2 FROM 表B WHERE 条件2;
     直接在(NOT) NULL 后面写PRIMARY KEY
     ```
     列名 类型 ((NOT) NULL) (PRIMARY KEY)
-    ``` 
+    ```
   - 给表的列添加主键约束
     ALTER TABLE 表名
     ADD CONSTRAINT PRIMARY KEY (列名);

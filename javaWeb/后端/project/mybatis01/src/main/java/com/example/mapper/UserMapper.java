@@ -10,7 +10,8 @@ import com.example.pojo.User;
 @Mapper 
 public interface UserMapper {
 
-  @Select("SELECT * FROM user")
+  // @Select("SELECT * FROM user")
+  // public List<User> findAll();
   public List<User> findAll();
 
   @Delete("delete from user where id = #{id}")

@@ -233,3 +233,91 @@
 
 >如果不使用类的方法要使用多个参数,不能直接取名对应,没法识别,是按顺序注入
 >要使用@Param("")注解来给形参取个注入名
+### 6.XML注解定义SQL语句
+- 可以使用XML配置SQL语句
+- 位置要放在Resource下，XML文件要放在和需要用到的java同包名下，文件名也要一致
+  id名和方法名一致，返回类型也要指定
+  示例
+  ![alt text](image-17.png)
+- xml基本格式
+  ```xml
+  <?xml version="1.0" encoding="UTF-8" ?>
+  <!DOCTYPE mapper
+    PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+    "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+  <mapper namespace="">
+    <select id="" resultType="">
+
+    </select>
+  </mapper>
+  ```
+  namespace和类的完全限定名一致
+  id和方法名一致,
+  resultType表示返回的单条行的封装类型，如果用自己的类，也要是完全限定名
+  >鼠标放在类上,右键,有复制完全限定名的选项
+- XML和注解方式二选一，不能同时用
+- 指定XML存放位置
+  在application.properties中新增条目
+  ```
+  #指定XML映射配置文件的位置
+  mybatis.mapper-locations=classpath:mapper/*.xml
+  ```
+  这样写,则XML存进resources\mapper下就可以了
+  mapper也可以是其他的
+## springBoot的配置文件
+### 1.有三种
+  properties、yaml、yml类型
+### 2.properties
+  - 固定为application.properties
+  - 在resources下
+    key=value的形式
+    比如配置数据库连接
+    ```
+    spring.datasource.url=jdbc:mysql://localhost:3306/jdbc01
+    spring.datasource.driver-class-name=com.mysql.cj.jdbc.Driver
+    spring.datasource.username=root
+    spring.datasource.password=123456
+    ```
+  - 缺点:
+    层次结构不清晰,url,driver之类的同属一个父级,但要分开写
+### 3.yaml和yml
+  - 格式都一样,一般用yml
+  - key:value的形式
+    示例
+    ```yml
+    spring:
+      datasource:
+        driver-class-name: com.mysql.cj.jdbc.Driver
+        url:jdbc:jdbc: mysql://localhost:3306/jdbc01
+        username: root
+        password: 123456
+    ```
+    **数值前面要有空格作为分隔符**
+    用空格缩进表示层级关系,空格数不重要,但是同级要对齐
+    `#`是注释符
+    如何定义数组、集合等
+    ```yml
+    list:
+      - l1
+      - l2
+      - l3
+    ```
+    >在yml格式的配置文件中，如果配置项的值是以0开头的，值需要使用''引起来（不只是0引起来），因为以0开头在yml中表示8进制的数据。
+  - 层次清晰
+  - 示例
+    原转yml格式
+    ```yml
+    spring:
+      application:
+        name: mybatis01
+      #数据库的连接信息
+      datasource:
+        url: jdbc:mysql://localhost:3306/jdbc01
+        driver-class-name: com.mysql.cj.jdbc.Driver
+        username: root
+        password: 123456
+      #Mybatis的相关配置
+      mybatis:
+        configuration:
+          log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+    ```
