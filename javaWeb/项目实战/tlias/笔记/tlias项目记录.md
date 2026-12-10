@@ -450,6 +450,70 @@ SELECT ... FROM ... LIMIT (页-1)*页面记录数,页面记录数
       ```
       >注意,where不要大写
       >ORDER BY语句要在WHERE语句之后
+## 批量插入
+### 对于每一个表，应当为其准备不同的Mapper
+这里要对每一个员工，插入他的一条或多条工作经历
+### 基于xml配置文件
+- 往表中插入多行数据
+  INSERT INTO 表名(字段1,字段2,...) VALUES(...,...,...),(...,...,...),(...,...,...)
+- 不使用for语句循环调用一个插入SQL,而是用动态拼接的方法 
+- foreach标签
+  实现动态拼接
+  使用标签<foreach collection="List集合名" item="自己取遍历的变量名" separator="," ></foreach>
+  1. collection:集合名称
+  2. item: 集合遍历出来的元素/项
+  3. separator:每一次遍历使用的分隔符
+  4. open:遍历开始前拼接的片段
+  5. close: 遍历结束后拼接的片段
+  示例
+  ```xml
+  <insert id="addExpr">
+    INSERT INTO emp_expr
+    (emp_id,begin,end,company,job) 
+    VALUES 
+    <foreach collection="exprList" item = "expr" separator=",">
+    (#{expr.empId},#{expr.begin},#{expr.end},#{expr.company},#{expr.job})
+    </foreach>
+  </insert>
+  ```
+### 主键返回
+- 原因
+  当前是不指定id插入员工,也就是先插入表中才知道员工id,但是后续插入员工经历要用到员工id
+- 使用注解@Options(useGeneratedKeys = true,keyProperty = "")
+  示例:
+  ```java
+  @Options(useGeneratedKeys = true,keyProperty = "id")
+  @Insert("INSERT INTO emp(username ,password ,name,gender ,phone,job,salary ,image,entry_date ,dept_id,create_time ,update_time)  VALUES(#{username},#{password},#{name},#{gender},#{phone},#{job},#{salary},#{image},#{entryDate},#{deptId},#{createTime},#{updateTime})")
+  public void addEmp(Emp emp);
+  ```
+  useGeneratedKeys为true表示启用主键返回
+  keyProperty表示把返回的主键封装到传来的参数的哪里
+  类里收到主键后,再用一个流来给每个经历加上id
+## Spring的事务管理
+- 作用在service层
+  因为该层会涉及多条SQL语句调用
+  可以加在方法,类,接口上(一般加在方法上)
+- 使用注解`@Transactional`
+  然后方法执行前自动开启事务,执行完毕则提交,失败就回滚
+- 回滚规则
+  - 默认是运行时的异常才会回滚
+    如果出现其它异常,则可能事务控制会失效
+  - 指定异常
+    `@Transactional(rollbackFor = {})`
+    填入异常数组
+    想要所有异常都回滚,则使用Exception.class就好:`@Transactional(rollbackFor = {Exception.class})`
+- 事务传递
+  当一个方法被其它方法调用时,有多种选择
+  由propagation字段决定,`@Transactional(propagation = )`
+  默认是`Propagation.REQUIRED`,表示该方法需要事务,被调用时如果没有事务,则启动新事务,如果原来就在一个事务中,就加入原来的事务
+  其它如表:
+  ![alt text](image-1.png)
+  - REQUIRES_NEW的用处
+    假如需要把日志上传到数据库中
+    无论代码报不报错,都应当有日志
+    若是使用默认选项,则报错之后,日志的插入到数据库的操作也一样会回滚
+    这是就需要REQUIRES_NEW,把日志插入语句放入一个新日志中,它的事务完成,不会被外层事务回滚
+
 ## 根据ids删除员工
 ### 前端传来的数据
 - 方式

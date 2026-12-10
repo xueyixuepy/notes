@@ -16,4 +16,6 @@ public interface EmpService {
   public PageResult<Emp> page(EmpQueryParam empQueryParam);
   
   public void deleteByIds(String ids);
+
+  public void add(Emp emp);
 }

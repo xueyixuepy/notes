@@ -2,17 +2,23 @@ package com.example.service.impl;
 
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.Arrays;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
 
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
+import com.example.mapper.EmpExperMapper;
 import com.example.mapper.EmpMapper;
 import com.example.pojo.Emp;
+import com.example.pojo.EmpExpr;
+import com.example.pojo.EmpLog;
 import com.example.pojo.EmpQueryParam;
 import com.example.pojo.PageResult;
+import com.example.service.EmpLogService;
 import com.example.service.EmpService;
 
 import lombok.extern.slf4j.Slf4j;
@@ -27,6 +33,11 @@ public class EmpServiceImpl implements EmpService {
   @Autowired
   private EmpMapper empMapper;
   
+  @Autowired 
+  private EmpExperMapper empExperMapper;
+
+  @Autowired
+  private EmpLogService empLogService;
   // @Override
   // public PageResult<Emp> page(Integer page ,Integer pageSize,String name,Integer gender,LocalDate begin, LocalDate end){
   //   //不使用PageHelper的原始做法
@@ -62,8 +73,39 @@ public class EmpServiceImpl implements EmpService {
             .toList();
     for(int i = 0;i<list.size();i++){
       empMapper.deleteById(list.get(i));
+      empMapper.deleteExprById(list.get(i));
     }
 
+  }
+
+  @Transactional
+  @Override
+  public void add(Emp emp){
+    try{
+      emp.setCreateTime(LocalDateTime.now());
+      emp.setUpdateTime(LocalDateTime.now());
+      List<EmpExpr> exprList = emp.getExprList();
+      empMapper.addEmp(emp);
+
+      //Integer empId = empMapper.getEmpId(emp.getUsername());
+      // for(EmpExpr empExpr:exprList){
+      //   empExpr.setEmpId(empId);
+      //   log.info("{}",empExpr);
+      //   //empMapper.addExpr(empExpr);
+      // }
+
+      if(exprList.size()!=0){
+        exprList.forEach(expr->{
+          expr.setEmpId(emp.getId());
+        });
+      }
+      empExperMapper.addExpr(exprList);
+      //empMapper.addEmpExpr(emp.getExprList());
+    }
+    finally{
+      EmpLog empLog = new EmpLog(null,LocalDateTime.now(),"新增员工" + emp);
+      empLogService.insertLog(empLog);
+    }
   }
 
 }

@@ -1,11 +1,14 @@
 package com.example.mapper;
 
 import org.apache.ibatis.annotations.Delete;
+import org.apache.ibatis.annotations.Insert;
 import org.apache.ibatis.annotations.Mapper;
+import org.apache.ibatis.annotations.Options;
 import org.apache.ibatis.annotations.Select;
 
 
 import com.example.pojo.Emp;
+import com.example.pojo.EmpExpr;
 import com.example.pojo.EmpQueryParam;
 
 import java.time.LocalDate;
@@ -36,4 +39,17 @@ public interface EmpMapper {
 
   @Delete("Delete FROM emp WHERE id = #{id} ")
   public void deleteById(Integer id);
+
+  @Delete("Delete FROM emp_expr WHERE emp_id = #{id}")
+  public void deleteExprById(Integer id);
+
+  @Options(useGeneratedKeys = true,keyProperty = "id")
+  @Insert("INSERT INTO emp(username ,password ,name,gender ,phone,job,salary ,image,entry_date ,dept_id,create_time ,update_time)  VALUES(#{username},#{password},#{name},#{gender},#{phone},#{job},#{salary},#{image},#{entryDate},#{deptId},#{createTime},#{updateTime})")
+  public void addEmp(Emp emp);
+
+  // @Insert("INSERT INTO emp_expr(emp_id,begin,end,company,job) VALUES (#{empId},#{begin},#{end},#{company},#{job})")
+  // public void addExpr(EmpExpr empExpr);
+
+  // @Select("SELECT id FROM emp WHERE username = #{username}")
+  // public Integer getEmpId(String username);
 }

@@ -5,6 +5,7 @@ import lombok.Data;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 
+import java.util.List;
 
 @Data
 public class Emp {
@@ -24,4 +25,5 @@ public class Emp {
 
     //新增
     private String deptName;
+    private List<EmpExpr> exprList;
 }
