@@ -513,6 +513,58 @@ SELECT ... FROM ... LIMIT (页-1)*页面记录数,页面记录数
     无论代码报不报错,都应当有日志
     若是使用默认选项,则报错之后,日志的插入到数据库的操作也一样会回滚
     这是就需要REQUIRES_NEW,把日志插入语句放入一个新日志中,它的事务完成,不会被外层事务回滚
+## 文件上传
+### 前端要求
+- 示例
+  ```html
+  <form action="/upload" method="post" enctype="multipart/form-data">
+      姓名: <input type="text" name="name"><br>
+      年龄: <input type="text" name="age"><br>
+      头像: <input type="file" name="file"><br>
+      <input type="submit" value="提交">
+  </form>
+  ```
+- 提交方式要是post
+- 表单enctype要是"multipart/form-data"
+- 输入方式是file
+### 后端接收
+- 表单包括
+  姓名,年龄,头像
+- 示例
+  ```java
+  @PostMapping("/upload")
+  public Result upload(String name,Integer age,MultipartFile file) throws IOException{
+
+    //获取原始文件名
+    String originFilename = file.getOriginalFilename();
+    
+    //获取新的文件名
+    //用随机UUID+原始文件后缀
+    //UUID转换之后是一个32位的字符串
+    //获取后缀是将原名按最后一个.分割。substring(index)从下标 `index` 开始，一直截取到字符串末尾。
+    String extension = originFilename.substring(originFilename.lastIndexOf('.'));
+    String newFileName = UUID.randomUUID().toString() + extension;
+
+    //存储文件，transferTo会报IOException异常，直接抛出就好
+    file.transferTo(new File("D:\\notes\\notes\\javaWeb\\项目实战\\tlias\\project\\tlias\\images\\" +newFileName));
+    log.info("{}",newFileName);
+
+    return Result.success();
+  }
+  ```
+  >路径最后应当有分割符,不然会和文件名拼接跑到上级去
+  >默认可以上传的单个文件大小是1MB
+- 修改可上传文件大小
+  在SpringBoot的配置里修改
+  ```yml
+  spring: 
+    servlet:
+      multipart:
+        #最大单个文件大小
+        max-file-size: 10MB
+        #最大请求大小（包括所有文件和表单数据）
+        max-request-size: 100MB
+  ```
 
 ## 根据ids删除员工
 ### 前端传来的数据
