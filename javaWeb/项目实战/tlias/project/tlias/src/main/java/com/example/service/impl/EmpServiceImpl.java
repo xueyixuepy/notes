@@ -3,6 +3,7 @@ package com.example.service.impl;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
@@ -66,15 +67,14 @@ public class EmpServiceImpl implements EmpService {
 
   }
 
+  @Transactional
   @Override
   public void deleteByIds(String ids){
     List<Integer> list = Arrays.stream(ids.split(","))
             .map(Integer::parseInt)
             .toList();
-    for(int i = 0;i<list.size();i++){
-      empMapper.deleteById(list.get(i));
-      empMapper.deleteExprById(list.get(i));
-    }
+    empExperMapper.deleteByEmpIds(list);
+    empMapper.deleteByIds(list);
 
   }
 
@@ -98,14 +98,44 @@ public class EmpServiceImpl implements EmpService {
         exprList.forEach(expr->{
           expr.setEmpId(emp.getId());
         });
+        empExperMapper.addExpr(exprList);
       }
-      empExperMapper.addExpr(exprList);
+
       //empMapper.addEmpExpr(emp.getExprList());
     }
     finally{
       EmpLog empLog = new EmpLog(null,LocalDateTime.now(),"新增员工" + emp);
       empLogService.insertLog(empLog);
     }
+  }
+
+
+  @Override
+  public Emp getEmpInfoById(Integer id){
+    return empMapper.getEmpInfoById(id);
+
+  }
+
+  @Override
+  public void update(Emp emp){
+
+    //修改员工基本信息
+    empMapper.updateById(emp);
+
+
+    //删去员工工作经历,然后再加回去
+    List<Integer> ids = new ArrayList<>();
+    ids.add(emp.getId());
+    empExperMapper.deleteByEmpIds(ids);
+
+    List<EmpExpr> exprList = emp.getExprList();
+    if(exprList.size()!=0){
+      exprList.stream().forEach((expr)->{
+        expr.setEmpId(emp.getId());
+      });
+      empExperMapper.addExpr(emp.getExprList());
+    }
+
   }
 
 }

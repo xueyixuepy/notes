@@ -18,4 +18,8 @@ public interface EmpService {
   public void deleteByIds(String ids);
 
   public void add(Emp emp);
+
+  public Emp getEmpInfoById(Integer id);
+
+  public void update(Emp emp);
 }

@@ -5,7 +5,7 @@ import org.apache.ibatis.annotations.Insert;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Options;
 import org.apache.ibatis.annotations.Select;
-
+import org.apache.ibatis.annotations.Update;
 
 import com.example.pojo.Emp;
 import com.example.pojo.EmpExpr;
@@ -40,8 +40,8 @@ public interface EmpMapper {
   @Delete("Delete FROM emp WHERE id = #{id} ")
   public void deleteById(Integer id);
 
-  @Delete("Delete FROM emp_expr WHERE emp_id = #{id}")
-  public void deleteExprById(Integer id);
+  // @Delete("Delete FROM emp_expr WHERE emp_id = #{id}")
+  // public void deleteExprById(Integer id);
 
   @Options(useGeneratedKeys = true,keyProperty = "id")
   @Insert("INSERT INTO emp(username ,password ,name,gender ,phone,job,salary ,image,entry_date ,dept_id,create_time ,update_time)  VALUES(#{username},#{password},#{name},#{gender},#{phone},#{job},#{salary},#{image},#{entryDate},#{deptId},#{createTime},#{updateTime})")
@@ -52,4 +52,13 @@ public interface EmpMapper {
 
   // @Select("SELECT id FROM emp WHERE username = #{username}")
   // public Integer getEmpId(String username);
+
+  public void deleteByIds(List<Integer> ids);
+
+  //查询回显
+  public Emp getEmpInfoById(Integer id); 
+
+  //更新基本信息
+  //@Update("UPDATE emp SET username = #{username},password=#{password},name=#{name},gender=#{gender},phone=#{phone},job=#{job},salary=#{salary},image=#{image},entry_date=#{entryDate},dept_id=#{deptId},update_time=#{updateTime} WHERE id =#{id}")
+  public void updateById(Emp emp);
 }

@@ -1,9 +1,11 @@
+# 概述
 ## 说明
 只记录新东西
 ## 项目框架
 - springBoot框架
 - maven包管理
 - 三层解耦合
+# 部门管理
 ## 开始时
 ### 要导入两依赖
 ```xml
@@ -183,7 +185,7 @@ tlias,里面是部门管理信息
   - 点击编辑按钮时查询到部门名称并显示出来
   - 修改名称并提交
 #### 根据id查询部门
-- 获取路径参数
+- **获取路径参数**
   - 可以在GetMapping里显式指定路径"/depts/{id}"
     - 但是用大括号括起来
     - 这样请求发送的如http://xxx/depts/1,其中的1就被接收了
@@ -298,6 +300,7 @@ tlias,里面是部门管理信息
 		</encoder>
 	</appender>
   ```
+# 员工管理
 ## 分页查询
 ### mySQL语法
 SELECT ...... FROM ...... LIMIT 索引,几条
@@ -566,15 +569,429 @@ SELECT ... FROM ... LIMIT (页-1)*页面记录数,页面记录数
         max-request-size: 100MB
   ```
 
+## 云存储
+### 阿里云
+- 购买一个OSS服务
+- 创建Bucket
+- 准备AccessKey并配置环境变量
+  AccessKey ID	："OSS_ACCESS_KEY_ID"
+  AccessKey Secret  ："OSS_ACCESS_KEY_SECRET"
+- 安装依赖
+  OSS Java SDK V1
+  ```xml
+  <dependency>
+    <groupId>com.aliyun.oss</groupId>
+    <artifactId>aliyun-sdk-oss</artifactId>
+    <version>3.18.4</version>
+  </dependency>
+  ```  
+  因为使用的是Java 9及以上版本(JDK17),所以需要额外安装依赖
+  ```xml
+  <dependency>
+    <groupId>javax.xml.bind</groupId>
+    <artifactId>jaxb-api</artifactId>
+    <version>2.3.1</version>
+  </dependency>
+  <dependency>
+      <groupId>javax.activation</groupId>
+      <artifactId>activation</artifactId>
+      <version>1.1.1</version>
+  </dependency>
+  <!-- no more than 2.3.3-->
+  <dependency>
+      <groupId>org.glassfish.jaxb</groupId>
+      <artifactId>jaxb-runtime</artifactId>
+      <version>2.3.3</version>
+  </dependency>
+  ```
+### 文件上传
+- 示例
+  见'D:\notes\notes\javaWeb\项目实战\tlias\project\tlias\src\test\java\com\example\aliyunTest.java'
+- 说明
+  见注释
+  主要修改
+  ```java
+  // Endpoint地域,在创建的bucket里可以看到,是外网访问端口
+  String endpoint = "https://oss-cn-beijing.aliyuncs.com";
+  // 从环境变量中获取访问凭证。运行本代码示例之前，请确保已设置环境变量OSS_ACCESS_KEY_ID和OSS_ACCESS_KEY_SECRET。
+  EnvironmentVariableCredentialsProvider credentialsProvider = CredentialsProviderFactory.newEnvironmentVariableCredentialsProvider();
+  // 填写Bucket名称，例如examplebucket。
+  String bucketName = "lpf-tlias";
+  // 填写PutObjectRequest的key，即Object完整名称。完整名称不能包含Bucket名称，例如exampledir/exampleobject.txt。
+  //bucket里的路径
+  String objectName = "tlias/test/test.png";
+  // 填写本地文件的完整路径，例如D:\\localpath\\examplefile.txt。
+  // 如果未指定本地路径，则默认从示例程序所属项目对应本地路径中上传文件流。
+  String filePath= "D:\\notes\\notes\\javaWeb\\项目实战\\tlias\\project\\tlias\\testResources\\qn.png";
+  // 填写Bucket所在地域。
+  String region = "cn-beijing";
+  ```
+  上传文件后可以在bucket里看到,并且可以知道网页访问路径
+### 工具封装
+- 根据基本的上传方法，做出需要的工具方法
+- 要求
+  输入：文件数据，文件原名
+  输出：云端存储网址
+- 使用IOC容器注入
+- 示例
+  ```java
+  //用IOC容器调用
+  @Component
+  public class AliyunOSSOperater {
+
+      private String endpoint = "https://oss-cn-beijing.aliyuncs.com";
+      private String bucketName = "lpf-tlias";
+      private String region = "cn-beijing";
+
+      //输入文件内容即原文件名
+      //按日期存储在阿里云OSS对应bucket，名字是随机的UUID
+      //返回文件网址
+      public String upload(byte[] content,String originFileName) throws Exception {
+
+          // 从环境变量中获取访问凭证。运行本代码示例之前，请确保已设置环境变量OSS_ACCESS_KEY_ID和OSS_ACCESS_KEY_SECRET。
+          EnvironmentVariableCredentialsProvider credentialsProvider = CredentialsProviderFactory.newEnvironmentVariableCredentialsProvider();
+
+          String dir = LocalDate.now().format(DateTimeFormatter.ofPattern("yyyy/MM"));
+
+          String newFileName = UUID.randomUUID().toString() + originFileName.substring(originFileName.lastIndexOf('.'));
+          String objectName = dir+'/'+newFileName;
+
+          // 创建OSSClient实例。
+          // 当OSSClient实例不再使用时，调用shutdown方法以释放资源。
+          ClientBuilderConfiguration clientBuilderConfiguration = new ClientBuilderConfiguration();
+          clientBuilderConfiguration.setSignatureVersion(SignVersion.V4);        
+          OSS ossClient = OSSClientBuilder.create()
+          .endpoint(endpoint)
+          .credentialsProvider(credentialsProvider)
+          .clientConfiguration(clientBuilderConfiguration)
+          .region(region)               
+          .build();
+
+          try {
+              // 创建PutObjectRequest对象。
+              PutObjectRequest putObjectRequest = new PutObjectRequest(bucketName, objectName, new ByteArrayInputStream(content));
+              // 创建PutObject请求。
+              PutObjectResult result = ossClient.putObject(putObjectRequest);
+          } catch (OSSException oe) {
+              System.out.println("Caught an OSSException, which means your request made it to OSS, "
+                      + "but was rejected with an error response for some reason.");
+              System.out.println("Error Message:" + oe.getErrorMessage());
+              System.out.println("Error Code:" + oe.getErrorCode());
+              System.out.println("Request ID:" + oe.getRequestId());
+              System.out.println("Host ID:" + oe.getHostId());
+          } catch (ClientException ce) {
+              System.out.println("Caught an ClientException, which means the client encountered "
+                      + "a serious internal problem while trying to communicate with OSS, "
+                      + "such as not being able to access the network.");
+              System.out.println("Error Message:" + ce.getMessage());
+          } finally {
+              if (ossClient != null) {
+                  ossClient.shutdown();
+              }
+          }
+
+          return endpoint.split("//")[0]+"//"+bucketName+"."+endpoint.split("//")[1]+"/"+objectName;
+      }
+  } 
+  ```
+  和原来相比,部分通用数据放在类中定义
+  按日期存储
+  数据流直接用 new ByteArrayInputStream(content)
+  返回地址:**endpoint.split("//")[0]+"//"+bucketName+"."+endpoint.split("//")[1]+"/"+objectName**
+### 如何调用
+- 和存储在本地类似
+  ```java
+  String fileUrl = aliyunOSSOperater.upload(file.getBytes(), originFilename);
+  ```
+- 如何获取文件的bytes
+  file的方法getBytes()
+## SpringBoot配置环境变量
+### 在application.yml中配置
+如要配置阿里云OSS的地域,endpoint地域,bucket
+可以
+```yml
+aliyun: 
+  oss: 
+    endpoint: "https://oss-cn-beijing.aliyuncs.com"
+    region: "cn-beijing"
+    bucketName: "lpf-tlias"
+```
+>去掉引号也行,毕竟yml里的值都是字符串类型
+名字可以自取,不一定得叫aliyun
+### 访问变量
+使用注解
+```java
+@Value("${aliyun.oss.endpoint}")
+private String endpoint;
+
+@Value("${aliyun.oss.region}")
+private String region;
+  
+@Value("${aliyun.oss.bucket}")
+private String bucket;
+```
+变量名字可以自取
+### 优化,把环境变量的变量注入到实体类中
+要用的时候直接注入到一个实体类对象中就好
+这样就不用一个个创建变量
+所有的方法都可以复用
+- 使用注解@ConfigurationProperties(prefix = "")
+- 示例:
+  ```java
+  @Data
+  @Component
+  @ConfigurationProperties(prefix = "aliyun.oss")
+  public class AliyunOSSProperties{
+    private String endpoint;
+    private String bucketName;
+    private String region;
+  }
+  ```
+  把aliyun.oss下的变量注入进去了
+  变量名要和成员名一致.
+  >实体类应当有get和set方法,因此需要用到Lombok的@Data
+  >实体类应当能使用IOC自动注入,因此需要有@Component注解
 ## 根据ids删除员工
 ### 前端传来的数据
 - 方式
   GET
 - 查询参数
   /emps?ids=1,2,3
-  
 - 接收方法
   传来的实际上是字符串"1,2,3",字段名为ids
   public Result deleteByIds(@RequestParam String ids)
-  然后交给Service去分割,对每个id都调用一次Mapper的deleteByid
+  然后交给Service去分割
   >如果前端传的是`ids=1&ids=2&ids=3`,则可以直接类型转换@RequestParam List<Integer> ids
+  >好吧,这种形式也可以直接类型转换@RequestParam List<Integer> ids
+  >或者直接使用Integer[] ids
+  **可用的方法**:
+  public Result deleteByIds(@RequestParam String ids)
+  public Result deleteByIds(Integer[] ids)
+  public Result deleteByIds(@RequestParam List<Integer> ids)
+- xml配置查询语句
+  删除函数使用`List<Integer> ids`参数输入
+  我的做法:
+  ```xml
+  <delete id="deleteByIds">
+    DELETE FROM emp
+    <where> 
+      <foreach collection = "ids" item= "id" separator="OR">
+        id = #{id}
+      </foreach>
+    </where>
+  </delete>
+  ```
+  更好的做法:
+  ```xml
+  <delete id="deleteByIds">
+    DELETE FROM emp
+    WHERE
+    id in
+    <foreach collection = "ids" item= "id" separator="," open="(" close=")">
+      #{id}
+    </foreach>
+  </delete>
+  ```
+  以及
+  ```xml
+  <delete id="deleteByEmpIds">
+    DELETE FROM emp_expr
+    WHERE
+    emp_id in
+    <foreach collection = "ids" item= "empId" separator="," open="(" close=")">
+      #{empId}
+    </foreach>
+  </delete>
+  ```
+## 编辑员工信息
+### 查询回显
+- 要求
+  根据id查询,id在请求路径中,而非参数
+  返回应当包含员工信息以及其工作经历表
+  Emp类中已经包括基本信息与`List<EmpExpr>`类型,所以返回一个Emp对象就好
+- 基本查询语句
+  ```xml
+  <select id="getEmpInfoById" resultType="com.example.pojo.Emp">
+    SELECT e.*,ee.id ee_id ,ee.company ee_company,ee.job ee_job,ee.emp_id ee_empid ,ee.begin ee_begin, ee.end ee_end 
+    FROM emp e 
+    LEFT JOIN emp_expr ee
+    ON e.id = ee.emp_id
+    WHERE e.id = #{id}
+  </select>
+  ```
+  **有问题**
+  这个方法返回的不只是一行,如果工作经历不只有一条时,返回实际上是员工信息+一段工作经历信息
+  但是Emp只能封装一个,且封装格式也对不上
+  所以要手动映射封装,自定义结果
+- 结果映射
+  ```xml
+  <!-- 自定义结果集ResultMap -->
+  <resultMap id="empResultMap" type="com.example.pojo.Emp">
+      <id column="id" property="id" />
+      <result column="username" property="username" />
+      <result column="password" property="password" />
+      <result column="name" property="name" />
+      <result column="gender" property="gender" />
+      <result column="image" property="image" />
+      <result column="entry_date" property="entryDate" />
+      <result column="dept_id" property="deptId" />
+      <result column="create_time" property="createTime" />
+      <result column="update_time" property="updateTime" />
+      <result column="phone" property="phone" />
+      <result column="salary" property="salary" />
+      <result column="job" property="job" />
+
+      <!--封装exprList-->
+      <collection property="exprList" ofType="com.example.pojo.EmpExpr">
+          <id column="ee_id" property="id"/>
+          <result column="ee_company" property="company"/>
+          <result column="ee_job" property="job"/>
+          <result column="ee_begin" property="begin"/>
+          <result column="ee_end" property="end"/>
+          <result column="ee_empid" property="empId"/>
+      </collection>
+  </resultMap>
+  ```
+  id: 映射集标识,用来给查询语句选择使用
+  type: 映射集最后封装的类型
+  然后根据字段一个个的封装到模板类型的哪个属性中
+  对于多端工作经历,封装到集合中,property和目标类属性名一致,ofType和目标类属性的列表元素类型一致
+- 对应查询语句
+  ```xml
+  <select id="getEmpInfoById" resultMap="empResultMap">
+    SELECT e.*,ee.id ee_id ,ee.company ee_company,ee.job ee_job,ee.emp_id ee_empid ,ee.begin ee_begin, ee.end ee_end 
+    FROM emp e 
+    LEFT JOIN emp_expr ee
+    ON e.id = ee.emp_id
+    WHERE e.id = #{id}
+  </select>
+  ```
+  不再是**resultType**,而是**resultMap**
+### 提交修改
+- 要求
+  前端请求方式是PUT
+  传来的数据包括工作经历
+- 做法
+  先修改基本信息
+  然后把工作经历删掉,再把返回的工作经历上传
+  >要先判断传来的工作经历是不是空,因为使用的SQL语句里不允许一条经历都没有.
+  >例:INSERT INTO emp_expr     (emp_id,begin,end,company,job)      VALUES
+- 优化
+  - 原来的更新员工信息语句为:
+    ```java
+    @Update("UPDATE emp SET username = #{username},password=#{password},name=#{name},gender=#{gender},phone=#{phone},job=#{job},salary=#{salary},image=#{image},entry_date=#{entryDate},dept_id=#{deptId},update_time=#{updateTime} WHERE id =#{id}")
+    public void updateById(Emp emp);
+    ```
+    这要求所有可以修改的字段都不能为null
+  - 因为语句复杂,所以**交给ai改**
+    ```xml
+    <update id="updateById">
+        UPDATE emp
+        <set>
+            <if test="username != null and username != ''">
+                username = #{username},
+            </if>
+            <if test="password != null and password != ''">
+                password = #{password},
+            </if>
+            <if test="name != null and name != ''">
+                name = #{name},
+            </if>
+            <if test="gender != null">
+                gender = #{gender},
+            </if>
+            <if test="phone != null and phone != ''">
+                phone = #{phone},
+            </if>
+            <if test="job != null">
+                job = #{job},
+            </if>
+            <if test="salary != null">
+                salary = #{salary},
+            </if>
+            <if test="image != null and image != ''">
+                image = #{image},
+            </if>
+            <if test="entryDate != null">
+                entry_date = #{entryDate},
+            </if>
+            <if test="deptId != null">
+                dept_id = #{deptId},
+            </if>
+            <if test="updateTime != null">
+                update_time = #{updateTime}
+            </if>
+        </set>
+        WHERE id = #{id}
+    </update>
+    ```
+  - 说明
+    set标签,可以自动去掉最后可能多余的','
+    字符串类型的还得判断不是空字符串
+## 全局捕获异常
+### 作用
+- 不在每一个方法下都try catch
+- 捕获全局异常后返回正确格式数据
+### 做法
+- 新建目录exception
+- 新建类GlobalExceptionHandler
+- 加上注解`@RestControllerAdvice`
+- 新建捕获异常方法
+  - 形参是异常类型
+  - 加上注解`@ExceptionHandler`
+  >异常捕获规则:
+  >异常类都是一级一级继承下来的,Exception类最高
+  >异常发生时,优先匹配形参一样类型的异常处理方法
+  >没有则向上匹配
+- 示例:
+  ```java
+  @Slf4j
+  @RestControllerAdvice
+  public class GlobalExceptionHandler {
+    
+    //捕获未被其它方法捕捉到的异常
+    @ExceptionHandler
+    public Result handleException(Exception e){
+      log.error("程序出错:{}",e);
+
+      return Result.error("程序出错啦~");
+    }
+    //捕获DuplicateKeyException异常,捕获具体异常
+    @ExceptionHandler
+    public Result handleDuplicateKeyException(DuplicateKeyException e){
+
+      log.error("程序出错啦~");
+      String message = e.getMessage();
+      log.info("!!!!!!!!!!!!!!!!!"+message+"!!!!!!!!!!!!!!!!!!!!");
+      int i = message.indexOf("Duplicate entry");
+      String errMsg = message.substring(i);
+      String[] arr = errMsg.split(" ");
+      return Result.error(arr[2]+"已存在");
+    }
+  }
+  ```
+  留一个捕获Exception异常的方法,如果捕获具体异常的方法没匹配到,就会到它这处理
+  e.getMessage(),获取错误信息
+  这里做的示例是==编辑电话为已存在的他人电话==
+  就会报DuplicateKeyException类型错误
+  其信息为
+  ```
+  !!!!!!!!!!!!!!!!!
+  ### Error updating database.  Cause: java.sql.SQLIntegrityConstraintViolationException: Duplicate entry '11122226666' for key 'emp.phone'
+  ### The error may exist in com/example/mapper/EmpMapper.xml
+  ### The error may involve defaultParameterMap
+  ### The error occurred while setting parameters
+  ### SQL: UPDATE emp        SET username = ?,                                                name = ?,                                     gender = ?,                                     phone = ?,                                     job = ?,                                     salary = ?,                                     image = ?,                                     entry_date = ?,                                     dept_id = ?,                                     update_time = ?        WHERE id = ?
+  ### Cause: java.sql.SQLIntegrityConstraintViolationException: Duplicate entry '11122226666' for key 'emp.phone'
+  ; Duplicate entry '11122226666' for key 'emp.phone'!!!!!!!!!!!!!!!!!!!!
+  ```
+  所以后面的处理是获取
+  ```
+  Duplicate entry '11122226666' for key 'emp.phone'
+  ; Duplicate entry '11122226666' for key 'emp.phone'!!!!!!!!!!!!!!!!!!!!
+  ```
+  然后获取
+  ```
+  'Duplicate','entry','11122226666',...
+  ```
+  然后获取11122226666

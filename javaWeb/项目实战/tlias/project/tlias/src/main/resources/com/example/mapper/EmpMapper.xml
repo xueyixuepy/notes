@@ -20,4 +20,90 @@
     </where>
     ORDER BY e.update_time DESC
   </select>
+
+  <delete id="deleteByIds">
+    DELETE FROM emp
+    WHERE
+    id in
+    <foreach collection = "ids" item= "id" separator="," open="(" close=")">
+      #{id}
+    </foreach>
+  </delete>
+
+  <select id="getEmpInfoById" resultMap="empResultMap">
+    SELECT e.*,ee.id ee_id ,ee.company ee_company,ee.job ee_job,ee.emp_id ee_empid ,ee.begin ee_begin, ee.end ee_end 
+    FROM emp e 
+    LEFT JOIN emp_expr ee
+    ON e.id = ee.emp_id
+    WHERE e.id = #{id}
+  </select>
+
+
+  <update id="updateById">
+      UPDATE emp
+      <set>
+          <if test="username != null and username != ''">
+              username = #{username},
+          </if>
+          <if test="password != null and password != ''">
+              password = #{password},
+          </if>
+          <if test="name != null and name != ''">
+              name = #{name},
+          </if>
+          <if test="gender != null">
+              gender = #{gender},
+          </if>
+          <if test="phone != null and phone != ''">
+              phone = #{phone},
+          </if>
+          <if test="job != null">
+              job = #{job},
+          </if>
+          <if test="salary != null">
+              salary = #{salary},
+          </if>
+          <if test="image != null and image != ''">
+              image = #{image},
+          </if>
+          <if test="entryDate != null">
+              entry_date = #{entryDate},
+          </if>
+          <if test="deptId != null">
+              dept_id = #{deptId},
+          </if>
+          <if test="updateTime != null">
+              update_time = #{updateTime}
+          </if>
+      </set>
+      WHERE id = #{id}
+  </update>
+
+
+  <!-- 自定义结果集ResultMap -->
+  <resultMap id="empResultMap" type="com.example.pojo.Emp">
+      <id column="id" property="id" />
+      <result column="username" property="username" />
+      <result column="password" property="password" />
+      <result column="name" property="name" />
+      <result column="gender" property="gender" />
+      <result column="image" property="image" />
+      <result column="entry_date" property="entryDate" />
+      <result column="dept_id" property="deptId" />
+      <result column="create_time" property="createTime" />
+      <result column="update_time" property="updateTime" />
+      <result column="phone" property="phone" />
+      <result column="salary" property="salary" />
+      <result column="job" property="job" />
+
+      <!--封装exprList-->
+      <collection property="exprList" ofType="com.example.pojo.EmpExpr">
+          <id column="ee_id" property="id"/>
+          <result column="ee_company" property="company"/>
+          <result column="ee_job" property="job"/>
+          <result column="ee_begin" property="begin"/>
+          <result column="ee_end" property="end"/>
+          <result column="ee_empid" property="empId"/>
+      </collection>
+  </resultMap>
 </mapper>
