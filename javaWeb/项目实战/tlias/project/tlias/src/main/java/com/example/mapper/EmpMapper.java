@@ -13,6 +13,7 @@ import com.example.pojo.EmpQueryParam;
 
 import java.time.LocalDate;
 import java.util.List;
+import java.util.Map;
 @Mapper
 public interface EmpMapper {
   
@@ -61,4 +62,9 @@ public interface EmpMapper {
   //更新基本信息
   //@Update("UPDATE emp SET username = #{username},password=#{password},name=#{name},gender=#{gender},phone=#{phone},job=#{job},salary=#{salary},image=#{image},entry_date=#{entryDate},dept_id=#{deptId},update_time=#{updateTime} WHERE id =#{id}")
   public void updateById(Emp emp);
+
+  public List<Map<String,Object>> countEmpJobData();
+
+  public List<Map<String,Object>> getEmpGenderData();
+
 }

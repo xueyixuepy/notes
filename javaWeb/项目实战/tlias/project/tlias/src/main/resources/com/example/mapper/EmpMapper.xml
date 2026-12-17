@@ -79,6 +79,31 @@
       WHERE id = #{id}
   </update>
 
+  <select id = "countEmpJobData" resultType = "java.util.Map">
+    SELECT 
+    case job
+    when 1 then '班主任'
+    when 2 then '讲师'
+    when 3 then '学工主管'
+    when 4 then '教研主管'
+    when 5 then '咨询师'
+    else '其他' 
+    end 
+    AS job_name,
+    COUNT(*) 
+    AS job_count
+    FROM emp 
+    GROUP BY job;
+  </select>
+
+  
+  <select id = "getEmpGenderData" resultType = "java.util.Map">
+    SELECT 
+    if (gender = 1,"男性员工","女性员工") name,
+    COUNT(*) value
+    FROM emp 
+    GROUP BY gender;
+  </select>
 
   <!-- 自定义结果集ResultMap -->
   <resultMap id="empResultMap" type="com.example.pojo.Emp">
@@ -106,4 +131,5 @@
           <result column="ee_empid" property="empId"/>
       </collection>
   </resultMap>
+
 </mapper>

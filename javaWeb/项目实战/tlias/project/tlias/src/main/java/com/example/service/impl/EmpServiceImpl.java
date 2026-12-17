@@ -60,6 +60,8 @@ public class EmpServiceImpl implements EmpService {
     PageHelper.startPage(empQueryParam.getPage(),empQueryParam.getPageSize());
     List<Emp> list = empMapper.conList(empQueryParam);
     Page<Emp> pageList = (Page<Emp>) list;
+    log.info("总块数:{}",pageList.getTotal());
+    log.info("分页结果:{}",pageList.getResult());
     PageResult<Emp> pageResult = new  PageResult<>(pageList.getTotal(),pageList.getResult());
 
     pageList.close();

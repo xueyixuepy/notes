@@ -995,3 +995,176 @@ private String bucket;
   'Duplicate','entry','11122226666',...
   ```
   然后获取11122226666
+## 员工数据统计
+### 职业人数统计
+- 基本SQL语句示例
+  ```sql
+  SELECT 
+  case job
+  when 1 then '班主任'
+  when 2 then '讲师'
+  when 3 then '学工主管'
+  when 4 then '教研主管'
+  when 5 then '咨询师'
+  else '其他' 
+  end 
+  AS job_name,
+  COUNT(*) 
+  AS job_count
+  FROM emp 
+  GROUP BY job;
+  ```
+  - 说明
+    ```sql
+    case ...
+    when then
+    end
+    ```
+    给选取到的元素映射到其他名字
+    最后还要给字段名取个别名,不然字段名会很长
+  - 改良sql语句
+    ```sql
+    SELECT 
+    case
+    when job = 1 then '班主任'
+    when job = 2 then '讲师'
+    when job = 3 then '学工主管'
+    when job = 4 then '教研主管'
+    when job = 5 then '咨询师'
+    else '其他' 
+    end 
+    AS job_name,
+    COUNT(*) 
+    AS job_count
+    FROM emp 
+    GROUP BY job;
+    ```
+    这种方法,when里可以是其他表达式,
+    而原来的方法只能等值匹配
+- 查询结果封装
+  可以封装到Map里
+  会自动把每一行的每个元素都映射为`字段名:value`,然后放入一个Map中
+  因为会有多行,所以用`List<Map<String,Object>>`
+  然后List里会有多个Map集合,每个Map集合里有job_name : "",job_count : 
+  所以值可能是不同类型,故用Object类型
+  即使是这样的Map列表,也是会自动封装的,不用自己做映射
+  ```xml
+  <select id = "countEmpJobData" resultType = "java.util.Map">
+    SELECT 
+    case job
+    when 1 then '班主任'
+    when 2 then '讲师'
+    when 3 then '学工主管'
+    when 4 then '教研主管'
+    when 5 then '咨询师'
+    else '其他' 
+    end 
+    AS job_name,
+    COUNT(*) 
+    AS job_count
+    FROM emp 
+    GROUP BY job;
+  </select>
+  ```
+  这样就好了
+  还是在EmpMapper中做就好
+- 前端访问
+  访问路径是/report/empJobData
+  访问方式是GET
+  需要的数据是json格式
+  ```json
+  {
+    "code": 1,
+    "data": {
+        "jobList": [
+
+        ],
+        "dataList": [
+
+        ]
+    },
+    "msg": "success"
+  }
+  ```
+  只要准备jobList和dataList就好
+  在ReportContorller中完成
+- 返回给前端结果封装
+  准备一个实体类JobOption
+  里面只包含两个属性jobList和dataList
+  类型都是List,不用声明其子元素类型
+- Service层处理
+  把查询返回的`List<Map<>>`类型数据转换为两个List封装到JobOption类中就好
+  ```java
+  public JobOption getEmpJobData(){
+    List<Map<String,Object>> jobDataList = empMapper.countEmpJobData();
+    List<Object> jobName = jobDataList.stream().map(dataMap -> {return dataMap.get("job_name");}).toList();
+    List<Object> jobCount = jobDataList.stream().map(dataMap -> dataMap.get("job_count")).toList();
+    return new JobOption(jobName,jobCount);
+  }
+  ```
+  用流的方式完成。
+### 职工性别统计
+- 基本SQL语句
+  ```sql
+  SELECT 
+  if (gender = 1,"男性员工","女性员工") name,
+  COUNT(*) value 
+  FROM emp 
+  GROUP BY gender;
+  ```
+  因为只有两种情况,所以直接用if判断,这里的if相当于三目操作符,条件对了则是第一个,不对则是第二个
+- 查询结果封装
+  也是封装到`List<Map<>>`中
+- 前端要求
+  访问路径`/report/empGenderData`
+  方法是GET
+  需要的内容只有两个
+  ```json
+  {"name": ,"value":}
+  {"name": ,"value":}
+  ```
+- 数据处理
+  因为前端需要的内容和Map集合一致(查询语句里给字段取的别名要一致)
+  所以可以直接返回`List<Map<>>`
+  
+# 实战（班级、学员管理）
+## 补充笔记
+- LocalDateTime和LocalDate的区别
+  类型	表示内容	示例
+  LocalDate	只有日期，不包含时间和时区	2026-12-17
+  LocalDateTime	日期 + 时间，不包含时区	2026-12-17T14:30:00
+- LocalDate类型的比较
+  方法	含义
+  a.isBefore(b)	a 在 b 之前（更早）
+  a.isAfter(b)	a 在 b 之后（更晚）
+  a.isEqual(b)	日期相等
+  a.compareTo(b)	返回负数 / 0 / 正数，和 isBefore/After 一致
+- 测试
+  如果要使用自动注入的话
+  测试类上要加上注释@SpringBootTest
+- 对List类型使用forEach
+  临时函数里拿的就是List内的引用,所以在临时函数里修改其元素内容,List会变
+- 不要拿LocalDate类型和字符串用'='比较
+  虽然它在前端传来的时候是字符串
+  但是LocalDate类型本身没有=用法
+  所有**不需要判断它是不是空字符串**
+## 忘记了什么
+- Service层的@Service注解放在实现类里
+- GET的请求参数如果很多，需要把请求参数放在一个类里
+  然后该类只需要get、set方法
+  放在类中，在Controller里不需要@RequestParam，加了反而会报错
+- Mapper是个接口，不然的话会要求具体方法
+- 在xml里使用LIKE方法
+  注意要加上%
+  注意要用函数加%
+  concat('%',#{name},'%') 
+- 封装返回数据的实体类一定要有get方法
+  不然即使拿到了数据,最后返回给前端的是空
+- 更新行的语法
+  UPDATE 表名
+  SET 列名1 = ?,列名2 = ?,...
+  WHERE 筛选条件
+- xml里```<set></set>```标签
+  可以自动解决最后可能多出来的‘,’
+- 创建要注意更新时间和建立时间
+  修改要注意更新时间
