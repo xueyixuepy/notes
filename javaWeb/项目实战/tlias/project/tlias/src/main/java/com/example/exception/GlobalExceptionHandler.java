@@ -29,6 +29,6 @@ public class GlobalExceptionHandler {
     int i = message.indexOf("Duplicate entry");
     String errMsg = message.substring(i);
     String[] arr = errMsg.split(" ");
-    return Result.error(arr[2]+"已存在");
+    return Result.error(arr[2]+"已经存在");
   }
 }

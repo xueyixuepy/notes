@@ -1148,11 +1148,15 @@ private String bucket;
   虽然它在前端传来的时候是字符串
   但是LocalDate类型本身没有=用法
   所有**不需要判断它是不是空字符串**
+- Object类型转换
+  对于一个`List<Object>`类型,不能直接用`(List<某类型>)`的方式强制转换
+  而是应该对list内元素一个个转换
+- SQL统计中COUNT返回的元素默认是Long类型,转换为Integer会报错
 ## 忘记了什么
 - Service层的@Service注解放在实现类里
 - GET的请求参数如果很多，需要把请求参数放在一个类里
   然后该类只需要get、set方法
-  放在类中，在Controller里不需要@RequestParam，加了反而会报错
+  放在类中，在Controller里不需要@RequestParam，加了反而会报错//这个地方错了两次
 - Mapper是个接口，不然的话会要求具体方法
 - 在xml里使用LIKE方法
   注意要加上%
@@ -1168,3 +1172,23 @@ private String bucket;
   可以自动解决最后可能多出来的‘,’
 - 创建要注意更新时间和建立时间
   修改要注意更新时间
+- RestController里不加参数，它的作用是交给SrpingBoot管理
+  加参数的是RequestMapping
+- 统计并分类
+  基本语法
+  ```sql
+  SELECT 
+  case degree
+  when 1 then "初中"
+  when 2 then "高中"
+  when 3 then "大专"
+  when 4 then "本科"
+  when 5 then "硕士"
+  else "其他"
+  end name,
+  COUNT(*) value
+  FROM student
+  GROUP BY degree;
+  ```
+  返回是两列多行数据,可以直接封装到`List<Map<String,Object>>`集合中
+  每个Map里是两个键值对name: ,value:

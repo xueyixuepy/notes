@@ -24,7 +24,7 @@ import lombok.extern.slf4j.Slf4j;
 @Slf4j
 @RequestMapping("/clazzs")
 @RestController
-public class ClazzsContoller {
+public class ClazzContoller {
   
   @Autowired
   private ClazzsService clazzsService;

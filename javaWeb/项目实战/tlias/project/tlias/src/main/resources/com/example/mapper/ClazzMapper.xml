@@ -72,4 +72,13 @@
     </set>
     WHERE id = #{id}
   </update>
+
+  <select id = "getStudentCountData">
+    SELECT c.name clazzName,COUNT(*) data
+    FROM clazz c
+    LEFT JOIN student s
+    ON c.id = s.clazz_id
+    GROUP BY c.name
+
+  </select>
 </mapper>

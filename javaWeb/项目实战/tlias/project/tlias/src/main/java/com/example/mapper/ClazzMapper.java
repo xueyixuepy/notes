@@ -1,6 +1,7 @@
 package com.example.mapper;
 
 import java.util.List;
+import java.util.Map;
 
 import org.apache.ibatis.annotations.Delete;
 import org.apache.ibatis.annotations.Mapper;
@@ -24,4 +25,6 @@ public interface ClazzMapper {
   public Clazz getInfoById(Integer id);
 
   public void update(Clazz clazz);
+
+  public List<Map<String,Object>> getStudentCountData();
 } 

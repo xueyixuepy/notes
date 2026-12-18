@@ -8,6 +8,8 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.example.pojo.ClazzOption;
+import com.example.pojo.DegreeOption;
 import com.example.pojo.JobOption;
 import com.example.pojo.Result;
 import com.example.service.ReportService;
@@ -36,6 +38,18 @@ public class ReportController {
     log.info("查询员工性别信息");
     List<Map<String,Object>> genderDataList = reportService.getEmpGenderData();
     return Result.success(genderDataList);
+  }
+
+  @GetMapping("/studentDegreeData")
+  public Result getStudentDegreeData(){
+    List<Map<String,Object>> dList = reportService.getStudentDegreeData();
+    log.info("学历信息:{}",dList);
+    return Result.success(dList);
+  }
+  @GetMapping("/studentCountData")
+  public Result getStudentCountData(){
+    ClazzOption clazzOption = reportService.getStudentCountData();
+    return Result.success(clazzOption);
   }
 
 }

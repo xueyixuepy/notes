@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace = "com.example.mapper.StudentMapper">
+  <select id = "getInfo" resultType = "com.example.pojo.Student">
+    SELECT s.*,c.name clazz_name
+    FROM student s
+    LEFT JOIN clazz c
+    ON s.clazz_id = c.id
+    <where>
+      <if test = "name!=null and name!=''">s.name = #{name}</if>
+      <if test = "degree!=null">AND s.degree = #{degree}</if>
+      <if test = "clazzId!=null">AND s.clazz_id = #{clazzId}</if>
+    </where>
+    ORDER BY no
+  </select>
+
+  <delete id = "deleteByIds">
+  DELETE FROM student
+  WHERE id in
+  <foreach collection = "ids" item = "id" separator = "," open = "(" close = ")">
+    #{id}
+  </foreach>
+  </delete>
+
+  <insert id = "addStudent">
+    INSERT INTO student
+    (name,no,gender,phone,id_card,is_college,
+    <if test = "address!=null and address!=''">address,</if>
+    <if test = "degree!=null">degree,</if>
+    <if test = "graduationDate!=null">graduation_date,</if>
+    <if test = "clazzId!=null">clazz_id,</if>
+    create_time,update_time
+    )
+    VALUES
+    (#{name},#{no},#{gender},#{phone},#{idCard},#{isCollege},
+    <if test = "address!=null and address!=''">#{address},</if>
+    <if test = "degree!=null">#{degree},</if>
+    <if test = "graduationDate!=null">#{graduationDate},</if>
+    <if test = "clazzId!=null">#{clazzId},</if>
+    #{createTime},#{updateTime}
+    )
+  </insert>
+
+  <update id = "update">
+    UPDATE student
+    <set>
+      name = #{name},
+      no = #{no},
+      gender = #{gender},
+      phone = #{phone},
+      id_card = #{idCard},
+      is_college = #{isCollege},
+      <if test = "address!=null and address!=''">address = #{address},</if>
+      <if test = "degree!=null">degree = #{degree},</if>
+      <if test = "graduationDate!=null">graduation_date = #{graduationDate},</if>
+      <if test = "clazzId!=null">clazz_id = #{clazzId},</if>
+      update_time = #{updateTime}
+    </set>
+    WHERE id = #{id}
+  </update>
+
+  <select id = "getStudentDegreeData">
+    SELECT 
+    case degree
+    when 1 then "初中"
+    when 2 then "高中"
+    when 3 then "大专"
+    when 4 then "本科"
+    when 5 then "硕士"
+    else "其他"
+    end name,
+    COUNT(*) value
+    FROM student
+    GROUP BY degree
+  </select>
+</mapper>

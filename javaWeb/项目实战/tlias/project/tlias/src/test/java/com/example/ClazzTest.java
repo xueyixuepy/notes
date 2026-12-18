@@ -30,8 +30,6 @@ public class ClazzTest {
     List<Clazz> cList = clazzMapper.getInfo(clazzQueryParam);
     System.out.print("!!!!!!!!!!!!!!!!!!!!!!!!!测试输出"+cList);
 
-
-
   }
 
 }
