@@ -18,6 +18,7 @@ import com.example.pojo.Emp;
 import com.example.pojo.EmpExpr;
 import com.example.pojo.EmpLog;
 import com.example.pojo.EmpQueryParam;
+import com.example.pojo.LoginInfo;
 import com.example.pojo.PageResult;
 import com.example.service.EmpLogService;
 import com.example.service.EmpService;
@@ -139,5 +140,20 @@ public class EmpServiceImpl implements EmpService {
     }
 
   }
+  @Override
+  public List<Emp> getEmpList(){
+    return empMapper.list();
+  }
 
+  @Override
+  public LoginInfo login(Emp emp){
+    Emp e = empMapper.getEmpByUsernameAndPassword(emp);
+    String token = "";
+    if(e == null){
+      return null;
+    }
+    else{
+      return new LoginInfo(e.getId(),e.getUsername(),e.getName(),token);
+    }
+  }
 }

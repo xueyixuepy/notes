@@ -1152,6 +1152,46 @@ private String bucket;
   对于一个`List<Object>`类型,不能直接用`(List<某类型>)`的方式强制转换
   而是应该对list内元素一个个转换
 - SQL统计中COUNT返回的元素默认是Long类型,转换为Integer会报错
+- 自定义异常类型
+  自定义异常类型，用extend 继承已有异常类型，一般继承`RuntimeException`
+  然后在全局异常处理方法处定义该异常类型的捕获即可
+  示例
+  ```java
+  @Override 
+  public void deleteById(Integer id){
+    if(deptMapper.getEmpCountById(id)==0){
+      deptMapper.deleteById(id);
+
+    }
+    else{
+      throw new BusinessException("该部门下还有员工!");
+    }
+    System.out.print("id");
+  }
+  ```
+  ```java
+  @ExceptionHandler
+  public Result handleBusinessException(BusinessException e){
+    return Result.error(e.getMessage());
+  }
+  ```
+  ```java
+  public class BusinessException extends RuntimeException  {
+  public BusinessException(String message){
+    super(message);
+  }
+  }
+  ```
+- 模板字符串
+  一种方法
+  String.format("该部门下还有%d名员工",cout)
+- 如何判断某个部门下是否有员工
+  正确写法:
+  ```java
+  @Select("SELECT COUNT(e.id) FROM dept d LEFT JOIN emp e ON d.id = e.dept_id WHERE d.id = #{id} GROUP BY d.id")
+  public Integer getEmpCountById(Integer id);
+  ```
+  不能`COUNT(*)`,`COUNT(*)`的话,至少是1
 ## 忘记了什么
 - Service层的@Service注解放在实现类里
 - GET的请求参数如果很多，需要把请求参数放在一个类里
@@ -1192,3 +1232,84 @@ private String bucket;
   ```
   返回是两列多行数据,可以直接封装到`List<Map<String,Object>>`集合中
   每个Map里是两个键值对name: ,value:
+# 会话技术
+## 会话技术
+### cookie
+- 基本流程
+  - 服务器返回cookie
+  - 浏览器自动存储cookie
+  - 下次请求，浏览器自动带上cookie
+- 缺点
+  - 不支持跨域
+  - 不安全
+  - 移动端不能用
+### session
+- 其实是基于cookie的
+- 基本流程
+  - 服务器返回session id（以cookie形式），服务器把session信息存储在服务器，session id是该session的唯一标识
+  - 浏览器自动存储session id（以cookie形式）
+  - 下次请求，浏览器自动带上cookie（即session id）
+- 和cookie的区别
+  - 相关信息存储在服务器端，而不是直接放在cookie里
+- 缺点
+  - 包括了cookie的缺点
+  - 而且多台服务器集群使用的情况下不适用
+### JWT令牌
+- 全称
+  JSON Web Token
+- 组成
+  - Header(头)
+    记录令牌类型,签名算法等
+    json格式,但是被Base64编码
+  - Payload(有效载荷)
+    携带自定义信息,默认信息等
+    json格式,但是被Base64编码
+  - Signature
+    防止Token被篡改
+    没有Base64编码
+  
+  令牌最后的形式比如:"eyJhbGciOiJIUzI1NiJ9.eyJpZCI6MSwidXNlcm5hbWUiOiLlvKDkuIkiLCJleHAiOjE3OTc2OTU4MTh9.jhXkC-8wUiYD7wKs4l46WvNFZE-645jzGgwe3mLlIws"
+  中间用'.'分割
+- 如何生成与解析JWT令牌
+  - 导入依赖
+    ```xml
+    <!--JWT-->
+    <dependency>
+      <groupId>io.jsonwebtoken</groupId>
+      <artifactId>jjwt</artifactId>
+      <version>0.9.1</version>
+    </dependency>
+
+    ```
+  - 生成示例
+    ```java
+    @Test
+    public void testGenerateJwt(){
+      Map<String,Object> dataMap = new HashMap<>();
+      dataMap.put("id",1);
+      dataMap.put("username","张三");
+      String jwt = Jwts.builder().signWith(SignatureAlgorithm.HS256, "this is a secret key")//设置加密方式与加密密钥
+      .addClaims(dataMap)//添加自定义信息
+      .setExpiration(new Date(System.currentTimeMillis()+3600*1000)) //设置过期时间
+      .compact();//生成令牌
+
+      System.out.println("生成令牌:"+jwt);
+    }
+    ```
+    生成结果:"eyJhbGciOiJIUzI1NiJ9.eyJpZCI6MSwidXNlcm5hbWUiOiLlvKDkuIkiLCJleHAiOjE3OTc2OTU4MTh9.jhXkC-8wUiYD7wKs4l46WvNFZE-645jzGgwe3mLlIws"
+    第一部分信息解码后只有加密方式
+  - 解析示例
+    ```java
+    @Test
+    public void testParseJwt(){
+      String token = "eyJhbGciOiJIUzI1NiJ9.eyJpZCI6MSwidXNlcm5hbWUiOiLlvKDkuIkiLCJleHAiOjE3OTc2OTU4MTh9.jhXkC-8wUiYD7wKs4l46WvNFZE-645jzGgwe3mLlIws";
+      Claims claims = Jwts.parser()
+      .setSigningKey("this is a secret key")
+      .parseClaimsJws(token)
+      .getBody();
+      System.out.println("解析令牌:"+claims);
+    }
+    ```
+    解析结果:"{id=1, username=张三, exp=1797695818}"
+    exp是过期时间
+    令牌被篡改或是过期都会报错

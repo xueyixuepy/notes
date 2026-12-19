@@ -67,4 +67,6 @@ public interface EmpMapper {
 
   public List<Map<String,Object>> getEmpGenderData();
 
+  @Select("SELECT id,username,name FROM emp WHERE username = #{username} AND password = #{password}")
+  public Emp getEmpByUsernameAndPassword(Emp emp);
 }

@@ -3,8 +3,9 @@ package com.example.controller;
 
 
 
+import java.security.PublicKey;
 import java.time.LocalDate;
-
+import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.format.annotation.DateTimeFormat;
@@ -82,5 +83,10 @@ public class EmpController {
     empService.update(emp);
 
     return Result.success();
+  }
+  @GetMapping("/list")
+  public Result getEmpList(){
+    List<Emp> eList = empService.getEmpList();
+    return Result.success(eList);
   }
 }

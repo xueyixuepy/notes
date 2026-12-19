@@ -3,11 +3,11 @@ package com.example.service;
 
 
 import java.time.LocalDate;
-
-
+import java.util.List;
 
 import com.example.pojo.Emp;
 import com.example.pojo.EmpQueryParam;
+import com.example.pojo.LoginInfo;
 import com.example.pojo.PageResult;
 
 public interface EmpService {
@@ -22,4 +22,8 @@ public interface EmpService {
   public Emp getEmpInfoById(Integer id);
 
   public void update(Emp emp);
+
+  public List<Emp> getEmpList();
+
+  public LoginInfo login(Emp emp);
 }

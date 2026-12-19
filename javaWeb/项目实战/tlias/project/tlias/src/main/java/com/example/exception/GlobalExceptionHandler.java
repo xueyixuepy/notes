@@ -31,4 +31,8 @@ public class GlobalExceptionHandler {
     String[] arr = errMsg.split(" ");
     return Result.error(arr[2]+"已经存在");
   }
+  @ExceptionHandler
+  public Result handleBusinessException(BusinessException e){
+    return Result.error(e.getMessage());
+  }
 }

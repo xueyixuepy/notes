@@ -45,7 +45,7 @@ public class DeptController {
     deptService.deleteById(id);
     return Result.success();
   }
-
+  
   @PostMapping("/depts")
   public Result add(@RequestBody Dept dept){
     deptService.add(dept);
