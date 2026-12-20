@@ -1270,6 +1270,8 @@ private String bucket;
   
   令牌最后的形式比如:"eyJhbGciOiJIUzI1NiJ9.eyJpZCI6MSwidXNlcm5hbWUiOiLlvKDkuIkiLCJleHAiOjE3OTc2OTU4MTh9.jhXkC-8wUiYD7wKs4l46WvNFZE-645jzGgwe3mLlIws"
   中间用'.'分割
+- 封装
+  其实也是放在token里
 - 如何生成与解析JWT令牌
   - 导入依赖
     ```xml
@@ -1313,3 +1315,173 @@ private String bucket;
     解析结果:"{id=1, username=张三, exp=1797695818}"
     exp是过期时间
     令牌被篡改或是过期都会报错
+## 登入
+### 基本操作
+- 前端输入
+  用户名
+  密码
+- 后端返回
+  id
+  昵称
+  用户名
+  token（返回一个JWT令牌）
+- 请求方式
+  GET
+- 操作数据库
+  操作emp数据库
+### 过滤器与令牌校验
+- filter定义
+  定义一个类，实现接口Filter(来自jakarta.servlet.Filter,不要导错了)
+  接口Filter有方法init，doFilter，destroy
+  然后给这个类加上@WebFilter注解，配置拦截路径urlPatterns
+  再给启动类加上注解@ServletComponentScan，因为Filter组件来自Servlet
+  >**Spring 的组件扫描（`@Component` / `@Service` / `@Mapper`）**
+  > - 默认规则：**启动类所在包 + 它下面所有子包自动扫描**。
+  > - 例如启动类 `com.example.TliasApplication`，`com.example.filter` 在它的子包，`@Component` 这类会被 Spring 识别。
+  >**Servlet 组件扫描（`@WebFilter`、`@WebServlet`、`@WebListener`）**
+  > - 这是 Tomcat / Servlet 容器的注解，**不属于 Spring 自带的 Bean 扫描**。
+  > - 就算在同一个包，不加 `@ServletComponentScan`，SpringBoot 不会把这些注解注册到 Servlet 容器，过滤器就不会生效。
+  - init
+    web服务器启动，创建Filter实例时调用，只调用一次,接口里有默认方法
+  - doFilter
+    拦截到请求时，调用该方法
+  - destroy
+    web服务器关闭时调用，只调用一次,接口里有默认方法
+  ```java
+  @WebFilter
+  public class DemoFilter implements Filter{
+  
+    @Override
+    public void init(FilterConfig filterConfig){
+
+    }//可以不重写
+    @Override
+    public void doFilter(ServletRequest servletRequest, ServletResponse servletResponse,FilterChain filterChain){
+
+    }
+    @Override
+    public void destroy(){
+
+    }//可以不重写
+  }
+  ```
+  基本流程：![alt text](image-2.png)
+- 放行规则
+  - 登录/注册默认放行
+  - 其他则需要校验令牌
+- 示例
+  ```java
+  @Slf4j
+  @WebFilter(urlPatterns = "/*")
+  public class TokenFilter implements Filter{
+    
+
+    @Override
+    public void doFilter (ServletRequest servletRequest, ServletResponse servletResponse,FilterChain filterChain) throws IOException, ServletException{
+      //把请假与响应转换
+      //`ServletRequest`、`ServletResponse` 是**基础父接口**，里面只有通用方法；我们要用 HTTP 专属功能（拿请求头、URI、设置 401 状态码），这些方法在 `HttpServletRequest`、`HttpServletResponse` 里，所以要强转。
+      HttpServletRequest request = (HttpServletRequest)servletRequest;
+      HttpServletResponse response = (HttpServletResponse)servletResponse;
+
+      //获取请求路径
+      String requestURI = request.getRequestURI();
+
+      //如果访问的是登录,则直接放行
+      if(requestURI.contains("/login")){
+        log.info("登录");
+        filterChain.doFilter(request,response);
+        return;
+      }
+      //获取令牌
+      String token = request.getHeader("token");
+      //令牌为空或非法则响应401错误
+      //这个错误应当在响应头中设置，所以直接使用response的setStatus方法就好
+      if(token == null||token.isEmpty()){
+        log.info("令牌为空");
+        response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+        return;
+      }
+      
+      //解析令牌
+      //令牌解析失败会抛出错误，捕获它就知道了是不是解析错误了
+      //所以只要解析就好了，令牌信息暂时不重要
+      try{
+        log.info("令牌正确");
+        JwtUtils.parseJWT(token);
+      }catch(Exception e){
+        log.info("令牌非法");
+        response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+        return ;
+      }
+      //解析正确后，放行response和request
+      filterChain.doFilter(request, response);
+
+    }
+
+  }
+  ```
+  解释:见注释
+- 放行之后操作完了还会回到doFilter方法里继续执行
+- 拦截路径
+  - 拦截具体路径
+    比如/emp
+  - 拦截某路径下所有路径
+    比如 /emp/*,这包括了/emp
+- 过滤器链
+  - 可以配置多个过滤器，形成一个过滤器链
+  - 调用FilterChain filterChain的filterChain.doFilter()其实就是放行到下一个过滤器
+  - 过滤器链中的排序
+    注解配置的Filter，优先级是按照过滤器类名(字符串)的自然排序
+    类名越靠前越优先执行
+### 拦截器与令牌校验
+- 拦截器(Interceptor)
+  类似于过滤器
+  由Spring框架提供
+- 拦截器基础结构
+  ```java
+  @Component
+  public class DemoInterceptor implements HandlerInterceptor {
+
+      @Override // 目标资源方法执行前执行，返回true：放行，返回false：不放行
+      public boolean preHandle(HttpServletRequest req, HttpServletResponse resp, Object handler) throws Exception {
+          return true;
+      }
+
+      @Override // 目标资源方法执行后执行
+      public void postHandle(HttpServletRequest req, HttpServletResponse resp, Object handler, ModelAndView mv) throws Exception {
+          System.out.println("preHandle...");
+      }
+
+      @Override // 视图渲染完毕后执行，最后执行(前后端分离场景不考虑)
+      public void afterCompletion(HttpServletRequest req, HttpServletResponse resp, Object handler, Exception ex) throws Exception {
+          System.out.println("afterCompletion...");
+      }
+  }
+  ```
+  三个接口都有默认实现
+  需要注解@Component来将这个类交给IOC容器管理
+  至于为什么交给IOC容器，因为需要使用它的实体类,用到自动注入
+- 配置类添加拦截器
+  ```java
+  @Configuration
+  public class WebConfig implements WebMvcConfigurer {
+
+      @Autowired
+      private DemoInterceptor demoInterceptor;
+
+      @Override
+      public void addInterceptors(InterceptorRegistry registry) {
+          registry.addInterceptor(demoInterceptor).addPathPatterns("/**").excludePathPatterns("/login");//配置拦截路径,/**表示拦截所有.excludePathPatterns里是排除不需要拦截的路径
+      }
+  }
+  ```
+- 拦截路径
+  | 拦截路径 | 含义 | 举例 |
+  | ---- | ---- | ---- |
+  | `/*` | 一级路径 | 能匹配 `/depts`，`/emps`，`/login`，不能匹配 `/depts/1` |
+  | `/**` | 任意级路径 | 能匹配 `/depts`，`/depts/1`，`/depts/1/2` |
+  | `/depts/*` | `/depts` 下的一级路径 | 能匹配 `/depts/1`，不能匹配 `/depts/1/2`，`/depts` |
+  | `/depts/**` | `/depts` 下的任意级路径 | 能匹配 `/depts`，`/depts/1`，`/depts/1/2`，不能匹配 `/emps/1` |
+### 拦截器+过滤器
+- 如果同时存在
+  先过滤器再拦截器

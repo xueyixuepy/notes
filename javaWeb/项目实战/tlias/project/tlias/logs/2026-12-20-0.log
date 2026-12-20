@@ -1,0 +1,778 @@
+2026-12-20 15:16:19.039 [restartedMain] INFO  com.example.TliasApplication-Starting TliasApplication using Java 17.0.20.1 with PID 41780 (D:\notes\notes\javaWeb\项目实战\tlias\project\tlias\target\classes started by 31337 in D:\notes\notes)
+2026-12-20 15:16:19.047 [restartedMain] INFO  com.example.TliasApplication-No active profile set, falling back to 1 default profile: "default"
+2026-12-20 15:16:19.160 [restartedMain] INFO  o.s.b.d.env.DevToolsPropertyDefaultsPostProcessor-Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2026-12-20 15:16:19.161 [restartedMain] INFO  o.s.b.d.env.DevToolsPropertyDefaultsPostProcessor-For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2026-12-20 15:16:21.926 [restartedMain] INFO  org.springframework.boot.tomcat.TomcatWebServer-Tomcat initialized with port 8080 (http)
+2026-12-20 15:16:21.951 [restartedMain] INFO  org.apache.coyote.http11.Http11NioProtocol-Initializing ProtocolHandler ["http-nio-8080"]
+2026-12-20 15:16:21.957 [restartedMain] INFO  org.apache.catalina.core.StandardService-Starting service [Tomcat]
+2026-12-20 15:16:21.958 [restartedMain] INFO  org.apache.catalina.core.StandardEngine-Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-12-20 15:16:22.079 [restartedMain] INFO  o.s.b.w.c.servlet.WebApplicationContextInitializer-Root WebApplicationContext: initialization completed in 2916 ms
+2026-12-20 15:16:24.001 [restartedMain] INFO  org.apache.coyote.http11.Http11NioProtocol-Starting ProtocolHandler ["http-nio-8080"]
+2026-12-20 15:16:24.068 [restartedMain] INFO  org.springframework.boot.tomcat.TomcatWebServer-Tomcat started on port 8080 (http) with context path '/'
+2026-12-20 15:16:24.081 [restartedMain] INFO  com.example.TliasApplication-Started TliasApplication in 5.954 seconds (process running for 6.877)
+2026-12-20 15:16:59.754 [http-nio-8080-exec-1] INFO  o.a.c.core.ContainerBase.[Tomcat].[localhost].[/]-Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-20 15:16:59.754 [http-nio-8080-exec-1] INFO  org.springframework.web.servlet.DispatcherServlet-Initializing Servlet 'dispatcherServlet'
+2026-12-20 15:16:59.756 [http-nio-8080-exec-1] INFO  org.springframework.web.servlet.DispatcherServlet-Completed initialization in 2 ms
+2026-12-20 15:16:59.956 [http-nio-8080-exec-1] INFO  com.example.controller.LoginController-登入：Emp(id=null, username=songjiang, password=123456, name=null, gender=null, phone=null, job=null, salary=null, image=null, entryDate=null, deptId=null, createTime=null, updateTime=null, deptName=null, exprList=null)
+2026-12-20 15:17:00.019 [http-nio-8080-exec-1] INFO  com.zaxxer.hikari.HikariDataSource-HikariPool-1 - Starting...
+2026-12-20 15:17:00.682 [http-nio-8080-exec-1] INFO  com.zaxxer.hikari.pool.HikariPool-HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@65c4904d
+2026-12-20 15:17:00.682 [http-nio-8080-exec-1] INFO  com.zaxxer.hikari.HikariDataSource-HikariPool-1 - Start completed.
+2026-12-20 15:18:01.692 [File Watcher] INFO  o.s.b.d.a.LocalDevToolsAutoConfiguration$RestartingClassPathChangeChangedEventListener-Restarting due to 1 class path change (0 additions, 0 deletions, 1 modification)
+2026-12-20 15:18:01.698 [Thread-1] INFO  org.springframework.boot.tomcat.GracefulShutdown-Commencing graceful shutdown. Waiting for active requests to complete
+2026-12-20 15:18:01.701 [tomcat-shutdown] INFO  org.apache.coyote.http11.Http11NioProtocol-Pausing ProtocolHandler ["http-nio-8080"]
+2026-12-20 15:18:01.826 [tomcat-shutdown] INFO  org.springframework.boot.tomcat.GracefulShutdown-Graceful shutdown complete
+2026-12-20 15:18:01.827 [Thread-1] INFO  org.apache.coyote.http11.Http11NioProtocol-Stopping ProtocolHandler ["http-nio-8080"]
+2026-12-20 15:18:01.832 [Thread-1] INFO  com.zaxxer.hikari.HikariDataSource-HikariPool-1 - Shutdown initiated...
+2026-12-20 15:18:01.847 [Thread-1] INFO  com.zaxxer.hikari.HikariDataSource-HikariPool-1 - Shutdown completed.
+2026-12-20 15:18:01.951 [restartedMain] INFO  com.example.TliasApplication-Starting TliasApplication using Java 17.0.20.1 with PID 41780 (D:\notes\notes\javaWeb\项目实战\tlias\project\tlias\target\classes started by 31337 in D:\notes\notes)
+2026-12-20 15:18:01.951 [restartedMain] INFO  com.example.TliasApplication-No active profile set, falling back to 1 default profile: "default"
+2026-12-20 15:18:02.351 [restartedMain] INFO  org.springframework.boot.tomcat.TomcatWebServer-Tomcat initialized with port 8080 (http)
+2026-12-20 15:18:02.352 [restartedMain] INFO  org.apache.coyote.http11.Http11NioProtocol-Initializing ProtocolHandler ["http-nio-8080"]
+2026-12-20 15:18:02.353 [restartedMain] INFO  org.apache.catalina.core.StandardService-Starting service [Tomcat]
+2026-12-20 15:18:02.353 [restartedMain] INFO  org.apache.catalina.core.StandardEngine-Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-12-20 15:18:02.403 [restartedMain] INFO  o.s.b.w.c.servlet.WebApplicationContextInitializer-Root WebApplicationContext: initialization completed in 447 ms
+2026-12-20 15:18:02.762 [restartedMain] INFO  org.apache.coyote.http11.Http11NioProtocol-Starting ProtocolHandler ["http-nio-8080"]
+2026-12-20 15:18:02.767 [restartedMain] INFO  org.springframework.boot.tomcat.TomcatWebServer-Tomcat started on port 8080 (http) with context path '/'
+2026-12-20 15:18:02.772 [restartedMain] INFO  com.example.TliasApplication-Started TliasApplication in 0.87 seconds (process running for 105.567)
+2026-12-20 15:18:02.775 [restartedMain] INFO  o.s.b.d.a.ConditionEvaluationDeltaLoggingListener-Condition evaluation unchanged
+2026-12-20 20:19:46.222 [File Watcher] INFO  o.s.b.d.a.LocalDevToolsAutoConfiguration$RestartingClassPathChangeChangedEventListener-Restarting due to 1 class path change (1 addition, 0 deletions, 0 modifications)
+2026-12-20 20:19:46.243 [Thread-5] INFO  org.springframework.boot.tomcat.GracefulShutdown-Commencing graceful shutdown. Waiting for active requests to complete
+2026-12-20 20:19:46.248 [tomcat-shutdown] INFO  org.apache.coyote.http11.Http11NioProtocol-Pausing ProtocolHandler ["http-nio-8080"]
+2026-12-20 20:19:46.318 [tomcat-shutdown] INFO  org.springframework.boot.tomcat.GracefulShutdown-Graceful shutdown complete
+2026-12-20 20:19:46.319 [Thread-5] INFO  org.apache.coyote.http11.Http11NioProtocol-Stopping ProtocolHandler ["http-nio-8080"]
+2026-12-20 20:19:46.470 [restartedMain] INFO  com.example.TliasApplication-Starting TliasApplication using Java 17.0.20.1 with PID 41780 (D:\notes\notes\javaWeb\项目实战\tlias\project\tlias\target\classes started by 31337 in D:\notes\notes)
+2026-12-20 20:19:46.471 [restartedMain] INFO  com.example.TliasApplication-No active profile set, falling back to 1 default profile: "default"
+2026-12-20 20:19:46.852 [restartedMain] INFO  org.springframework.boot.tomcat.TomcatWebServer-Tomcat initialized with port 8080 (http)
+2026-12-20 20:19:46.855 [restartedMain] INFO  org.apache.coyote.http11.Http11NioProtocol-Initializing ProtocolHandler ["http-nio-8080"]
+2026-12-20 20:19:46.855 [restartedMain] INFO  org.apache.catalina.core.StandardService-Starting service [Tomcat]
+2026-12-20 20:19:46.855 [restartedMain] INFO  org.apache.catalina.core.StandardEngine-Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-12-20 20:19:46.885 [restartedMain] INFO  o.s.b.w.c.servlet.WebApplicationContextInitializer-Root WebApplicationContext: initialization completed in 410 ms
+2026-12-20 20:19:47.242 [restartedMain] INFO  org.apache.coyote.http11.Http11NioProtocol-Starting ProtocolHandler ["http-nio-8080"]
+2026-12-20 20:19:47.255 [restartedMain] INFO  org.springframework.boot.tomcat.TomcatWebServer-Tomcat started on port 8080 (http) with context path '/'
+2026-12-20 20:19:47.260 [restartedMain] INFO  com.example.TliasApplication-Started TliasApplication in 0.839 seconds (process running for 18210.056)
+2026-12-20 20:19:47.262 [restartedMain] INFO  o.s.b.d.a.ConditionEvaluationDeltaLoggingListener-Condition evaluation unchanged
+2026-12-20 20:19:54.833 [File Watcher] INFO  o.s.b.d.a.LocalDevToolsAutoConfiguration$RestartingClassPathChangeChangedEventListener-Restarting due to 1 class path change (0 additions, 0 deletions, 1 modification)
+2026-12-20 20:19:54.835 [Thread-9] INFO  org.springframework.boot.tomcat.GracefulShutdown-Commencing graceful shutdown. Waiting for active requests to complete
+2026-12-20 20:19:54.836 [tomcat-shutdown] INFO  org.apache.coyote.http11.Http11NioProtocol-Pausing ProtocolHandler ["http-nio-8080"]
+2026-12-20 20:19:54.952 [tomcat-shutdown] INFO  org.springframework.boot.tomcat.GracefulShutdown-Graceful shutdown complete
+2026-12-20 20:19:54.953 [Thread-9] INFO  org.apache.coyote.http11.Http11NioProtocol-Stopping ProtocolHandler ["http-nio-8080"]
+2026-12-20 20:19:55.060 [restartedMain] INFO  com.example.TliasApplication-Starting TliasApplication using Java 17.0.20.1 with PID 41780 (D:\notes\notes\javaWeb\项目实战\tlias\project\tlias\target\classes started by 31337 in D:\notes\notes)
+2026-12-20 20:19:55.061 [restartedMain] INFO  com.example.TliasApplication-No active profile set, falling back to 1 default profile: "default"
+2026-12-20 20:19:55.441 [restartedMain] INFO  org.springframework.boot.tomcat.TomcatWebServer-Tomcat initialized with port 8080 (http)
+2026-12-20 20:19:55.443 [restartedMain] INFO  org.apache.coyote.http11.Http11NioProtocol-Initializing ProtocolHandler ["http-nio-8080"]
+2026-12-20 20:19:55.444 [restartedMain] INFO  org.apache.catalina.core.StandardService-Starting service [Tomcat]
+2026-12-20 20:19:55.444 [restartedMain] INFO  org.apache.catalina.core.StandardEngine-Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-12-20 20:19:55.495 [restartedMain] INFO  o.s.b.w.c.servlet.WebApplicationContextInitializer-Root WebApplicationContext: initialization completed in 431 ms
+2026-12-20 20:19:55.734 [restartedMain] INFO  org.apache.coyote.http11.Http11NioProtocol-Starting ProtocolHandler ["http-nio-8080"]
+2026-12-20 20:19:55.739 [restartedMain] INFO  org.springframework.boot.tomcat.TomcatWebServer-Tomcat started on port 8080 (http) with context path '/'
+2026-12-20 20:19:55.743 [restartedMain] INFO  com.example.TliasApplication-Started TliasApplication in 0.729 seconds (process running for 18218.538)
+2026-12-20 20:19:55.745 [restartedMain] INFO  o.s.b.d.a.ConditionEvaluationDeltaLoggingListener-Condition evaluation unchanged
+2026-12-20 20:21:30.318 [File Watcher] INFO  o.s.b.d.a.LocalDevToolsAutoConfiguration$RestartingClassPathChangeChangedEventListener-Restarting due to 1 class path change (0 additions, 0 deletions, 1 modification)
+2026-12-20 20:21:30.320 [Thread-13] INFO  org.springframework.boot.tomcat.GracefulShutdown-Commencing graceful shutdown. Waiting for active requests to complete
+2026-12-20 20:21:30.321 [tomcat-shutdown] INFO  org.apache.coyote.http11.Http11NioProtocol-Pausing ProtocolHandler ["http-nio-8080"]
+2026-12-20 20:21:30.398 [tomcat-shutdown] INFO  org.springframework.boot.tomcat.GracefulShutdown-Graceful shutdown complete
+2026-12-20 20:21:30.399 [Thread-13] INFO  org.apache.coyote.http11.Http11NioProtocol-Stopping ProtocolHandler ["http-nio-8080"]
+2026-12-20 20:21:30.478 [restartedMain] INFO  com.example.TliasApplication-Starting TliasApplication using Java 17.0.20.1 with PID 41780 (D:\notes\notes\javaWeb\项目实战\tlias\project\tlias\target\classes started by 31337 in D:\notes\notes)
+2026-12-20 20:21:30.478 [restartedMain] INFO  com.example.TliasApplication-No active profile set, falling back to 1 default profile: "default"
+2026-12-20 20:21:30.707 [restartedMain] INFO  org.springframework.boot.tomcat.TomcatWebServer-Tomcat initialized with port 8080 (http)
+2026-12-20 20:21:30.708 [restartedMain] INFO  org.apache.coyote.http11.Http11NioProtocol-Initializing ProtocolHandler ["http-nio-8080"]
+2026-12-20 20:21:30.709 [restartedMain] INFO  org.apache.catalina.core.StandardService-Starting service [Tomcat]
+2026-12-20 20:21:30.709 [restartedMain] INFO  org.apache.catalina.core.StandardEngine-Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-12-20 20:21:30.742 [restartedMain] INFO  o.s.b.w.c.servlet.WebApplicationContextInitializer-Root WebApplicationContext: initialization completed in 261 ms
+2026-12-20 20:21:30.913 [restartedMain] INFO  org.apache.coyote.http11.Http11NioProtocol-Starting ProtocolHandler ["http-nio-8080"]
+2026-12-20 20:21:30.919 [restartedMain] INFO  org.springframework.boot.tomcat.TomcatWebServer-Tomcat started on port 8080 (http) with context path '/'
+2026-12-20 20:21:30.923 [restartedMain] INFO  com.example.TliasApplication-Started TliasApplication in 0.474 seconds (process running for 18313.718)
+2026-12-20 20:21:30.925 [restartedMain] INFO  o.s.b.d.a.ConditionEvaluationDeltaLoggingListener-Condition evaluation unchanged
+2026-12-20 20:33:40.499 [File Watcher] INFO  o.s.b.d.a.LocalDevToolsAutoConfiguration$RestartingClassPathChangeChangedEventListener-Restarting due to 1 class path change (0 additions, 0 deletions, 1 modification)
+2026-12-20 20:33:40.514 [Thread-17] INFO  org.springframework.boot.tomcat.GracefulShutdown-Commencing graceful shutdown. Waiting for active requests to complete
+2026-12-20 20:33:40.519 [tomcat-shutdown] INFO  org.apache.coyote.http11.Http11NioProtocol-Pausing ProtocolHandler ["http-nio-8080"]
+2026-12-20 20:33:40.603 [tomcat-shutdown] INFO  org.springframework.boot.tomcat.GracefulShutdown-Graceful shutdown complete
+2026-12-20 20:33:40.605 [Thread-17] INFO  org.apache.coyote.http11.Http11NioProtocol-Stopping ProtocolHandler ["http-nio-8080"]
+2026-12-20 20:33:40.783 [restartedMain] INFO  com.example.TliasApplication-Starting TliasApplication using Java 17.0.20.1 with PID 41780 (D:\notes\notes\javaWeb\项目实战\tlias\project\tlias\target\classes started by 31337 in D:\notes\notes)
+2026-12-20 20:33:40.784 [restartedMain] INFO  com.example.TliasApplication-No active profile set, falling back to 1 default profile: "default"
+2026-12-20 20:33:41.107 [restartedMain] INFO  org.springframework.boot.tomcat.TomcatWebServer-Tomcat initialized with port 8080 (http)
+2026-12-20 20:33:41.109 [restartedMain] INFO  org.apache.coyote.http11.Http11NioProtocol-Initializing ProtocolHandler ["http-nio-8080"]
+2026-12-20 20:33:41.109 [restartedMain] INFO  org.apache.catalina.core.StandardService-Starting service [Tomcat]
+2026-12-20 20:33:41.110 [restartedMain] INFO  org.apache.catalina.core.StandardEngine-Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-12-20 20:33:41.156 [restartedMain] INFO  o.s.b.w.c.servlet.WebApplicationContextInitializer-Root WebApplicationContext: initialization completed in 369 ms
+2026-12-20 20:33:41.342 [restartedMain] INFO  org.apache.coyote.http11.Http11NioProtocol-Starting ProtocolHandler ["http-nio-8080"]
+2026-12-20 20:33:41.346 [restartedMain] INFO  org.springframework.boot.tomcat.TomcatWebServer-Tomcat started on port 8080 (http) with context path '/'
+2026-12-20 20:33:41.350 [restartedMain] INFO  com.example.TliasApplication-Started TliasApplication in 0.605 seconds (process running for 19044.145)
+2026-12-20 20:33:41.350 [restartedMain] INFO  o.s.b.d.a.ConditionEvaluationDeltaLoggingListener-Condition evaluation unchanged
+2026-12-20 20:36:46.201 [File Watcher] INFO  o.s.b.d.a.LocalDevToolsAutoConfiguration$RestartingClassPathChangeChangedEventListener-Restarting due to 1 class path change (0 additions, 0 deletions, 1 modification)
+2026-12-20 20:36:46.204 [Thread-21] INFO  org.springframework.boot.tomcat.GracefulShutdown-Commencing graceful shutdown. Waiting for active requests to complete
+2026-12-20 20:36:46.205 [tomcat-shutdown] INFO  org.apache.coyote.http11.Http11NioProtocol-Pausing ProtocolHandler ["http-nio-8080"]
+2026-12-20 20:36:46.282 [tomcat-shutdown] INFO  org.springframework.boot.tomcat.GracefulShutdown-Graceful shutdown complete
+2026-12-20 20:36:46.282 [Thread-21] INFO  org.apache.coyote.http11.Http11NioProtocol-Stopping ProtocolHandler ["http-nio-8080"]
+2026-12-20 20:36:46.362 [restartedMain] INFO  com.example.TliasApplication-Starting TliasApplication using Java 17.0.20.1 with PID 41780 (D:\notes\notes\javaWeb\项目实战\tlias\project\tlias\target\classes started by 31337 in D:\notes\notes)
+2026-12-20 20:36:46.362 [restartedMain] INFO  com.example.TliasApplication-No active profile set, falling back to 1 default profile: "default"
+2026-12-20 20:36:46.559 [restartedMain] INFO  org.springframework.boot.tomcat.TomcatWebServer-Tomcat initialized with port 8080 (http)
+2026-12-20 20:36:46.560 [restartedMain] INFO  org.apache.coyote.http11.Http11NioProtocol-Initializing ProtocolHandler ["http-nio-8080"]
+2026-12-20 20:36:46.561 [restartedMain] INFO  org.apache.catalina.core.StandardService-Starting service [Tomcat]
+2026-12-20 20:36:46.561 [restartedMain] INFO  org.apache.catalina.core.StandardEngine-Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-12-20 20:36:46.589 [restartedMain] INFO  o.s.b.w.c.servlet.WebApplicationContextInitializer-Root WebApplicationContext: initialization completed in 225 ms
+2026-12-20 20:36:46.727 [restartedMain] INFO  org.apache.coyote.http11.Http11NioProtocol-Starting ProtocolHandler ["http-nio-8080"]
+2026-12-20 20:36:46.732 [restartedMain] INFO  org.springframework.boot.tomcat.TomcatWebServer-Tomcat started on port 8080 (http) with context path '/'
+2026-12-20 20:36:46.734 [restartedMain] INFO  com.example.TliasApplication-Started TliasApplication in 0.398 seconds (process running for 19229.529)
+2026-12-20 20:36:46.735 [restartedMain] INFO  o.s.b.d.a.ConditionEvaluationDeltaLoggingListener-Condition evaluation unchanged
+2026-12-20 20:47:02.840 [File Watcher] INFO  o.s.b.d.a.LocalDevToolsAutoConfiguration$RestartingClassPathChangeChangedEventListener-Restarting due to 1 class path change (1 addition, 0 deletions, 0 modifications)
+2026-12-20 20:47:02.849 [Thread-25] INFO  org.springframework.boot.tomcat.GracefulShutdown-Commencing graceful shutdown. Waiting for active requests to complete
+2026-12-20 20:47:02.852 [tomcat-shutdown] INFO  org.apache.coyote.http11.Http11NioProtocol-Pausing ProtocolHandler ["http-nio-8080"]
+2026-12-20 20:47:02.920 [tomcat-shutdown] INFO  org.springframework.boot.tomcat.GracefulShutdown-Graceful shutdown complete
+2026-12-20 20:47:02.921 [Thread-25] INFO  org.apache.coyote.http11.Http11NioProtocol-Stopping ProtocolHandler ["http-nio-8080"]
+2026-12-20 20:47:03.068 [restartedMain] INFO  com.example.TliasApplication-Starting TliasApplication using Java 17.0.20.1 with PID 41780 (D:\notes\notes\javaWeb\项目实战\tlias\project\tlias\target\classes started by 31337 in D:\notes\notes)
+2026-12-20 20:47:03.069 [restartedMain] INFO  com.example.TliasApplication-No active profile set, falling back to 1 default profile: "default"
+2026-12-20 20:47:03.289 [restartedMain] INFO  org.springframework.boot.tomcat.TomcatWebServer-Tomcat initialized with port 8080 (http)
+2026-12-20 20:47:03.289 [restartedMain] INFO  org.apache.coyote.http11.Http11NioProtocol-Initializing ProtocolHandler ["http-nio-8080"]
+2026-12-20 20:47:03.290 [restartedMain] INFO  org.apache.catalina.core.StandardService-Starting service [Tomcat]
+2026-12-20 20:47:03.290 [restartedMain] INFO  org.apache.catalina.core.StandardEngine-Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-12-20 20:47:03.326 [restartedMain] INFO  o.s.b.w.c.servlet.WebApplicationContextInitializer-Root WebApplicationContext: initialization completed in 255 ms
+2026-12-20 20:47:03.479 [restartedMain] INFO  org.apache.coyote.http11.Http11NioProtocol-Starting ProtocolHandler ["http-nio-8080"]
+2026-12-20 20:47:03.484 [restartedMain] INFO  org.springframework.boot.tomcat.TomcatWebServer-Tomcat started on port 8080 (http) with context path '/'
+2026-12-20 20:47:03.486 [restartedMain] INFO  com.example.TliasApplication-Started TliasApplication in 0.446 seconds (process running for 19846.281)
+2026-12-20 20:47:03.487 [restartedMain] INFO  o.s.b.d.a.ConditionEvaluationDeltaLoggingListener-Condition evaluation unchanged
+2026-12-20 20:47:10.056 [File Watcher] INFO  o.s.b.d.a.LocalDevToolsAutoConfiguration$RestartingClassPathChangeChangedEventListener-Restarting due to 1 class path change (0 additions, 0 deletions, 1 modification)
+2026-12-20 20:47:10.057 [Thread-29] INFO  org.springframework.boot.tomcat.GracefulShutdown-Commencing graceful shutdown. Waiting for active requests to complete
+2026-12-20 20:47:10.057 [tomcat-shutdown] INFO  org.apache.coyote.http11.Http11NioProtocol-Pausing ProtocolHandler ["http-nio-8080"]
+2026-12-20 20:47:10.165 [tomcat-shutdown] INFO  org.springframework.boot.tomcat.GracefulShutdown-Graceful shutdown complete
+2026-12-20 20:47:10.166 [Thread-29] INFO  org.apache.coyote.http11.Http11NioProtocol-Stopping ProtocolHandler ["http-nio-8080"]
+2026-12-20 20:47:10.256 [restartedMain] INFO  com.example.TliasApplication-Starting TliasApplication using Java 17.0.20.1 with PID 41780 (D:\notes\notes\javaWeb\项目实战\tlias\project\tlias\target\classes started by 31337 in D:\notes\notes)
+2026-12-20 20:47:10.257 [restartedMain] INFO  com.example.TliasApplication-No active profile set, falling back to 1 default profile: "default"
+2026-12-20 20:47:10.661 [restartedMain] INFO  org.springframework.boot.tomcat.TomcatWebServer-Tomcat initialized with port 8080 (http)
+2026-12-20 20:47:10.662 [restartedMain] INFO  org.apache.coyote.http11.Http11NioProtocol-Initializing ProtocolHandler ["http-nio-8080"]
+2026-12-20 20:47:10.663 [restartedMain] INFO  org.apache.catalina.core.StandardService-Starting service [Tomcat]
+2026-12-20 20:47:10.663 [restartedMain] INFO  org.apache.catalina.core.StandardEngine-Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-12-20 20:47:10.725 [restartedMain] INFO  o.s.b.w.c.servlet.WebApplicationContextInitializer-Root WebApplicationContext: initialization completed in 466 ms
+2026-12-20 20:47:11.054 [restartedMain] INFO  org.apache.coyote.http11.Http11NioProtocol-Starting ProtocolHandler ["http-nio-8080"]
+2026-12-20 20:47:11.063 [restartedMain] INFO  org.springframework.boot.tomcat.TomcatWebServer-Tomcat started on port 8080 (http) with context path '/'
+2026-12-20 20:47:11.066 [restartedMain] INFO  com.example.TliasApplication-Started TliasApplication in 0.843 seconds (process running for 19853.862)
+2026-12-20 20:47:11.068 [restartedMain] INFO  o.s.b.d.a.ConditionEvaluationDeltaLoggingListener-Condition evaluation unchanged
+2026-12-20 20:49:07.950 [File Watcher] INFO  o.s.b.d.a.LocalDevToolsAutoConfiguration$RestartingClassPathChangeChangedEventListener-Restarting due to 1 class path change (0 additions, 0 deletions, 1 modification)
+2026-12-20 20:49:07.952 [Thread-33] INFO  org.springframework.boot.tomcat.GracefulShutdown-Commencing graceful shutdown. Waiting for active requests to complete
+2026-12-20 20:49:07.952 [tomcat-shutdown] INFO  org.apache.coyote.http11.Http11NioProtocol-Pausing ProtocolHandler ["http-nio-8080"]
+2026-12-20 20:49:08.054 [tomcat-shutdown] INFO  org.springframework.boot.tomcat.GracefulShutdown-Graceful shutdown complete
+2026-12-20 20:49:08.056 [Thread-33] INFO  org.apache.coyote.http11.Http11NioProtocol-Stopping ProtocolHandler ["http-nio-8080"]
+2026-12-20 20:49:08.129 [restartedMain] INFO  com.example.TliasApplication-Starting TliasApplication using Java 17.0.20.1 with PID 41780 (D:\notes\notes\javaWeb\项目实战\tlias\project\tlias\target\classes started by 31337 in D:\notes\notes)
+2026-12-20 20:49:08.130 [restartedMain] INFO  com.example.TliasApplication-No active profile set, falling back to 1 default profile: "default"
+2026-12-20 20:49:08.352 [restartedMain] INFO  org.springframework.boot.tomcat.TomcatWebServer-Tomcat initialized with port 8080 (http)
+2026-12-20 20:49:08.354 [restartedMain] INFO  org.apache.coyote.http11.Http11NioProtocol-Initializing ProtocolHandler ["http-nio-8080"]
+2026-12-20 20:49:08.354 [restartedMain] INFO  org.apache.catalina.core.StandardService-Starting service [Tomcat]
+2026-12-20 20:49:08.355 [restartedMain] INFO  org.apache.catalina.core.StandardEngine-Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-12-20 20:49:08.388 [restartedMain] INFO  o.s.b.w.c.servlet.WebApplicationContextInitializer-Root WebApplicationContext: initialization completed in 256 ms
+2026-12-20 20:49:08.533 [restartedMain] INFO  org.apache.coyote.http11.Http11NioProtocol-Starting ProtocolHandler ["http-nio-8080"]
+2026-12-20 20:49:08.537 [restartedMain] INFO  org.springframework.boot.tomcat.TomcatWebServer-Tomcat started on port 8080 (http) with context path '/'
+2026-12-20 20:49:08.540 [restartedMain] INFO  com.example.TliasApplication-Started TliasApplication in 0.436 seconds (process running for 19971.335)
+2026-12-20 20:49:08.542 [restartedMain] INFO  o.s.b.d.a.ConditionEvaluationDeltaLoggingListener-Condition evaluation unchanged
+2026-12-20 20:49:23.310 [File Watcher] INFO  o.s.b.d.a.LocalDevToolsAutoConfiguration$RestartingClassPathChangeChangedEventListener-Restarting due to 1 class path change (0 additions, 0 deletions, 1 modification)
+2026-12-20 20:49:23.311 [Thread-37] INFO  org.springframework.boot.tomcat.GracefulShutdown-Commencing graceful shutdown. Waiting for active requests to complete
+2026-12-20 20:49:23.312 [tomcat-shutdown] INFO  org.apache.coyote.http11.Http11NioProtocol-Pausing ProtocolHandler ["http-nio-8080"]
+2026-12-20 20:49:23.391 [tomcat-shutdown] INFO  org.springframework.boot.tomcat.GracefulShutdown-Graceful shutdown complete
+2026-12-20 20:49:23.392 [Thread-37] INFO  org.apache.coyote.http11.Http11NioProtocol-Stopping ProtocolHandler ["http-nio-8080"]
+2026-12-20 20:49:23.470 [restartedMain] INFO  com.example.TliasApplication-Starting TliasApplication using Java 17.0.20.1 with PID 41780 (D:\notes\notes\javaWeb\项目实战\tlias\project\tlias\target\classes started by 31337 in D:\notes\notes)
+2026-12-20 20:49:23.472 [restartedMain] INFO  com.example.TliasApplication-No active profile set, falling back to 1 default profile: "default"
+2026-12-20 20:49:23.676 [restartedMain] INFO  org.springframework.boot.tomcat.TomcatWebServer-Tomcat initialized with port 8080 (http)
+2026-12-20 20:49:23.677 [restartedMain] INFO  org.apache.coyote.http11.Http11NioProtocol-Initializing ProtocolHandler ["http-nio-8080"]
+2026-12-20 20:49:23.678 [restartedMain] INFO  org.apache.catalina.core.StandardService-Starting service [Tomcat]
+2026-12-20 20:49:23.678 [restartedMain] INFO  org.apache.catalina.core.StandardEngine-Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-12-20 20:49:23.708 [restartedMain] INFO  o.s.b.w.c.servlet.WebApplicationContextInitializer-Root WebApplicationContext: initialization completed in 234 ms
+2026-12-20 20:49:23.840 [restartedMain] INFO  org.apache.coyote.http11.Http11NioProtocol-Starting ProtocolHandler ["http-nio-8080"]
+2026-12-20 20:49:23.844 [restartedMain] INFO  org.springframework.boot.tomcat.TomcatWebServer-Tomcat started on port 8080 (http) with context path '/'
+2026-12-20 20:49:23.845 [restartedMain] INFO  com.example.TliasApplication-Started TliasApplication in 0.402 seconds (process running for 19986.641)
+2026-12-20 20:49:23.846 [restartedMain] INFO  o.s.b.d.a.ConditionEvaluationDeltaLoggingListener-Condition evaluation unchanged
+2026-12-20 20:49:33.477 [File Watcher] INFO  o.s.b.d.a.LocalDevToolsAutoConfiguration$RestartingClassPathChangeChangedEventListener-Restarting due to 1 class path change (0 additions, 0 deletions, 1 modification)
+2026-12-20 20:49:33.479 [Thread-41] INFO  org.springframework.boot.tomcat.GracefulShutdown-Commencing graceful shutdown. Waiting for active requests to complete
+2026-12-20 20:49:33.479 [tomcat-shutdown] INFO  org.apache.coyote.http11.Http11NioProtocol-Pausing ProtocolHandler ["http-nio-8080"]
+2026-12-20 20:49:33.557 [tomcat-shutdown] INFO  org.springframework.boot.tomcat.GracefulShutdown-Graceful shutdown complete
+2026-12-20 20:49:33.558 [Thread-41] INFO  org.apache.coyote.http11.Http11NioProtocol-Stopping ProtocolHandler ["http-nio-8080"]
+2026-12-20 20:49:33.629 [restartedMain] INFO  com.example.TliasApplication-Starting TliasApplication using Java 17.0.20.1 with PID 41780 (D:\notes\notes\javaWeb\项目实战\tlias\project\tlias\target\classes started by 31337 in D:\notes\notes)
+2026-12-20 20:49:33.630 [restartedMain] INFO  com.example.TliasApplication-No active profile set, falling back to 1 default profile: "default"
+2026-12-20 20:49:33.792 [restartedMain] INFO  org.springframework.boot.tomcat.TomcatWebServer-Tomcat initialized with port 8080 (http)
+2026-12-20 20:49:33.793 [restartedMain] INFO  org.apache.coyote.http11.Http11NioProtocol-Initializing ProtocolHandler ["http-nio-8080"]
+2026-12-20 20:49:33.793 [restartedMain] INFO  org.apache.catalina.core.StandardService-Starting service [Tomcat]
+2026-12-20 20:49:33.793 [restartedMain] INFO  org.apache.catalina.core.StandardEngine-Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-12-20 20:49:33.819 [restartedMain] INFO  o.s.b.w.c.servlet.WebApplicationContextInitializer-Root WebApplicationContext: initialization completed in 187 ms
+2026-12-20 20:49:33.969 [restartedMain] INFO  org.apache.coyote.http11.Http11NioProtocol-Starting ProtocolHandler ["http-nio-8080"]
+2026-12-20 20:49:33.975 [restartedMain] INFO  org.springframework.boot.tomcat.TomcatWebServer-Tomcat started on port 8080 (http) with context path '/'
+2026-12-20 20:49:33.976 [restartedMain] INFO  com.example.TliasApplication-Started TliasApplication in 0.371 seconds (process running for 19996.772)
+2026-12-20 20:49:33.978 [restartedMain] INFO  o.s.b.d.a.ConditionEvaluationDeltaLoggingListener-Condition evaluation unchanged
+2026-12-20 20:50:27.699 [File Watcher] INFO  o.s.b.d.a.LocalDevToolsAutoConfiguration$RestartingClassPathChangeChangedEventListener-Restarting due to 1 class path change (0 additions, 0 deletions, 1 modification)
+2026-12-20 20:50:27.700 [Thread-45] INFO  org.springframework.boot.tomcat.GracefulShutdown-Commencing graceful shutdown. Waiting for active requests to complete
+2026-12-20 20:50:27.701 [tomcat-shutdown] INFO  org.apache.coyote.http11.Http11NioProtocol-Pausing ProtocolHandler ["http-nio-8080"]
+2026-12-20 20:50:27.793 [tomcat-shutdown] INFO  org.springframework.boot.tomcat.GracefulShutdown-Graceful shutdown complete
+2026-12-20 20:50:27.794 [Thread-45] INFO  org.apache.coyote.http11.Http11NioProtocol-Stopping ProtocolHandler ["http-nio-8080"]
+2026-12-20 20:50:27.872 [restartedMain] INFO  com.example.TliasApplication-Starting TliasApplication using Java 17.0.20.1 with PID 41780 (D:\notes\notes\javaWeb\项目实战\tlias\project\tlias\target\classes started by 31337 in D:\notes\notes)
+2026-12-20 20:50:27.873 [restartedMain] INFO  com.example.TliasApplication-No active profile set, falling back to 1 default profile: "default"
+2026-12-20 20:50:28.027 [restartedMain] INFO  org.springframework.boot.tomcat.TomcatWebServer-Tomcat initialized with port 8080 (http)
+2026-12-20 20:50:28.028 [restartedMain] INFO  org.apache.coyote.http11.Http11NioProtocol-Initializing ProtocolHandler ["http-nio-8080"]
+2026-12-20 20:50:28.028 [restartedMain] INFO  org.apache.catalina.core.StandardService-Starting service [Tomcat]
+2026-12-20 20:50:28.028 [restartedMain] INFO  org.apache.catalina.core.StandardEngine-Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-12-20 20:50:28.053 [restartedMain] INFO  o.s.b.w.c.servlet.WebApplicationContextInitializer-Root WebApplicationContext: initialization completed in 179 ms
+2026-12-20 20:50:28.166 [restartedMain] INFO  org.apache.coyote.http11.Http11NioProtocol-Starting ProtocolHandler ["http-nio-8080"]
+2026-12-20 20:50:28.171 [restartedMain] INFO  org.springframework.boot.tomcat.TomcatWebServer-Tomcat started on port 8080 (http) with context path '/'
+2026-12-20 20:50:28.173 [restartedMain] INFO  com.example.TliasApplication-Started TliasApplication in 0.323 seconds (process running for 20050.969)
+2026-12-20 20:50:28.174 [restartedMain] INFO  o.s.b.d.a.ConditionEvaluationDeltaLoggingListener-Condition evaluation unchanged
+2026-12-20 20:53:12.581 [File Watcher] INFO  o.s.b.d.a.LocalDevToolsAutoConfiguration$RestartingClassPathChangeChangedEventListener-Restarting due to 1 class path change (0 additions, 0 deletions, 1 modification)
+2026-12-20 20:53:12.582 [Thread-49] INFO  org.springframework.boot.tomcat.GracefulShutdown-Commencing graceful shutdown. Waiting for active requests to complete
+2026-12-20 20:53:12.583 [tomcat-shutdown] INFO  org.apache.coyote.http11.Http11NioProtocol-Pausing ProtocolHandler ["http-nio-8080"]
+2026-12-20 20:53:12.669 [tomcat-shutdown] INFO  org.springframework.boot.tomcat.GracefulShutdown-Graceful shutdown complete
+2026-12-20 20:53:12.669 [Thread-49] INFO  org.apache.coyote.http11.Http11NioProtocol-Stopping ProtocolHandler ["http-nio-8080"]
+2026-12-20 20:53:12.753 [restartedMain] INFO  com.example.TliasApplication-Starting TliasApplication using Java 17.0.20.1 with PID 41780 (D:\notes\notes\javaWeb\项目实战\tlias\project\tlias\target\classes started by 31337 in D:\notes\notes)
+2026-12-20 20:53:12.753 [restartedMain] INFO  com.example.TliasApplication-No active profile set, falling back to 1 default profile: "default"
+2026-12-20 20:53:12.925 [restartedMain] INFO  org.springframework.boot.tomcat.TomcatWebServer-Tomcat initialized with port 8080 (http)
+2026-12-20 20:53:12.926 [restartedMain] INFO  org.apache.coyote.http11.Http11NioProtocol-Initializing ProtocolHandler ["http-nio-8080"]
+2026-12-20 20:53:12.926 [restartedMain] INFO  org.apache.catalina.core.StandardService-Starting service [Tomcat]
+2026-12-20 20:53:12.926 [restartedMain] INFO  org.apache.catalina.core.StandardEngine-Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-12-20 20:53:12.959 [restartedMain] INFO  o.s.b.w.c.servlet.WebApplicationContextInitializer-Root WebApplicationContext: initialization completed in 204 ms
+2026-12-20 20:53:13.098 [restartedMain] INFO  org.apache.coyote.http11.Http11NioProtocol-Starting ProtocolHandler ["http-nio-8080"]
+2026-12-20 20:53:13.104 [restartedMain] INFO  org.springframework.boot.tomcat.TomcatWebServer-Tomcat started on port 8080 (http) with context path '/'
+2026-12-20 20:53:13.106 [restartedMain] INFO  com.example.TliasApplication-Started TliasApplication in 0.378 seconds (process running for 20215.901)
+2026-12-20 20:53:13.106 [restartedMain] INFO  o.s.b.d.a.ConditionEvaluationDeltaLoggingListener-Condition evaluation unchanged
+2026-12-20 20:56:03.736 [File Watcher] INFO  o.s.b.d.a.LocalDevToolsAutoConfiguration$RestartingClassPathChangeChangedEventListener-Restarting due to 1 class path change (0 additions, 0 deletions, 1 modification)
+2026-12-20 20:56:03.739 [Thread-53] INFO  org.springframework.boot.tomcat.GracefulShutdown-Commencing graceful shutdown. Waiting for active requests to complete
+2026-12-20 20:56:03.740 [tomcat-shutdown] INFO  org.apache.coyote.http11.Http11NioProtocol-Pausing ProtocolHandler ["http-nio-8080"]
+2026-12-20 20:56:03.804 [tomcat-shutdown] INFO  org.springframework.boot.tomcat.GracefulShutdown-Graceful shutdown complete
+2026-12-20 20:56:03.804 [Thread-53] INFO  org.apache.coyote.http11.Http11NioProtocol-Stopping ProtocolHandler ["http-nio-8080"]
+2026-12-20 20:56:03.877 [restartedMain] INFO  com.example.TliasApplication-Starting TliasApplication using Java 17.0.20.1 with PID 41780 (D:\notes\notes\javaWeb\项目实战\tlias\project\tlias\target\classes started by 31337 in D:\notes\notes)
+2026-12-20 20:56:03.878 [restartedMain] INFO  com.example.TliasApplication-No active profile set, falling back to 1 default profile: "default"
+2026-12-20 20:56:04.036 [restartedMain] INFO  org.springframework.boot.tomcat.TomcatWebServer-Tomcat initialized with port 8080 (http)
+2026-12-20 20:56:04.038 [restartedMain] INFO  org.apache.coyote.http11.Http11NioProtocol-Initializing ProtocolHandler ["http-nio-8080"]
+2026-12-20 20:56:04.039 [restartedMain] INFO  org.apache.catalina.core.StandardService-Starting service [Tomcat]
+2026-12-20 20:56:04.039 [restartedMain] INFO  org.apache.catalina.core.StandardEngine-Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-12-20 20:56:04.065 [restartedMain] INFO  o.s.b.w.c.servlet.WebApplicationContextInitializer-Root WebApplicationContext: initialization completed in 185 ms
+2026-12-20 20:56:04.181 [restartedMain] INFO  org.apache.coyote.http11.Http11NioProtocol-Starting ProtocolHandler ["http-nio-8080"]
+2026-12-20 20:56:04.186 [restartedMain] INFO  org.springframework.boot.tomcat.TomcatWebServer-Tomcat started on port 8080 (http) with context path '/'
+2026-12-20 20:56:04.187 [restartedMain] INFO  com.example.TliasApplication-Started TliasApplication in 0.33 seconds (process running for 20386.983)
+2026-12-20 20:56:04.188 [restartedMain] INFO  o.s.b.d.a.ConditionEvaluationDeltaLoggingListener-Condition evaluation unchanged
+2026-12-20 20:56:22.025 [File Watcher] INFO  o.s.b.d.a.LocalDevToolsAutoConfiguration$RestartingClassPathChangeChangedEventListener-Restarting due to 1 class path change (0 additions, 0 deletions, 1 modification)
+2026-12-20 20:56:22.027 [Thread-57] INFO  org.springframework.boot.tomcat.GracefulShutdown-Commencing graceful shutdown. Waiting for active requests to complete
+2026-12-20 20:56:22.029 [tomcat-shutdown] INFO  org.apache.coyote.http11.Http11NioProtocol-Pausing ProtocolHandler ["http-nio-8080"]
+2026-12-20 20:56:22.112 [tomcat-shutdown] INFO  org.springframework.boot.tomcat.GracefulShutdown-Graceful shutdown complete
+2026-12-20 20:56:22.113 [Thread-57] INFO  org.apache.coyote.http11.Http11NioProtocol-Stopping ProtocolHandler ["http-nio-8080"]
+2026-12-20 20:56:22.185 [restartedMain] INFO  com.example.TliasApplication-Starting TliasApplication using Java 17.0.20.1 with PID 41780 (D:\notes\notes\javaWeb\项目实战\tlias\project\tlias\target\classes started by 31337 in D:\notes\notes)
+2026-12-20 20:56:22.185 [restartedMain] INFO  com.example.TliasApplication-No active profile set, falling back to 1 default profile: "default"
+2026-12-20 20:56:22.358 [restartedMain] INFO  org.springframework.boot.tomcat.TomcatWebServer-Tomcat initialized with port 8080 (http)
+2026-12-20 20:56:22.358 [restartedMain] INFO  org.apache.coyote.http11.Http11NioProtocol-Initializing ProtocolHandler ["http-nio-8080"]
+2026-12-20 20:56:22.358 [restartedMain] INFO  org.apache.catalina.core.StandardService-Starting service [Tomcat]
+2026-12-20 20:56:22.360 [restartedMain] INFO  org.apache.catalina.core.StandardEngine-Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-12-20 20:56:22.387 [restartedMain] INFO  o.s.b.w.c.servlet.WebApplicationContextInitializer-Root WebApplicationContext: initialization completed in 200 ms
+2026-12-20 20:56:22.530 [restartedMain] INFO  org.apache.coyote.http11.Http11NioProtocol-Starting ProtocolHandler ["http-nio-8080"]
+2026-12-20 20:56:22.535 [restartedMain] INFO  org.springframework.boot.tomcat.TomcatWebServer-Tomcat started on port 8080 (http) with context path '/'
+2026-12-20 20:56:22.537 [restartedMain] INFO  com.example.TliasApplication-Started TliasApplication in 0.376 seconds (process running for 20405.332)
+2026-12-20 20:56:22.537 [restartedMain] INFO  o.s.b.d.a.ConditionEvaluationDeltaLoggingListener-Condition evaluation unchanged
+2026-12-20 20:57:03.960 [File Watcher] INFO  o.s.b.d.a.LocalDevToolsAutoConfiguration$RestartingClassPathChangeChangedEventListener-Restarting due to 1 class path change (0 additions, 1 deletion, 0 modifications)
+2026-12-20 20:57:03.961 [Thread-61] INFO  org.springframework.boot.tomcat.GracefulShutdown-Commencing graceful shutdown. Waiting for active requests to complete
+2026-12-20 20:57:03.961 [tomcat-shutdown] INFO  org.apache.coyote.http11.Http11NioProtocol-Pausing ProtocolHandler ["http-nio-8080"]
+2026-12-20 20:57:04.041 [tomcat-shutdown] INFO  org.springframework.boot.tomcat.GracefulShutdown-Graceful shutdown complete
+2026-12-20 20:57:04.042 [Thread-61] INFO  org.apache.coyote.http11.Http11NioProtocol-Stopping ProtocolHandler ["http-nio-8080"]
+2026-12-20 20:57:04.115 [restartedMain] INFO  com.example.TliasApplication-Starting TliasApplication using Java 17.0.20.1 with PID 41780 (D:\notes\notes\javaWeb\项目实战\tlias\project\tlias\target\classes started by 31337 in D:\notes\notes)
+2026-12-20 20:57:04.115 [restartedMain] INFO  com.example.TliasApplication-No active profile set, falling back to 1 default profile: "default"
+2026-12-20 20:57:04.296 [restartedMain] INFO  org.springframework.boot.tomcat.TomcatWebServer-Tomcat initialized with port 8080 (http)
+2026-12-20 20:57:04.297 [restartedMain] INFO  org.apache.coyote.http11.Http11NioProtocol-Initializing ProtocolHandler ["http-nio-8080"]
+2026-12-20 20:57:04.297 [restartedMain] INFO  org.apache.catalina.core.StandardService-Starting service [Tomcat]
+2026-12-20 20:57:04.298 [restartedMain] INFO  org.apache.catalina.core.StandardEngine-Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-12-20 20:57:04.324 [restartedMain] INFO  o.s.b.w.c.servlet.WebApplicationContextInitializer-Root WebApplicationContext: initialization completed in 206 ms
+2026-12-20 20:57:04.469 [restartedMain] INFO  org.apache.coyote.http11.Http11NioProtocol-Starting ProtocolHandler ["http-nio-8080"]
+2026-12-20 20:57:04.477 [restartedMain] INFO  org.springframework.boot.tomcat.TomcatWebServer-Tomcat started on port 8080 (http) with context path '/'
+2026-12-20 20:57:04.480 [restartedMain] INFO  com.example.TliasApplication-Started TliasApplication in 0.384 seconds (process running for 20447.275)
+2026-12-20 20:57:04.483 [restartedMain] INFO  o.s.b.d.a.ConditionEvaluationDeltaLoggingListener-Condition evaluation unchanged
+2026-12-20 20:58:07.341 [File Watcher] INFO  o.s.b.d.a.LocalDevToolsAutoConfiguration$RestartingClassPathChangeChangedEventListener-Restarting due to 1 class path change (0 additions, 0 deletions, 1 modification)
+2026-12-20 20:58:07.342 [Thread-65] INFO  org.springframework.boot.tomcat.GracefulShutdown-Commencing graceful shutdown. Waiting for active requests to complete
+2026-12-20 20:58:07.343 [tomcat-shutdown] INFO  org.apache.coyote.http11.Http11NioProtocol-Pausing ProtocolHandler ["http-nio-8080"]
+2026-12-20 20:58:07.426 [tomcat-shutdown] INFO  org.springframework.boot.tomcat.GracefulShutdown-Graceful shutdown complete
+2026-12-20 20:58:07.426 [Thread-65] INFO  org.apache.coyote.http11.Http11NioProtocol-Stopping ProtocolHandler ["http-nio-8080"]
+2026-12-20 20:58:07.509 [restartedMain] INFO  com.example.TliasApplication-Starting TliasApplication using Java 17.0.20.1 with PID 41780 (D:\notes\notes\javaWeb\项目实战\tlias\project\tlias\target\classes started by 31337 in D:\notes\notes)
+2026-12-20 20:58:07.510 [restartedMain] INFO  com.example.TliasApplication-No active profile set, falling back to 1 default profile: "default"
+2026-12-20 20:58:07.715 [restartedMain] INFO  org.springframework.boot.tomcat.TomcatWebServer-Tomcat initialized with port 8080 (http)
+2026-12-20 20:58:07.716 [restartedMain] INFO  org.apache.coyote.http11.Http11NioProtocol-Initializing ProtocolHandler ["http-nio-8080"]
+2026-12-20 20:58:07.717 [restartedMain] INFO  org.apache.catalina.core.StandardService-Starting service [Tomcat]
+2026-12-20 20:58:07.717 [restartedMain] INFO  org.apache.catalina.core.StandardEngine-Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-12-20 20:58:07.743 [restartedMain] INFO  o.s.b.w.c.servlet.WebApplicationContextInitializer-Root WebApplicationContext: initialization completed in 231 ms
+2026-12-20 20:58:07.889 [restartedMain] INFO  org.apache.coyote.http11.Http11NioProtocol-Starting ProtocolHandler ["http-nio-8080"]
+2026-12-20 20:58:07.894 [restartedMain] INFO  org.springframework.boot.tomcat.TomcatWebServer-Tomcat started on port 8080 (http) with context path '/'
+2026-12-20 20:58:07.896 [restartedMain] INFO  com.example.TliasApplication-Started TliasApplication in 0.418 seconds (process running for 20510.691)
+2026-12-20 20:58:07.897 [restartedMain] INFO  o.s.b.d.a.ConditionEvaluationDeltaLoggingListener-Condition evaluation unchanged
+2026-12-20 21:01:36.337 [File Watcher] INFO  o.s.b.d.a.LocalDevToolsAutoConfiguration$RestartingClassPathChangeChangedEventListener-Restarting due to 1 class path change (0 additions, 0 deletions, 1 modification)
+2026-12-20 21:01:36.340 [Thread-69] INFO  org.springframework.boot.tomcat.GracefulShutdown-Commencing graceful shutdown. Waiting for active requests to complete
+2026-12-20 21:01:36.340 [tomcat-shutdown] INFO  org.apache.coyote.http11.Http11NioProtocol-Pausing ProtocolHandler ["http-nio-8080"]
+2026-12-20 21:01:36.444 [tomcat-shutdown] INFO  org.springframework.boot.tomcat.GracefulShutdown-Graceful shutdown complete
+2026-12-20 21:01:36.445 [Thread-69] INFO  org.apache.coyote.http11.Http11NioProtocol-Stopping ProtocolHandler ["http-nio-8080"]
+2026-12-20 21:01:36.551 [restartedMain] INFO  com.example.TliasApplication-Starting TliasApplication using Java 17.0.20.1 with PID 41780 (D:\notes\notes\javaWeb\项目实战\tlias\project\tlias\target\classes started by 31337 in D:\notes\notes)
+2026-12-20 21:01:36.552 [restartedMain] INFO  com.example.TliasApplication-No active profile set, falling back to 1 default profile: "default"
+2026-12-20 21:01:36.745 [restartedMain] INFO  org.springframework.boot.tomcat.TomcatWebServer-Tomcat initialized with port 8080 (http)
+2026-12-20 21:01:36.745 [restartedMain] INFO  org.apache.coyote.http11.Http11NioProtocol-Initializing ProtocolHandler ["http-nio-8080"]
+2026-12-20 21:01:36.746 [restartedMain] INFO  org.apache.catalina.core.StandardService-Starting service [Tomcat]
+2026-12-20 21:01:36.746 [restartedMain] INFO  org.apache.catalina.core.StandardEngine-Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-12-20 21:01:36.772 [restartedMain] INFO  o.s.b.w.c.servlet.WebApplicationContextInitializer-Root WebApplicationContext: initialization completed in 217 ms
+2026-12-20 21:01:36.898 [restartedMain] INFO  org.apache.coyote.http11.Http11NioProtocol-Starting ProtocolHandler ["http-nio-8080"]
+2026-12-20 21:01:36.903 [restartedMain] INFO  org.springframework.boot.tomcat.TomcatWebServer-Tomcat started on port 8080 (http) with context path '/'
+2026-12-20 21:01:36.904 [restartedMain] INFO  com.example.TliasApplication-Started TliasApplication in 0.383 seconds (process running for 20719.7)
+2026-12-20 21:01:36.905 [restartedMain] INFO  o.s.b.d.a.ConditionEvaluationDeltaLoggingListener-Condition evaluation unchanged
+2026-12-20 21:04:09.956 [File Watcher] INFO  o.s.b.d.a.LocalDevToolsAutoConfiguration$RestartingClassPathChangeChangedEventListener-Restarting due to 1 class path change (0 additions, 0 deletions, 1 modification)
+2026-12-20 21:04:09.957 [Thread-73] INFO  org.springframework.boot.tomcat.GracefulShutdown-Commencing graceful shutdown. Waiting for active requests to complete
+2026-12-20 21:04:09.958 [tomcat-shutdown] INFO  org.apache.coyote.http11.Http11NioProtocol-Pausing ProtocolHandler ["http-nio-8080"]
+2026-12-20 21:04:10.035 [tomcat-shutdown] INFO  org.springframework.boot.tomcat.GracefulShutdown-Graceful shutdown complete
+2026-12-20 21:04:10.036 [Thread-73] INFO  org.apache.coyote.http11.Http11NioProtocol-Stopping ProtocolHandler ["http-nio-8080"]
+2026-12-20 21:04:10.102 [restartedMain] INFO  com.example.TliasApplication-Starting TliasApplication using Java 17.0.20.1 with PID 41780 (D:\notes\notes\javaWeb\项目实战\tlias\project\tlias\target\classes started by 31337 in D:\notes\notes)
+2026-12-20 21:04:10.102 [restartedMain] INFO  com.example.TliasApplication-No active profile set, falling back to 1 default profile: "default"
+2026-12-20 21:04:10.239 [restartedMain] INFO  org.springframework.boot.tomcat.TomcatWebServer-Tomcat initialized with port 8080 (http)
+2026-12-20 21:04:10.239 [restartedMain] INFO  org.apache.coyote.http11.Http11NioProtocol-Initializing ProtocolHandler ["http-nio-8080"]
+2026-12-20 21:04:10.239 [restartedMain] INFO  org.apache.catalina.core.StandardService-Starting service [Tomcat]
+2026-12-20 21:04:10.240 [restartedMain] INFO  org.apache.catalina.core.StandardEngine-Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-12-20 21:04:10.264 [restartedMain] INFO  o.s.b.w.c.servlet.WebApplicationContextInitializer-Root WebApplicationContext: initialization completed in 160 ms
+2026-12-20 21:04:10.366 [restartedMain] INFO  org.apache.coyote.http11.Http11NioProtocol-Starting ProtocolHandler ["http-nio-8080"]
+2026-12-20 21:04:10.372 [restartedMain] INFO  org.springframework.boot.tomcat.TomcatWebServer-Tomcat started on port 8080 (http) with context path '/'
+2026-12-20 21:04:10.373 [restartedMain] INFO  com.example.TliasApplication-Started TliasApplication in 0.287 seconds (process running for 20873.169)
+2026-12-20 21:04:10.374 [restartedMain] INFO  o.s.b.d.a.ConditionEvaluationDeltaLoggingListener-Condition evaluation unchanged
+2026-12-20 21:05:30.746 [File Watcher] INFO  o.s.b.d.a.LocalDevToolsAutoConfiguration$RestartingClassPathChangeChangedEventListener-Restarting due to 1 class path change (0 additions, 0 deletions, 1 modification)
+2026-12-20 21:05:30.746 [Thread-77] INFO  org.springframework.boot.tomcat.GracefulShutdown-Commencing graceful shutdown. Waiting for active requests to complete
+2026-12-20 21:05:30.746 [tomcat-shutdown] INFO  org.apache.coyote.http11.Http11NioProtocol-Pausing ProtocolHandler ["http-nio-8080"]
+2026-12-20 21:05:30.824 [tomcat-shutdown] INFO  org.springframework.boot.tomcat.GracefulShutdown-Graceful shutdown complete
+2026-12-20 21:05:30.824 [Thread-77] INFO  org.apache.coyote.http11.Http11NioProtocol-Stopping ProtocolHandler ["http-nio-8080"]
+2026-12-20 21:05:30.904 [restartedMain] INFO  com.example.TliasApplication-Starting TliasApplication using Java 17.0.20.1 with PID 41780 (D:\notes\notes\javaWeb\项目实战\tlias\project\tlias\target\classes started by 31337 in D:\notes\notes)
+2026-12-20 21:05:30.905 [restartedMain] INFO  com.example.TliasApplication-No active profile set, falling back to 1 default profile: "default"
+2026-12-20 21:05:31.064 [restartedMain] INFO  org.springframework.boot.tomcat.TomcatWebServer-Tomcat initialized with port 8080 (http)
+2026-12-20 21:05:31.065 [restartedMain] INFO  org.apache.coyote.http11.Http11NioProtocol-Initializing ProtocolHandler ["http-nio-8080"]
+2026-12-20 21:05:31.065 [restartedMain] INFO  org.apache.catalina.core.StandardService-Starting service [Tomcat]
+2026-12-20 21:05:31.065 [restartedMain] INFO  org.apache.catalina.core.StandardEngine-Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-12-20 21:05:31.090 [restartedMain] INFO  o.s.b.w.c.servlet.WebApplicationContextInitializer-Root WebApplicationContext: initialization completed in 184 ms
+2026-12-20 21:05:31.204 [restartedMain] INFO  org.apache.coyote.http11.Http11NioProtocol-Starting ProtocolHandler ["http-nio-8080"]
+2026-12-20 21:05:31.209 [restartedMain] INFO  org.springframework.boot.tomcat.TomcatWebServer-Tomcat started on port 8080 (http) with context path '/'
+2026-12-20 21:05:31.210 [restartedMain] INFO  com.example.TliasApplication-Started TliasApplication in 0.326 seconds (process running for 20954.005)
+2026-12-20 21:05:31.211 [restartedMain] INFO  o.s.b.d.a.ConditionEvaluationDeltaLoggingListener-Condition evaluation unchanged
+2026-12-20 21:06:01.327 [File Watcher] INFO  o.s.b.d.a.LocalDevToolsAutoConfiguration$RestartingClassPathChangeChangedEventListener-Restarting due to 1 class path change (0 additions, 0 deletions, 1 modification)
+2026-12-20 21:06:01.328 [Thread-81] INFO  org.springframework.boot.tomcat.GracefulShutdown-Commencing graceful shutdown. Waiting for active requests to complete
+2026-12-20 21:06:01.329 [tomcat-shutdown] INFO  org.apache.coyote.http11.Http11NioProtocol-Pausing ProtocolHandler ["http-nio-8080"]
+2026-12-20 21:06:01.388 [tomcat-shutdown] INFO  org.springframework.boot.tomcat.GracefulShutdown-Graceful shutdown complete
+2026-12-20 21:06:01.388 [Thread-81] INFO  org.apache.coyote.http11.Http11NioProtocol-Stopping ProtocolHandler ["http-nio-8080"]
+2026-12-20 21:06:01.452 [restartedMain] INFO  com.example.TliasApplication-Starting TliasApplication using Java 17.0.20.1 with PID 41780 (D:\notes\notes\javaWeb\项目实战\tlias\project\tlias\target\classes started by 31337 in D:\notes\notes)
+2026-12-20 21:06:01.452 [restartedMain] INFO  com.example.TliasApplication-No active profile set, falling back to 1 default profile: "default"
+2026-12-20 21:06:01.596 [restartedMain] INFO  org.springframework.boot.tomcat.TomcatWebServer-Tomcat initialized with port 8080 (http)
+2026-12-20 21:06:01.597 [restartedMain] INFO  org.apache.coyote.http11.Http11NioProtocol-Initializing ProtocolHandler ["http-nio-8080"]
+2026-12-20 21:06:01.597 [restartedMain] INFO  org.apache.catalina.core.StandardService-Starting service [Tomcat]
+2026-12-20 21:06:01.597 [restartedMain] INFO  org.apache.catalina.core.StandardEngine-Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-12-20 21:06:01.646 [restartedMain] INFO  o.s.b.w.c.servlet.WebApplicationContextInitializer-Root WebApplicationContext: initialization completed in 192 ms
+2026-12-20 21:06:01.816 [restartedMain] INFO  org.apache.coyote.http11.Http11NioProtocol-Starting ProtocolHandler ["http-nio-8080"]
+2026-12-20 21:06:01.823 [restartedMain] INFO  org.springframework.boot.tomcat.TomcatWebServer-Tomcat started on port 8080 (http) with context path '/'
+2026-12-20 21:06:01.827 [restartedMain] INFO  com.example.TliasApplication-Started TliasApplication in 0.391 seconds (process running for 20984.623)
+2026-12-20 21:06:01.828 [restartedMain] INFO  o.s.b.d.a.ConditionEvaluationDeltaLoggingListener-Condition evaluation unchanged
+2026-12-20 21:06:18.596 [File Watcher] INFO  o.s.b.d.a.LocalDevToolsAutoConfiguration$RestartingClassPathChangeChangedEventListener-Restarting due to 1 class path change (0 additions, 0 deletions, 1 modification)
+2026-12-20 21:06:18.597 [Thread-85] INFO  org.springframework.boot.tomcat.GracefulShutdown-Commencing graceful shutdown. Waiting for active requests to complete
+2026-12-20 21:06:18.598 [tomcat-shutdown] INFO  org.apache.coyote.http11.Http11NioProtocol-Pausing ProtocolHandler ["http-nio-8080"]
+2026-12-20 21:06:18.674 [tomcat-shutdown] INFO  org.springframework.boot.tomcat.GracefulShutdown-Graceful shutdown complete
+2026-12-20 21:06:18.674 [Thread-85] INFO  org.apache.coyote.http11.Http11NioProtocol-Stopping ProtocolHandler ["http-nio-8080"]
+2026-12-20 21:06:18.746 [restartedMain] INFO  com.example.TliasApplication-Starting TliasApplication using Java 17.0.20.1 with PID 41780 (D:\notes\notes\javaWeb\项目实战\tlias\project\tlias\target\classes started by 31337 in D:\notes\notes)
+2026-12-20 21:06:18.746 [restartedMain] INFO  com.example.TliasApplication-No active profile set, falling back to 1 default profile: "default"
+2026-12-20 21:06:18.892 [restartedMain] INFO  org.springframework.boot.tomcat.TomcatWebServer-Tomcat initialized with port 8080 (http)
+2026-12-20 21:06:18.893 [restartedMain] INFO  org.apache.coyote.http11.Http11NioProtocol-Initializing ProtocolHandler ["http-nio-8080"]
+2026-12-20 21:06:18.893 [restartedMain] INFO  org.apache.catalina.core.StandardService-Starting service [Tomcat]
+2026-12-20 21:06:18.893 [restartedMain] INFO  org.apache.catalina.core.StandardEngine-Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-12-20 21:06:18.915 [restartedMain] INFO  o.s.b.w.c.servlet.WebApplicationContextInitializer-Root WebApplicationContext: initialization completed in 168 ms
+2026-12-20 21:06:19.020 [restartedMain] INFO  org.apache.coyote.http11.Http11NioProtocol-Starting ProtocolHandler ["http-nio-8080"]
+2026-12-20 21:06:19.025 [restartedMain] INFO  org.springframework.boot.tomcat.TomcatWebServer-Tomcat started on port 8080 (http) with context path '/'
+2026-12-20 21:06:19.027 [restartedMain] INFO  com.example.TliasApplication-Started TliasApplication in 0.299 seconds (process running for 21001.822)
+2026-12-20 21:06:19.028 [restartedMain] INFO  o.s.b.d.a.ConditionEvaluationDeltaLoggingListener-Condition evaluation unchanged
+2026-12-20 21:07:17.769 [File Watcher] INFO  o.s.b.d.a.LocalDevToolsAutoConfiguration$RestartingClassPathChangeChangedEventListener-Restarting due to 1 class path change (0 additions, 0 deletions, 1 modification)
+2026-12-20 21:07:17.770 [Thread-89] INFO  org.springframework.boot.tomcat.GracefulShutdown-Commencing graceful shutdown. Waiting for active requests to complete
+2026-12-20 21:07:17.771 [tomcat-shutdown] INFO  org.apache.coyote.http11.Http11NioProtocol-Pausing ProtocolHandler ["http-nio-8080"]
+2026-12-20 21:07:17.836 [tomcat-shutdown] INFO  org.springframework.boot.tomcat.GracefulShutdown-Graceful shutdown complete
+2026-12-20 21:07:17.836 [Thread-89] INFO  org.apache.coyote.http11.Http11NioProtocol-Stopping ProtocolHandler ["http-nio-8080"]
+2026-12-20 21:07:17.903 [restartedMain] INFO  com.example.TliasApplication-Starting TliasApplication using Java 17.0.20.1 with PID 41780 (D:\notes\notes\javaWeb\项目实战\tlias\project\tlias\target\classes started by 31337 in D:\notes\notes)
+2026-12-20 21:07:17.903 [restartedMain] INFO  com.example.TliasApplication-No active profile set, falling back to 1 default profile: "default"
+2026-12-20 21:07:18.051 [restartedMain] INFO  org.springframework.boot.tomcat.TomcatWebServer-Tomcat initialized with port 8080 (http)
+2026-12-20 21:07:18.051 [restartedMain] INFO  org.apache.coyote.http11.Http11NioProtocol-Initializing ProtocolHandler ["http-nio-8080"]
+2026-12-20 21:07:18.052 [restartedMain] INFO  org.apache.catalina.core.StandardService-Starting service [Tomcat]
+2026-12-20 21:07:18.052 [restartedMain] INFO  org.apache.catalina.core.StandardEngine-Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-12-20 21:07:18.110 [restartedMain] INFO  o.s.b.w.c.servlet.WebApplicationContextInitializer-Root WebApplicationContext: initialization completed in 206 ms
+2026-12-20 21:07:18.293 [restartedMain] INFO  org.apache.coyote.http11.Http11NioProtocol-Starting ProtocolHandler ["http-nio-8080"]
+2026-12-20 21:07:18.301 [restartedMain] INFO  org.springframework.boot.tomcat.TomcatWebServer-Tomcat started on port 8080 (http) with context path '/'
+2026-12-20 21:07:18.304 [restartedMain] INFO  com.example.TliasApplication-Started TliasApplication in 0.418 seconds (process running for 21061.1)
+2026-12-20 21:07:18.306 [restartedMain] INFO  o.s.b.d.a.ConditionEvaluationDeltaLoggingListener-Condition evaluation unchanged
+2026-12-20 21:08:04.730 [File Watcher] INFO  o.s.b.d.a.LocalDevToolsAutoConfiguration$RestartingClassPathChangeChangedEventListener-Restarting due to 1 class path change (0 additions, 0 deletions, 1 modification)
+2026-12-20 21:08:04.731 [Thread-93] INFO  org.springframework.boot.tomcat.GracefulShutdown-Commencing graceful shutdown. Waiting for active requests to complete
+2026-12-20 21:08:04.731 [tomcat-shutdown] INFO  org.apache.coyote.http11.Http11NioProtocol-Pausing ProtocolHandler ["http-nio-8080"]
+2026-12-20 21:08:04.805 [tomcat-shutdown] INFO  org.springframework.boot.tomcat.GracefulShutdown-Graceful shutdown complete
+2026-12-20 21:08:04.806 [Thread-93] INFO  org.apache.coyote.http11.Http11NioProtocol-Stopping ProtocolHandler ["http-nio-8080"]
+2026-12-20 21:08:04.874 [restartedMain] INFO  com.example.TliasApplication-Starting TliasApplication using Java 17.0.20.1 with PID 41780 (D:\notes\notes\javaWeb\项目实战\tlias\project\tlias\target\classes started by 31337 in D:\notes\notes)
+2026-12-20 21:08:04.875 [restartedMain] INFO  com.example.TliasApplication-No active profile set, falling back to 1 default profile: "default"
+2026-12-20 21:08:05.007 [restartedMain] INFO  org.springframework.boot.tomcat.TomcatWebServer-Tomcat initialized with port 8080 (http)
+2026-12-20 21:08:05.007 [restartedMain] INFO  org.apache.coyote.http11.Http11NioProtocol-Initializing ProtocolHandler ["http-nio-8080"]
+2026-12-20 21:08:05.008 [restartedMain] INFO  org.apache.catalina.core.StandardService-Starting service [Tomcat]
+2026-12-20 21:08:05.008 [restartedMain] INFO  org.apache.catalina.core.StandardEngine-Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-12-20 21:08:05.028 [restartedMain] INFO  o.s.b.w.c.servlet.WebApplicationContextInitializer-Root WebApplicationContext: initialization completed in 152 ms
+2026-12-20 21:08:05.114 [restartedMain] INFO  org.apache.coyote.http11.Http11NioProtocol-Starting ProtocolHandler ["http-nio-8080"]
+2026-12-20 21:08:05.119 [restartedMain] INFO  org.springframework.boot.tomcat.TomcatWebServer-Tomcat started on port 8080 (http) with context path '/'
+2026-12-20 21:08:05.120 [restartedMain] INFO  com.example.TliasApplication-Started TliasApplication in 0.262 seconds (process running for 21107.916)
+2026-12-20 21:08:05.122 [restartedMain] INFO  o.s.b.d.a.ConditionEvaluationDeltaLoggingListener-Condition evaluation unchanged
+2026-12-20 21:08:26.368 [http-nio-8080-exec-1] INFO  o.a.c.core.ContainerBase.[Tomcat].[localhost].[/]-Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-20 21:08:26.368 [http-nio-8080-exec-1] INFO  org.springframework.web.servlet.DispatcherServlet-Initializing Servlet 'dispatcherServlet'
+2026-12-20 21:08:26.372 [http-nio-8080-exec-1] INFO  org.springframework.web.servlet.DispatcherServlet-Completed initialization in 4 ms
+2026-12-20 21:08:26.381 [http-nio-8080-exec-1] INFO  com.example.controller.LoginController-登入：Emp(id=null, username=songjiang, password=123456, name=null, gender=null, phone=null, job=null, salary=null, image=null, entryDate=null, deptId=null, createTime=null, updateTime=null, deptName=null, exprList=null)
+2026-12-20 21:08:26.392 [http-nio-8080-exec-1] INFO  com.zaxxer.hikari.HikariDataSource-HikariPool-2 - Starting...
+2026-12-20 21:08:26.430 [http-nio-8080-exec-1] INFO  com.zaxxer.hikari.pool.HikariPool-HikariPool-2 - Added connection com.mysql.cj.jdbc.ConnectionImpl@61b5082c
+2026-12-20 21:08:26.430 [http-nio-8080-exec-1] INFO  com.zaxxer.hikari.HikariDataSource-HikariPool-2 - Start completed.
+2026-12-20 21:08:26.438 [http-nio-8080-exec-1] INFO  com.example.service.impl.EmpServiceImpl-生成令牌：eyJhbGciOiJIUzI1NiJ9.eyJuYW1lIjoi5a6L5rGfIiwidXNlcm5hbWUiOiJzb25namlhbmciLCJleHAiOjE3OTc4MTUzMDZ9.LZ7NAFQTj1QVTXq2C6BLdiPCxI4UQtHyJsaZPxt__P4
+2026-12-20 21:08:47.559 [File Watcher] INFO  o.s.b.d.a.LocalDevToolsAutoConfiguration$RestartingClassPathChangeChangedEventListener-Restarting due to 1 class path change (0 additions, 0 deletions, 1 modification)
+2026-12-20 21:08:47.560 [Thread-97] INFO  org.springframework.boot.tomcat.GracefulShutdown-Commencing graceful shutdown. Waiting for active requests to complete
+2026-12-20 21:08:47.560 [tomcat-shutdown] INFO  org.apache.coyote.http11.Http11NioProtocol-Pausing ProtocolHandler ["http-nio-8080"]
+2026-12-20 21:08:47.628 [tomcat-shutdown] INFO  org.springframework.boot.tomcat.GracefulShutdown-Graceful shutdown complete
+2026-12-20 21:08:47.629 [Thread-97] INFO  org.apache.coyote.http11.Http11NioProtocol-Stopping ProtocolHandler ["http-nio-8080"]
+2026-12-20 21:08:47.629 [Thread-97] INFO  com.zaxxer.hikari.HikariDataSource-HikariPool-2 - Shutdown initiated...
+2026-12-20 21:08:47.633 [Thread-97] INFO  com.zaxxer.hikari.HikariDataSource-HikariPool-2 - Shutdown completed.
+2026-12-20 21:08:47.697 [restartedMain] INFO  com.example.TliasApplication-Starting TliasApplication using Java 17.0.20.1 with PID 41780 (D:\notes\notes\javaWeb\项目实战\tlias\project\tlias\target\classes started by 31337 in D:\notes\notes)
+2026-12-20 21:08:47.698 [restartedMain] INFO  com.example.TliasApplication-No active profile set, falling back to 1 default profile: "default"
+2026-12-20 21:08:47.823 [restartedMain] INFO  org.springframework.boot.tomcat.TomcatWebServer-Tomcat initialized with port 8080 (http)
+2026-12-20 21:08:47.824 [restartedMain] INFO  org.apache.coyote.http11.Http11NioProtocol-Initializing ProtocolHandler ["http-nio-8080"]
+2026-12-20 21:08:47.824 [restartedMain] INFO  org.apache.catalina.core.StandardService-Starting service [Tomcat]
+2026-12-20 21:08:47.824 [restartedMain] INFO  org.apache.catalina.core.StandardEngine-Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-12-20 21:08:47.847 [restartedMain] INFO  o.s.b.w.c.servlet.WebApplicationContextInitializer-Root WebApplicationContext: initialization completed in 149 ms
+2026-12-20 21:08:47.942 [restartedMain] INFO  org.apache.coyote.http11.Http11NioProtocol-Starting ProtocolHandler ["http-nio-8080"]
+2026-12-20 21:08:47.947 [restartedMain] INFO  org.springframework.boot.tomcat.TomcatWebServer-Tomcat started on port 8080 (http) with context path '/'
+2026-12-20 21:08:47.948 [restartedMain] INFO  com.example.TliasApplication-Started TliasApplication in 0.266 seconds (process running for 21150.743)
+2026-12-20 21:08:47.948 [restartedMain] INFO  o.s.b.d.a.ConditionEvaluationDeltaLoggingListener-Condition evaluation unchanged
+2026-12-20 21:09:03.741 [File Watcher] INFO  o.s.b.d.a.LocalDevToolsAutoConfiguration$RestartingClassPathChangeChangedEventListener-Restarting due to 1 class path change (0 additions, 0 deletions, 1 modification)
+2026-12-20 21:09:03.743 [Thread-101] INFO  org.springframework.boot.tomcat.GracefulShutdown-Commencing graceful shutdown. Waiting for active requests to complete
+2026-12-20 21:09:03.743 [tomcat-shutdown] INFO  org.apache.coyote.http11.Http11NioProtocol-Pausing ProtocolHandler ["http-nio-8080"]
+2026-12-20 21:09:03.814 [tomcat-shutdown] INFO  org.springframework.boot.tomcat.GracefulShutdown-Graceful shutdown complete
+2026-12-20 21:09:03.814 [Thread-101] INFO  org.apache.coyote.http11.Http11NioProtocol-Stopping ProtocolHandler ["http-nio-8080"]
+2026-12-20 21:09:03.884 [restartedMain] INFO  com.example.TliasApplication-Starting TliasApplication using Java 17.0.20.1 with PID 41780 (D:\notes\notes\javaWeb\项目实战\tlias\project\tlias\target\classes started by 31337 in D:\notes\notes)
+2026-12-20 21:09:03.884 [restartedMain] INFO  com.example.TliasApplication-No active profile set, falling back to 1 default profile: "default"
+2026-12-20 21:09:04.037 [restartedMain] INFO  org.springframework.boot.tomcat.TomcatWebServer-Tomcat initialized with port 8080 (http)
+2026-12-20 21:09:04.037 [restartedMain] INFO  org.apache.coyote.http11.Http11NioProtocol-Initializing ProtocolHandler ["http-nio-8080"]
+2026-12-20 21:09:04.037 [restartedMain] INFO  org.apache.catalina.core.StandardService-Starting service [Tomcat]
+2026-12-20 21:09:04.037 [restartedMain] INFO  org.apache.catalina.core.StandardEngine-Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-12-20 21:09:04.064 [restartedMain] INFO  o.s.b.w.c.servlet.WebApplicationContextInitializer-Root WebApplicationContext: initialization completed in 179 ms
+2026-12-20 21:09:04.154 [restartedMain] INFO  org.apache.coyote.http11.Http11NioProtocol-Starting ProtocolHandler ["http-nio-8080"]
+2026-12-20 21:09:04.157 [restartedMain] INFO  org.springframework.boot.tomcat.TomcatWebServer-Tomcat started on port 8080 (http) with context path '/'
+2026-12-20 21:09:04.158 [restartedMain] INFO  com.example.TliasApplication-Started TliasApplication in 0.291 seconds (process running for 21166.954)
+2026-12-20 21:09:04.159 [restartedMain] INFO  o.s.b.d.a.ConditionEvaluationDeltaLoggingListener-Condition evaluation unchanged
+2026-12-20 21:09:18.931 [File Watcher] INFO  o.s.b.d.a.LocalDevToolsAutoConfiguration$RestartingClassPathChangeChangedEventListener-Restarting due to 1 class path change (0 additions, 0 deletions, 1 modification)
+2026-12-20 21:09:18.931 [Thread-105] INFO  org.springframework.boot.tomcat.GracefulShutdown-Commencing graceful shutdown. Waiting for active requests to complete
+2026-12-20 21:09:18.933 [tomcat-shutdown] INFO  org.apache.coyote.http11.Http11NioProtocol-Pausing ProtocolHandler ["http-nio-8080"]
+2026-12-20 21:09:19.003 [tomcat-shutdown] INFO  org.springframework.boot.tomcat.GracefulShutdown-Graceful shutdown complete
+2026-12-20 21:09:19.003 [Thread-105] INFO  org.apache.coyote.http11.Http11NioProtocol-Stopping ProtocolHandler ["http-nio-8080"]
+2026-12-20 21:09:19.072 [restartedMain] INFO  com.example.TliasApplication-Starting TliasApplication using Java 17.0.20.1 with PID 41780 (D:\notes\notes\javaWeb\项目实战\tlias\project\tlias\target\classes started by 31337 in D:\notes\notes)
+2026-12-20 21:09:19.072 [restartedMain] INFO  com.example.TliasApplication-No active profile set, falling back to 1 default profile: "default"
+2026-12-20 21:09:19.219 [restartedMain] INFO  org.springframework.boot.tomcat.TomcatWebServer-Tomcat initialized with port 8080 (http)
+2026-12-20 21:09:19.220 [restartedMain] INFO  org.apache.coyote.http11.Http11NioProtocol-Initializing ProtocolHandler ["http-nio-8080"]
+2026-12-20 21:09:19.220 [restartedMain] INFO  org.apache.catalina.core.StandardService-Starting service [Tomcat]
+2026-12-20 21:09:19.220 [restartedMain] INFO  org.apache.catalina.core.StandardEngine-Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-12-20 21:09:19.246 [restartedMain] INFO  o.s.b.w.c.servlet.WebApplicationContextInitializer-Root WebApplicationContext: initialization completed in 173 ms
+2026-12-20 21:09:19.333 [restartedMain] INFO  org.apache.coyote.http11.Http11NioProtocol-Starting ProtocolHandler ["http-nio-8080"]
+2026-12-20 21:09:19.339 [restartedMain] INFO  org.springframework.boot.tomcat.TomcatWebServer-Tomcat started on port 8080 (http) with context path '/'
+2026-12-20 21:09:19.340 [restartedMain] INFO  com.example.TliasApplication-Started TliasApplication in 0.284 seconds (process running for 21182.135)
+2026-12-20 21:09:19.340 [restartedMain] INFO  o.s.b.d.a.ConditionEvaluationDeltaLoggingListener-Condition evaluation unchanged
+2026-12-20 21:09:33.081 [File Watcher] INFO  o.s.b.d.a.LocalDevToolsAutoConfiguration$RestartingClassPathChangeChangedEventListener-Restarting due to 1 class path change (0 additions, 0 deletions, 1 modification)
+2026-12-20 21:09:33.082 [Thread-109] INFO  org.springframework.boot.tomcat.GracefulShutdown-Commencing graceful shutdown. Waiting for active requests to complete
+2026-12-20 21:09:33.082 [tomcat-shutdown] INFO  org.apache.coyote.http11.Http11NioProtocol-Pausing ProtocolHandler ["http-nio-8080"]
+2026-12-20 21:09:33.152 [tomcat-shutdown] INFO  org.springframework.boot.tomcat.GracefulShutdown-Graceful shutdown complete
+2026-12-20 21:09:33.152 [Thread-109] INFO  org.apache.coyote.http11.Http11NioProtocol-Stopping ProtocolHandler ["http-nio-8080"]
+2026-12-20 21:09:33.220 [restartedMain] INFO  com.example.TliasApplication-Starting TliasApplication using Java 17.0.20.1 with PID 41780 (D:\notes\notes\javaWeb\项目实战\tlias\project\tlias\target\classes started by 31337 in D:\notes\notes)
+2026-12-20 21:09:33.221 [restartedMain] INFO  com.example.TliasApplication-No active profile set, falling back to 1 default profile: "default"
+2026-12-20 21:09:33.377 [restartedMain] INFO  org.springframework.boot.tomcat.TomcatWebServer-Tomcat initialized with port 8080 (http)
+2026-12-20 21:09:33.378 [restartedMain] INFO  org.apache.coyote.http11.Http11NioProtocol-Initializing ProtocolHandler ["http-nio-8080"]
+2026-12-20 21:09:33.378 [restartedMain] INFO  org.apache.catalina.core.StandardService-Starting service [Tomcat]
+2026-12-20 21:09:33.378 [restartedMain] INFO  org.apache.catalina.core.StandardEngine-Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-12-20 21:09:33.405 [restartedMain] INFO  o.s.b.w.c.servlet.WebApplicationContextInitializer-Root WebApplicationContext: initialization completed in 183 ms
+2026-12-20 21:09:33.516 [restartedMain] INFO  org.apache.coyote.http11.Http11NioProtocol-Starting ProtocolHandler ["http-nio-8080"]
+2026-12-20 21:09:33.521 [restartedMain] INFO  org.springframework.boot.tomcat.TomcatWebServer-Tomcat started on port 8080 (http) with context path '/'
+2026-12-20 21:09:33.522 [restartedMain] INFO  com.example.TliasApplication-Started TliasApplication in 0.318 seconds (process running for 21196.318)
+2026-12-20 21:09:33.523 [restartedMain] INFO  o.s.b.d.a.ConditionEvaluationDeltaLoggingListener-Condition evaluation unchanged
+2026-12-20 21:09:47.253 [File Watcher] INFO  o.s.b.d.a.LocalDevToolsAutoConfiguration$RestartingClassPathChangeChangedEventListener-Restarting due to 1 class path change (0 additions, 0 deletions, 1 modification)
+2026-12-20 21:09:47.254 [Thread-113] INFO  org.springframework.boot.tomcat.GracefulShutdown-Commencing graceful shutdown. Waiting for active requests to complete
+2026-12-20 21:09:47.254 [tomcat-shutdown] INFO  org.apache.coyote.http11.Http11NioProtocol-Pausing ProtocolHandler ["http-nio-8080"]
+2026-12-20 21:09:47.330 [tomcat-shutdown] INFO  org.springframework.boot.tomcat.GracefulShutdown-Graceful shutdown complete
+2026-12-20 21:09:47.330 [Thread-113] INFO  org.apache.coyote.http11.Http11NioProtocol-Stopping ProtocolHandler ["http-nio-8080"]
+2026-12-20 21:09:47.407 [restartedMain] INFO  com.example.TliasApplication-Starting TliasApplication using Java 17.0.20.1 with PID 41780 (D:\notes\notes\javaWeb\项目实战\tlias\project\tlias\target\classes started by 31337 in D:\notes\notes)
+2026-12-20 21:09:47.407 [restartedMain] INFO  com.example.TliasApplication-No active profile set, falling back to 1 default profile: "default"
+2026-12-20 21:09:47.536 [restartedMain] INFO  org.springframework.boot.tomcat.TomcatWebServer-Tomcat initialized with port 8080 (http)
+2026-12-20 21:09:47.537 [restartedMain] INFO  org.apache.coyote.http11.Http11NioProtocol-Initializing ProtocolHandler ["http-nio-8080"]
+2026-12-20 21:09:47.537 [restartedMain] INFO  org.apache.catalina.core.StandardService-Starting service [Tomcat]
+2026-12-20 21:09:47.537 [restartedMain] INFO  org.apache.catalina.core.StandardEngine-Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-12-20 21:09:47.559 [restartedMain] INFO  o.s.b.w.c.servlet.WebApplicationContextInitializer-Root WebApplicationContext: initialization completed in 150 ms
+2026-12-20 21:09:47.646 [restartedMain] INFO  org.apache.coyote.http11.Http11NioProtocol-Starting ProtocolHandler ["http-nio-8080"]
+2026-12-20 21:09:47.650 [restartedMain] INFO  org.springframework.boot.tomcat.TomcatWebServer-Tomcat started on port 8080 (http) with context path '/'
+2026-12-20 21:09:47.652 [restartedMain] INFO  com.example.TliasApplication-Started TliasApplication in 0.262 seconds (process running for 21210.447)
+2026-12-20 21:09:47.652 [restartedMain] INFO  o.s.b.d.a.ConditionEvaluationDeltaLoggingListener-Condition evaluation unchanged
+2026-12-20 21:10:04.169 [http-nio-8080-exec-1] INFO  o.a.c.core.ContainerBase.[Tomcat].[localhost].[/]-Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-20 21:10:04.169 [http-nio-8080-exec-1] INFO  org.springframework.web.servlet.DispatcherServlet-Initializing Servlet 'dispatcherServlet'
+2026-12-20 21:10:04.170 [http-nio-8080-exec-1] INFO  org.springframework.web.servlet.DispatcherServlet-Completed initialization in 1 ms
+2026-12-20 21:10:04.177 [http-nio-8080-exec-1] INFO  com.example.controller.LoginController-登入：Emp(id=null, username=songjiang, password=123456, name=null, gender=null, phone=null, job=null, salary=null, image=null, entryDate=null, deptId=null, createTime=null, updateTime=null, deptName=null, exprList=null)
+2026-12-20 21:10:04.178 [http-nio-8080-exec-1] INFO  com.zaxxer.hikari.HikariDataSource-HikariPool-3 - Starting...
+2026-12-20 21:10:04.194 [http-nio-8080-exec-1] INFO  com.zaxxer.hikari.pool.HikariPool-HikariPool-3 - Added connection com.mysql.cj.jdbc.ConnectionImpl@6a3e44c6
+2026-12-20 21:10:04.194 [http-nio-8080-exec-1] INFO  com.zaxxer.hikari.HikariDataSource-HikariPool-3 - Start completed.
+2026-12-20 21:10:04.200 [http-nio-8080-exec-1] INFO  com.example.service.impl.EmpServiceImpl-生成令牌：eyJhbGciOiJIUzI1NiJ9.eyJuYW1lIjoi5a6L5rGfIiwidXNlcm5hbWUiOiJzb25namlhbmciLCJleHAiOjE3OTc4MTU0MDR9.d6kqJSWE75Nn8HIWcqV8iVh5N1dXKQ4GNyOgshWWvGc
+2026-12-20 21:20:25.040 [File Watcher] INFO  o.s.b.d.a.LocalDevToolsAutoConfiguration$RestartingClassPathChangeChangedEventListener-Restarting due to 1 class path change (0 additions, 0 deletions, 1 modification)
+2026-12-20 21:20:25.054 [Thread-117] INFO  org.springframework.boot.tomcat.GracefulShutdown-Commencing graceful shutdown. Waiting for active requests to complete
+2026-12-20 21:20:25.058 [tomcat-shutdown] INFO  org.apache.coyote.http11.Http11NioProtocol-Pausing ProtocolHandler ["http-nio-8080"]
+2026-12-20 21:20:25.192 [tomcat-shutdown] INFO  org.springframework.boot.tomcat.GracefulShutdown-Graceful shutdown complete
+2026-12-20 21:20:25.195 [Thread-117] INFO  org.apache.coyote.http11.Http11NioProtocol-Stopping ProtocolHandler ["http-nio-8080"]
+2026-12-20 21:20:25.202 [Thread-117] INFO  com.zaxxer.hikari.HikariDataSource-HikariPool-3 - Shutdown initiated...
+2026-12-20 21:20:25.213 [Thread-117] INFO  com.zaxxer.hikari.HikariDataSource-HikariPool-3 - Shutdown completed.
+2026-12-20 21:20:25.451 [restartedMain] INFO  com.example.TliasApplication-Starting TliasApplication using Java 17.0.20.1 with PID 41780 (D:\notes\notes\javaWeb\项目实战\tlias\project\tlias\target\classes started by 31337 in D:\notes\notes)
+2026-12-20 21:20:25.453 [restartedMain] INFO  com.example.TliasApplication-No active profile set, falling back to 1 default profile: "default"
+2026-12-20 21:20:25.701 [restartedMain] INFO  org.springframework.boot.tomcat.TomcatWebServer-Tomcat initialized with port 8080 (http)
+2026-12-20 21:20:25.703 [restartedMain] INFO  org.apache.coyote.http11.Http11NioProtocol-Initializing ProtocolHandler ["http-nio-8080"]
+2026-12-20 21:20:25.703 [restartedMain] INFO  org.apache.catalina.core.StandardService-Starting service [Tomcat]
+2026-12-20 21:20:25.703 [restartedMain] INFO  org.apache.catalina.core.StandardEngine-Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-12-20 21:20:25.743 [restartedMain] INFO  o.s.b.w.c.servlet.WebApplicationContextInitializer-Root WebApplicationContext: initialization completed in 288 ms
+2026-12-20 21:20:25.890 [restartedMain] INFO  org.apache.coyote.http11.Http11NioProtocol-Starting ProtocolHandler ["http-nio-8080"]
+2026-12-20 21:20:25.895 [restartedMain] INFO  org.springframework.boot.tomcat.TomcatWebServer-Tomcat started on port 8080 (http) with context path '/'
+2026-12-20 21:20:25.897 [restartedMain] INFO  com.example.TliasApplication-Started TliasApplication in 0.484 seconds (process running for 21848.692)
+2026-12-20 21:20:25.898 [restartedMain] INFO  o.s.b.d.a.ConditionEvaluationDeltaLoggingListener-Condition evaluation unchanged
+2026-12-20 21:21:10.408 [File Watcher] INFO  o.s.b.d.a.LocalDevToolsAutoConfiguration$RestartingClassPathChangeChangedEventListener-Restarting due to 1 class path change (0 additions, 0 deletions, 1 modification)
+2026-12-20 21:21:10.409 [Thread-121] INFO  org.springframework.boot.tomcat.GracefulShutdown-Commencing graceful shutdown. Waiting for active requests to complete
+2026-12-20 21:21:10.409 [tomcat-shutdown] INFO  org.apache.coyote.http11.Http11NioProtocol-Pausing ProtocolHandler ["http-nio-8080"]
+2026-12-20 21:21:10.484 [tomcat-shutdown] INFO  org.springframework.boot.tomcat.GracefulShutdown-Graceful shutdown complete
+2026-12-20 21:21:10.485 [Thread-121] INFO  org.apache.coyote.http11.Http11NioProtocol-Stopping ProtocolHandler ["http-nio-8080"]
+2026-12-20 21:21:10.563 [restartedMain] INFO  com.example.TliasApplication-Starting TliasApplication using Java 17.0.20.1 with PID 41780 (D:\notes\notes\javaWeb\项目实战\tlias\project\tlias\target\classes started by 31337 in D:\notes\notes)
+2026-12-20 21:21:10.564 [restartedMain] INFO  com.example.TliasApplication-No active profile set, falling back to 1 default profile: "default"
+2026-12-20 21:21:10.727 [restartedMain] INFO  org.springframework.boot.tomcat.TomcatWebServer-Tomcat initialized with port 8080 (http)
+2026-12-20 21:21:10.727 [restartedMain] INFO  org.apache.coyote.http11.Http11NioProtocol-Initializing ProtocolHandler ["http-nio-8080"]
+2026-12-20 21:21:10.728 [restartedMain] INFO  org.apache.catalina.core.StandardService-Starting service [Tomcat]
+2026-12-20 21:21:10.728 [restartedMain] INFO  org.apache.catalina.core.StandardEngine-Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-12-20 21:21:10.754 [restartedMain] INFO  o.s.b.w.c.servlet.WebApplicationContextInitializer-Root WebApplicationContext: initialization completed in 189 ms
+2026-12-20 21:21:10.868 [restartedMain] INFO  org.apache.coyote.http11.Http11NioProtocol-Starting ProtocolHandler ["http-nio-8080"]
+2026-12-20 21:21:10.873 [restartedMain] INFO  org.springframework.boot.tomcat.TomcatWebServer-Tomcat started on port 8080 (http) with context path '/'
+2026-12-20 21:21:10.875 [restartedMain] INFO  com.example.TliasApplication-Started TliasApplication in 0.331 seconds (process running for 21893.67)
+2026-12-20 21:21:10.876 [restartedMain] INFO  o.s.b.d.a.ConditionEvaluationDeltaLoggingListener-Condition evaluation unchanged
+2026-12-20 21:22:07.491 [http-nio-8080-exec-1] INFO  o.a.c.core.ContainerBase.[Tomcat].[localhost].[/]-Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-20 21:22:07.491 [http-nio-8080-exec-1] INFO  org.springframework.web.servlet.DispatcherServlet-Initializing Servlet 'dispatcherServlet'
+2026-12-20 21:22:07.491 [http-nio-8080-exec-1] INFO  org.springframework.web.servlet.DispatcherServlet-Completed initialization in 0 ms
+2026-12-20 21:22:07.499 [http-nio-8080-exec-1] INFO  com.example.controller.LoginController-登入：Emp(id=null, username=, password=, name=null, gender=null, phone=null, job=null, salary=null, image=null, entryDate=null, deptId=null, createTime=null, updateTime=null, deptName=null, exprList=null)
+2026-12-20 21:22:07.503 [http-nio-8080-exec-1] INFO  com.zaxxer.hikari.HikariDataSource-HikariPool-4 - Starting...
+2026-12-20 21:22:07.525 [http-nio-8080-exec-1] INFO  com.zaxxer.hikari.pool.HikariPool-HikariPool-4 - Added connection com.mysql.cj.jdbc.ConnectionImpl@3940afcd
+2026-12-20 21:22:07.526 [http-nio-8080-exec-1] INFO  com.zaxxer.hikari.HikariDataSource-HikariPool-4 - Start completed.
+2026-12-20 21:23:10.295 [File Watcher] INFO  o.s.b.d.a.LocalDevToolsAutoConfiguration$RestartingClassPathChangeChangedEventListener-Restarting due to 1 class path change (0 additions, 0 deletions, 1 modification)
+2026-12-20 21:23:10.297 [Thread-125] INFO  org.springframework.boot.tomcat.GracefulShutdown-Commencing graceful shutdown. Waiting for active requests to complete
+2026-12-20 21:23:10.297 [tomcat-shutdown] INFO  org.apache.coyote.http11.Http11NioProtocol-Pausing ProtocolHandler ["http-nio-8080"]
+2026-12-20 21:23:10.373 [tomcat-shutdown] INFO  org.springframework.boot.tomcat.GracefulShutdown-Graceful shutdown complete
+2026-12-20 21:23:10.373 [Thread-125] INFO  org.apache.coyote.http11.Http11NioProtocol-Stopping ProtocolHandler ["http-nio-8080"]
+2026-12-20 21:23:10.375 [Thread-125] INFO  com.zaxxer.hikari.HikariDataSource-HikariPool-4 - Shutdown initiated...
+2026-12-20 21:23:10.379 [Thread-125] INFO  com.zaxxer.hikari.HikariDataSource-HikariPool-4 - Shutdown completed.
+2026-12-20 21:23:10.506 [restartedMain] INFO  com.example.TliasApplication-Starting TliasApplication using Java 17.0.20.1 with PID 41780 (D:\notes\notes\javaWeb\项目实战\tlias\project\tlias\target\classes started by 31337 in D:\notes\notes)
+2026-12-20 21:23:10.506 [restartedMain] INFO  com.example.TliasApplication-No active profile set, falling back to 1 default profile: "default"
+2026-12-20 21:23:10.679 [restartedMain] INFO  org.springframework.boot.tomcat.TomcatWebServer-Tomcat initialized with port 8080 (http)
+2026-12-20 21:23:10.680 [restartedMain] INFO  org.apache.coyote.http11.Http11NioProtocol-Initializing ProtocolHandler ["http-nio-8080"]
+2026-12-20 21:23:10.680 [restartedMain] INFO  org.apache.catalina.core.StandardService-Starting service [Tomcat]
+2026-12-20 21:23:10.681 [restartedMain] INFO  org.apache.catalina.core.StandardEngine-Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-12-20 21:23:10.709 [restartedMain] INFO  o.s.b.w.c.servlet.WebApplicationContextInitializer-Root WebApplicationContext: initialization completed in 196 ms
+2026-12-20 21:23:10.824 [restartedMain] INFO  org.apache.coyote.http11.Http11NioProtocol-Starting ProtocolHandler ["http-nio-8080"]
+2026-12-20 21:23:10.830 [restartedMain] INFO  org.springframework.boot.tomcat.TomcatWebServer-Tomcat started on port 8080 (http) with context path '/'
+2026-12-20 21:23:10.832 [restartedMain] INFO  com.example.TliasApplication-Started TliasApplication in 0.352 seconds (process running for 22013.628)
+2026-12-20 21:23:10.833 [restartedMain] INFO  o.s.b.d.a.ConditionEvaluationDeltaLoggingListener-Condition evaluation unchanged
+2026-12-20 21:25:31.839 [File Watcher] INFO  o.s.b.d.a.LocalDevToolsAutoConfiguration$RestartingClassPathChangeChangedEventListener-Restarting due to 1 class path change (0 additions, 0 deletions, 1 modification)
+2026-12-20 21:25:31.840 [Thread-129] INFO  org.springframework.boot.tomcat.GracefulShutdown-Commencing graceful shutdown. Waiting for active requests to complete
+2026-12-20 21:25:31.840 [tomcat-shutdown] INFO  org.apache.coyote.http11.Http11NioProtocol-Pausing ProtocolHandler ["http-nio-8080"]
+2026-12-20 21:25:31.909 [tomcat-shutdown] INFO  org.springframework.boot.tomcat.GracefulShutdown-Graceful shutdown complete
+2026-12-20 21:25:31.909 [Thread-129] INFO  org.apache.coyote.http11.Http11NioProtocol-Stopping ProtocolHandler ["http-nio-8080"]
+2026-12-20 21:25:31.978 [restartedMain] INFO  com.example.TliasApplication-Starting TliasApplication using Java 17.0.20.1 with PID 41780 (D:\notes\notes\javaWeb\项目实战\tlias\project\tlias\target\classes started by 31337 in D:\notes\notes)
+2026-12-20 21:25:31.979 [restartedMain] INFO  com.example.TliasApplication-No active profile set, falling back to 1 default profile: "default"
+2026-12-20 21:25:32.110 [restartedMain] INFO  org.springframework.boot.tomcat.TomcatWebServer-Tomcat initialized with port 8080 (http)
+2026-12-20 21:25:32.110 [restartedMain] INFO  org.apache.coyote.http11.Http11NioProtocol-Initializing ProtocolHandler ["http-nio-8080"]
+2026-12-20 21:25:32.110 [restartedMain] INFO  org.apache.catalina.core.StandardService-Starting service [Tomcat]
+2026-12-20 21:25:32.111 [restartedMain] INFO  org.apache.catalina.core.StandardEngine-Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-12-20 21:25:32.133 [restartedMain] INFO  o.s.b.w.c.servlet.WebApplicationContextInitializer-Root WebApplicationContext: initialization completed in 153 ms
+2026-12-20 21:25:32.226 [restartedMain] INFO  org.apache.coyote.http11.Http11NioProtocol-Starting ProtocolHandler ["http-nio-8080"]
+2026-12-20 21:25:32.231 [restartedMain] INFO  org.springframework.boot.tomcat.TomcatWebServer-Tomcat started on port 8080 (http) with context path '/'
+2026-12-20 21:25:32.233 [restartedMain] INFO  com.example.TliasApplication-Started TliasApplication in 0.271 seconds (process running for 22155.028)
+2026-12-20 21:25:32.233 [restartedMain] INFO  o.s.b.d.a.ConditionEvaluationDeltaLoggingListener-Condition evaluation unchanged
+2026-12-20 21:26:29.047 [File Watcher] INFO  o.s.b.d.a.LocalDevToolsAutoConfiguration$RestartingClassPathChangeChangedEventListener-Restarting due to 1 class path change (0 additions, 0 deletions, 1 modification)
+2026-12-20 21:26:29.049 [Thread-133] INFO  org.springframework.boot.tomcat.GracefulShutdown-Commencing graceful shutdown. Waiting for active requests to complete
+2026-12-20 21:26:29.050 [tomcat-shutdown] INFO  org.apache.coyote.http11.Http11NioProtocol-Pausing ProtocolHandler ["http-nio-8080"]
+2026-12-20 21:26:29.143 [tomcat-shutdown] INFO  org.springframework.boot.tomcat.GracefulShutdown-Graceful shutdown complete
+2026-12-20 21:26:29.143 [Thread-133] INFO  org.apache.coyote.http11.Http11NioProtocol-Stopping ProtocolHandler ["http-nio-8080"]
+2026-12-20 21:26:29.223 [restartedMain] INFO  com.example.TliasApplication-Starting TliasApplication using Java 17.0.20.1 with PID 41780 (D:\notes\notes\javaWeb\项目实战\tlias\project\tlias\target\classes started by 31337 in D:\notes\notes)
+2026-12-20 21:26:29.224 [restartedMain] INFO  com.example.TliasApplication-No active profile set, falling back to 1 default profile: "default"
+2026-12-20 21:26:29.392 [restartedMain] INFO  org.springframework.boot.tomcat.TomcatWebServer-Tomcat initialized with port 8080 (http)
+2026-12-20 21:26:29.393 [restartedMain] INFO  org.apache.coyote.http11.Http11NioProtocol-Initializing ProtocolHandler ["http-nio-8080"]
+2026-12-20 21:26:29.393 [restartedMain] INFO  org.apache.catalina.core.StandardService-Starting service [Tomcat]
+2026-12-20 21:26:29.394 [restartedMain] INFO  org.apache.catalina.core.StandardEngine-Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-12-20 21:26:29.419 [restartedMain] INFO  o.s.b.w.c.servlet.WebApplicationContextInitializer-Root WebApplicationContext: initialization completed in 193 ms
+2026-12-20 21:26:29.516 [restartedMain] INFO  org.apache.coyote.http11.Http11NioProtocol-Starting ProtocolHandler ["http-nio-8080"]
+2026-12-20 21:26:29.522 [restartedMain] INFO  org.springframework.boot.tomcat.TomcatWebServer-Tomcat started on port 8080 (http) with context path '/'
+2026-12-20 21:26:29.523 [restartedMain] INFO  com.example.TliasApplication-Started TliasApplication in 0.318 seconds (process running for 22212.318)
+2026-12-20 21:26:29.524 [restartedMain] INFO  o.s.b.d.a.ConditionEvaluationDeltaLoggingListener-Condition evaluation unchanged
+2026-12-20 21:26:53.540 [File Watcher] INFO  o.s.b.d.a.LocalDevToolsAutoConfiguration$RestartingClassPathChangeChangedEventListener-Restarting due to 1 class path change (0 additions, 0 deletions, 1 modification)
+2026-12-20 21:26:53.541 [Thread-137] INFO  org.springframework.boot.tomcat.GracefulShutdown-Commencing graceful shutdown. Waiting for active requests to complete
+2026-12-20 21:26:53.541 [tomcat-shutdown] INFO  org.apache.coyote.http11.Http11NioProtocol-Pausing ProtocolHandler ["http-nio-8080"]
+2026-12-20 21:26:53.603 [tomcat-shutdown] INFO  org.springframework.boot.tomcat.GracefulShutdown-Graceful shutdown complete
+2026-12-20 21:26:53.603 [Thread-137] INFO  org.apache.coyote.http11.Http11NioProtocol-Stopping ProtocolHandler ["http-nio-8080"]
+2026-12-20 21:26:53.675 [restartedMain] INFO  com.example.TliasApplication-Starting TliasApplication using Java 17.0.20.1 with PID 41780 (D:\notes\notes\javaWeb\项目实战\tlias\project\tlias\target\classes started by 31337 in D:\notes\notes)
+2026-12-20 21:26:53.676 [restartedMain] INFO  com.example.TliasApplication-No active profile set, falling back to 1 default profile: "default"
+2026-12-20 21:26:53.798 [restartedMain] INFO  org.springframework.boot.tomcat.TomcatWebServer-Tomcat initialized with port 8080 (http)
+2026-12-20 21:26:53.800 [restartedMain] INFO  org.apache.coyote.http11.Http11NioProtocol-Initializing ProtocolHandler ["http-nio-8080"]
+2026-12-20 21:26:53.801 [restartedMain] INFO  org.apache.catalina.core.StandardService-Starting service [Tomcat]
+2026-12-20 21:26:53.801 [restartedMain] INFO  org.apache.catalina.core.StandardEngine-Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-12-20 21:26:53.828 [restartedMain] INFO  o.s.b.w.c.servlet.WebApplicationContextInitializer-Root WebApplicationContext: initialization completed in 151 ms
+2026-12-20 21:26:53.922 [restartedMain] INFO  org.apache.coyote.http11.Http11NioProtocol-Starting ProtocolHandler ["http-nio-8080"]
+2026-12-20 21:26:53.927 [restartedMain] INFO  org.springframework.boot.tomcat.TomcatWebServer-Tomcat started on port 8080 (http) with context path '/'
+2026-12-20 21:26:53.928 [restartedMain] INFO  com.example.TliasApplication-Started TliasApplication in 0.269 seconds (process running for 22236.723)
+2026-12-20 21:26:53.929 [restartedMain] INFO  o.s.b.d.a.ConditionEvaluationDeltaLoggingListener-Condition evaluation unchanged
+2026-12-20 21:26:57.415 [File Watcher] INFO  o.s.b.d.a.LocalDevToolsAutoConfiguration$RestartingClassPathChangeChangedEventListener-Restarting due to 1 class path change (0 additions, 0 deletions, 1 modification)
+2026-12-20 21:26:57.417 [Thread-141] INFO  org.springframework.boot.tomcat.GracefulShutdown-Commencing graceful shutdown. Waiting for active requests to complete
+2026-12-20 21:26:57.418 [tomcat-shutdown] INFO  org.apache.coyote.http11.Http11NioProtocol-Pausing ProtocolHandler ["http-nio-8080"]
+2026-12-20 21:26:57.488 [tomcat-shutdown] INFO  org.springframework.boot.tomcat.GracefulShutdown-Graceful shutdown complete
+2026-12-20 21:26:57.489 [Thread-141] INFO  org.apache.coyote.http11.Http11NioProtocol-Stopping ProtocolHandler ["http-nio-8080"]
+2026-12-20 21:26:57.564 [restartedMain] INFO  com.example.TliasApplication-Starting TliasApplication using Java 17.0.20.1 with PID 41780 (D:\notes\notes\javaWeb\项目实战\tlias\project\tlias\target\classes started by 31337 in D:\notes\notes)
+2026-12-20 21:26:57.565 [restartedMain] INFO  com.example.TliasApplication-No active profile set, falling back to 1 default profile: "default"
+2026-12-20 21:26:57.743 [restartedMain] INFO  org.springframework.boot.tomcat.TomcatWebServer-Tomcat initialized with port 8080 (http)
+2026-12-20 21:26:57.744 [restartedMain] INFO  org.apache.coyote.http11.Http11NioProtocol-Initializing ProtocolHandler ["http-nio-8080"]
+2026-12-20 21:26:57.744 [restartedMain] INFO  org.apache.catalina.core.StandardService-Starting service [Tomcat]
+2026-12-20 21:26:57.744 [restartedMain] INFO  org.apache.catalina.core.StandardEngine-Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-12-20 21:26:57.767 [restartedMain] INFO  o.s.b.w.c.servlet.WebApplicationContextInitializer-Root WebApplicationContext: initialization completed in 201 ms
+2026-12-20 21:26:57.859 [restartedMain] INFO  org.apache.coyote.http11.Http11NioProtocol-Starting ProtocolHandler ["http-nio-8080"]
+2026-12-20 21:26:57.863 [restartedMain] INFO  org.springframework.boot.tomcat.TomcatWebServer-Tomcat started on port 8080 (http) with context path '/'
+2026-12-20 21:26:57.864 [restartedMain] INFO  com.example.TliasApplication-Started TliasApplication in 0.319 seconds (process running for 22240.66)
+2026-12-20 21:26:57.865 [restartedMain] INFO  o.s.b.d.a.ConditionEvaluationDeltaLoggingListener-Condition evaluation unchanged
+2026-12-20 21:28:16.096 [File Watcher] INFO  o.s.b.d.a.LocalDevToolsAutoConfiguration$RestartingClassPathChangeChangedEventListener-Restarting due to 1 class path change (0 additions, 0 deletions, 1 modification)
+2026-12-20 21:28:16.097 [Thread-145] INFO  org.springframework.boot.tomcat.GracefulShutdown-Commencing graceful shutdown. Waiting for active requests to complete
+2026-12-20 21:28:16.100 [tomcat-shutdown] INFO  org.apache.coyote.http11.Http11NioProtocol-Pausing ProtocolHandler ["http-nio-8080"]
+2026-12-20 21:28:16.180 [tomcat-shutdown] INFO  org.springframework.boot.tomcat.GracefulShutdown-Graceful shutdown complete
+2026-12-20 21:28:16.180 [Thread-145] INFO  org.apache.coyote.http11.Http11NioProtocol-Stopping ProtocolHandler ["http-nio-8080"]
+2026-12-20 21:28:16.250 [restartedMain] INFO  com.example.TliasApplication-Starting TliasApplication using Java 17.0.20.1 with PID 41780 (D:\notes\notes\javaWeb\项目实战\tlias\project\tlias\target\classes started by 31337 in D:\notes\notes)
+2026-12-20 21:28:16.250 [restartedMain] INFO  com.example.TliasApplication-No active profile set, falling back to 1 default profile: "default"
+2026-12-20 21:28:16.379 [restartedMain] INFO  org.springframework.boot.tomcat.TomcatWebServer-Tomcat initialized with port 8080 (http)
+2026-12-20 21:28:16.379 [restartedMain] INFO  org.apache.coyote.http11.Http11NioProtocol-Initializing ProtocolHandler ["http-nio-8080"]
+2026-12-20 21:28:16.380 [restartedMain] INFO  org.apache.catalina.core.StandardService-Starting service [Tomcat]
+2026-12-20 21:28:16.380 [restartedMain] INFO  org.apache.catalina.core.StandardEngine-Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-12-20 21:28:16.412 [restartedMain] INFO  o.s.b.w.c.servlet.WebApplicationContextInitializer-Root WebApplicationContext: initialization completed in 160 ms
+2026-12-20 21:28:16.522 [restartedMain] INFO  org.apache.coyote.http11.Http11NioProtocol-Starting ProtocolHandler ["http-nio-8080"]
+2026-12-20 21:28:16.528 [restartedMain] INFO  org.springframework.boot.tomcat.TomcatWebServer-Tomcat started on port 8080 (http) with context path '/'
+2026-12-20 21:28:16.529 [restartedMain] INFO  com.example.TliasApplication-Started TliasApplication in 0.295 seconds (process running for 22319.324)
+2026-12-20 21:28:16.530 [restartedMain] INFO  o.s.b.d.a.ConditionEvaluationDeltaLoggingListener-Condition evaluation unchanged
+2026-12-20 21:28:25.352 [http-nio-8080-exec-1] INFO  o.a.c.core.ContainerBase.[Tomcat].[localhost].[/]-Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-20 21:28:25.352 [http-nio-8080-exec-1] INFO  org.springframework.web.servlet.DispatcherServlet-Initializing Servlet 'dispatcherServlet'
+2026-12-20 21:28:25.353 [http-nio-8080-exec-1] INFO  org.springframework.web.servlet.DispatcherServlet-Completed initialization in 1 ms
+2026-12-20 21:28:35.359 [File Watcher] INFO  o.s.b.d.a.LocalDevToolsAutoConfiguration$RestartingClassPathChangeChangedEventListener-Restarting due to 1 class path change (0 additions, 0 deletions, 1 modification)
+2026-12-20 21:28:35.360 [Thread-149] INFO  org.springframework.boot.tomcat.GracefulShutdown-Commencing graceful shutdown. Waiting for active requests to complete
+2026-12-20 21:28:35.361 [tomcat-shutdown] INFO  org.apache.coyote.http11.Http11NioProtocol-Pausing ProtocolHandler ["http-nio-8080"]
+2026-12-20 21:28:35.469 [tomcat-shutdown] INFO  org.springframework.boot.tomcat.GracefulShutdown-Graceful shutdown complete
+2026-12-20 21:28:35.469 [Thread-149] INFO  org.apache.coyote.http11.Http11NioProtocol-Stopping ProtocolHandler ["http-nio-8080"]
+2026-12-20 21:28:35.572 [restartedMain] INFO  com.example.TliasApplication-Starting TliasApplication using Java 17.0.20.1 with PID 41780 (D:\notes\notes\javaWeb\项目实战\tlias\project\tlias\target\classes started by 31337 in D:\notes\notes)
+2026-12-20 21:28:35.572 [restartedMain] INFO  com.example.TliasApplication-No active profile set, falling back to 1 default profile: "default"
+2026-12-20 21:28:35.802 [restartedMain] INFO  org.springframework.boot.tomcat.TomcatWebServer-Tomcat initialized with port 8080 (http)
+2026-12-20 21:28:35.803 [restartedMain] INFO  org.apache.coyote.http11.Http11NioProtocol-Initializing ProtocolHandler ["http-nio-8080"]
+2026-12-20 21:28:35.803 [restartedMain] INFO  org.apache.catalina.core.StandardService-Starting service [Tomcat]
+2026-12-20 21:28:35.803 [restartedMain] INFO  org.apache.catalina.core.StandardEngine-Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-12-20 21:28:35.835 [restartedMain] INFO  o.s.b.w.c.servlet.WebApplicationContextInitializer-Root WebApplicationContext: initialization completed in 260 ms
+2026-12-20 21:28:35.971 [restartedMain] INFO  org.apache.coyote.http11.Http11NioProtocol-Starting ProtocolHandler ["http-nio-8080"]
+2026-12-20 21:28:35.973 [restartedMain] INFO  org.springframework.boot.tomcat.TomcatWebServer-Tomcat started on port 8080 (http) with context path '/'
+2026-12-20 21:28:35.978 [restartedMain] INFO  com.example.TliasApplication-Started TliasApplication in 0.427 seconds (process running for 22338.773)
+2026-12-20 21:28:35.979 [restartedMain] INFO  o.s.b.d.a.ConditionEvaluationDeltaLoggingListener-Condition evaluation unchanged
+2026-12-20 21:28:36.444 [http-nio-8080-exec-1] INFO  o.a.c.core.ContainerBase.[Tomcat].[localhost].[/]-Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-20 21:28:36.444 [http-nio-8080-exec-1] INFO  org.springframework.web.servlet.DispatcherServlet-Initializing Servlet 'dispatcherServlet'
+2026-12-20 21:28:36.444 [http-nio-8080-exec-1] INFO  org.springframework.web.servlet.DispatcherServlet-Completed initialization in 0 ms
+2026-12-20 21:28:36.444 [http-nio-8080-exec-1] INFO  com.example.filter.TokenFilter-令牌为空
+2026-12-20 21:28:36.444 [http-nio-8080-exec-2] INFO  com.example.filter.TokenFilter-令牌为空
+2026-12-20 21:28:51.632 [http-nio-8080-exec-3] INFO  com.example.filter.TokenFilter-令牌为空
+2026-12-20 21:28:51.662 [http-nio-8080-exec-6] INFO  com.example.filter.TokenFilter-令牌为空
+2026-12-20 21:29:00.392 [http-nio-8080-exec-5] INFO  com.example.filter.TokenFilter-登录
+2026-12-20 21:29:00.400 [http-nio-8080-exec-5] INFO  com.example.controller.LoginController-登入：Emp(id=null, username=songjiang, password=123456, name=null, gender=null, phone=null, job=null, salary=null, image=null, entryDate=null, deptId=null, createTime=null, updateTime=null, deptName=null, exprList=null)
+2026-12-20 21:29:00.401 [http-nio-8080-exec-5] INFO  com.zaxxer.hikari.HikariDataSource-HikariPool-5 - Starting...
+2026-12-20 21:29:00.427 [http-nio-8080-exec-5] INFO  com.zaxxer.hikari.pool.HikariPool-HikariPool-5 - Added connection com.mysql.cj.jdbc.ConnectionImpl@422785d8
+2026-12-20 21:29:00.428 [http-nio-8080-exec-5] INFO  com.zaxxer.hikari.HikariDataSource-HikariPool-5 - Start completed.
+2026-12-20 21:29:00.435 [http-nio-8080-exec-5] INFO  com.example.service.impl.EmpServiceImpl-生成令牌：eyJhbGciOiJIUzI1NiJ9.eyJuYW1lIjoi5a6L5rGfIiwidXNlcm5hbWUiOiJzb25namlhbmciLCJleHAiOjE3OTc4MTY1NDB9.Z2WXiFBIxwqlypbsnCM6sEtKh0zhIi0XfqvzAPbnBaQ
+2026-12-20 21:29:02.209 [http-nio-8080-exec-7] INFO  com.example.filter.TokenFilter-令牌正确
+2026-12-20 21:29:02.209 [http-nio-8080-exec-4] INFO  com.example.filter.TokenFilter-令牌正确
+2026-12-20 21:29:02.288 [http-nio-8080-exec-4] INFO  com.example.controller.ClazzContoller-查询信息：ClazzQueryParam(name=, begin=null, end=null, page=1, pageSize=10)
+2026-12-20 21:29:02.459 [http-nio-8080-exec-4] INFO  com.example.service.impl.ClazzsServiceImpl-完整查询:Page{count=true, pageNum=1, pageSize=10, startRow=0, endRow=10, total=9, pages=1, reasonable=false, pageSizeZero=false}[Clazz(id=4, name=前端就业90期, room=210, beginDate=2023-07-10, endDate=2024-01-20, masterId=3, subject=2, createTime=2023-06-01T17:45:12, updateTime=2023-06-01T17:45:12, status=null, masterName=卢俊义), Clazz(id=5, name=JavaEE就业165期, room=108, beginDate=2023-06-15, endDate=2023-12-25, masterId=6, subject=1, createTime=2023-06-01T17:45:40, updateTime=2023-06-01T17:45:40, status=null, masterName=扈三娘), Clazz(id=6, name=JavaEE就业166期, room=105, beginDate=2023-07-20, endDate=2024-02-20, masterId=20, subject=1, createTime=2023-06-01T17:46:10, updateTime=2023-06-01T17:46:10, status=null, masterName=阮小二), Clazz(id=7, name=大数据就业58期, room=209, beginDate=2023-08-01, endDate=2024-02-15, masterId=7, subject=3, createTime=2023-06-01T17:51:21, updateTime=2023-06-01T17:51:21, status=null, masterName=柴进), Clazz(id=8, name=JavaEE就业167期, room=325, beginDate=2023-11-20, endDate=2024-05-10, masterId=36, subject=1, createTime=2023-11-15T11:35:46, updateTime=2023-12-13T14:31:24, status=null, masterName=令狐冲), Clazz(id=9, name=覃国平就更好了, room=irurer, beginDate=2027-08-17, endDate=2026-01-10, masterId=76, subject=70, createTime=null, updateTime=2026-12-19T20:06:02, status=null, masterName=阿松大地方), Clazz(id=11, name=发士大对话, room=111, beginDate=2026-12-01, endDate=2026-12-31, masterId=null, subject=1, createTime=null, updateTime=2026-12-18T21:47:06, status=null, masterName=null), Clazz(id=12, name=爱风尘放大, room=1321, beginDate=2026-12-01, endDate=2026-12-15, masterId=null, subject=2, createTime=null, updateTime=2026-12-17T21:27:28, status=null, masterName=null), Clazz(id=13, name=阿凡达第三个安抚爱是, room=3233, beginDate=2026-12-03, endDate=2026-12-24, masterId=null, subject=3, createTime=null, updateTime=2026-12-17T20:42:36, status=null, masterName=null)]
+2026-12-20 21:29:02.468 [http-nio-8080-exec-4] INFO  com.example.service.impl.ClazzsServiceImpl-总块数:9
+2026-12-20 21:29:02.468 [http-nio-8080-exec-4] INFO  com.example.service.impl.ClazzsServiceImpl-分页结果:Page{count=true, pageNum=1, pageSize=10, startRow=0, endRow=10, total=9, pages=1, reasonable=false, pageSizeZero=false}[Clazz(id=4, name=前端就业90期, room=210, beginDate=2023-07-10, endDate=2024-01-20, masterId=3, subject=2, createTime=2023-06-01T17:45:12, updateTime=2023-06-01T17:45:12, status=null, masterName=卢俊义), Clazz(id=5, name=JavaEE就业165期, room=108, beginDate=2023-06-15, endDate=2023-12-25, masterId=6, subject=1, createTime=2023-06-01T17:45:40, updateTime=2023-06-01T17:45:40, status=null, masterName=扈三娘), Clazz(id=6, name=JavaEE就业166期, room=105, beginDate=2023-07-20, endDate=2024-02-20, masterId=20, subject=1, createTime=2023-06-01T17:46:10, updateTime=2023-06-01T17:46:10, status=null, masterName=阮小二), Clazz(id=7, name=大数据就业58期, room=209, beginDate=2023-08-01, endDate=2024-02-15, masterId=7, subject=3, createTime=2023-06-01T17:51:21, updateTime=2023-06-01T17:51:21, status=null, masterName=柴进), Clazz(id=8, name=JavaEE就业167期, room=325, beginDate=2023-11-20, endDate=2024-05-10, masterId=36, subject=1, createTime=2023-11-15T11:35:46, updateTime=2023-12-13T14:31:24, status=null, masterName=令狐冲), Clazz(id=9, name=覃国平就更好了, room=irurer, beginDate=2027-08-17, endDate=2026-01-10, masterId=76, subject=70, createTime=null, updateTime=2026-12-19T20:06:02, status=null, masterName=阿松大地方), Clazz(id=11, name=发士大对话, room=111, beginDate=2026-12-01, endDate=2026-12-31, masterId=null, subject=1, createTime=null, updateTime=2026-12-18T21:47:06, status=null, masterName=null), Clazz(id=12, name=爱风尘放大, room=1321, beginDate=2026-12-01, endDate=2026-12-15, masterId=null, subject=2, createTime=null, updateTime=2026-12-17T21:27:28, status=null, masterName=null), Clazz(id=13, name=阿凡达第三个安抚爱是, room=3233, beginDate=2026-12-03, endDate=2026-12-24, masterId=null, subject=3, createTime=null, updateTime=2026-12-17T20:42:36, status=null, masterName=null)]
+2026-12-20 21:29:02.471 [http-nio-8080-exec-4] INFO  com.example.service.impl.ClazzsServiceImpl-分页结果:PageResult(total=9, rows=Page{count=true, pageNum=1, pageSize=10, startRow=0, endRow=10, total=9, pages=1, reasonable=false, pageSizeZero=false}[Clazz(id=4, name=前端就业90期, room=210, beginDate=2023-07-10, endDate=2024-01-20, masterId=3, subject=2, createTime=2023-06-01T17:45:12, updateTime=2023-06-01T17:45:12, status=已结课, masterName=卢俊义), Clazz(id=5, name=JavaEE就业165期, room=108, beginDate=2023-06-15, endDate=2023-12-25, masterId=6, subject=1, createTime=2023-06-01T17:45:40, updateTime=2023-06-01T17:45:40, status=已结课, masterName=扈三娘), Clazz(id=6, name=JavaEE就业166期, room=105, beginDate=2023-07-20, endDate=2024-02-20, masterId=20, subject=1, createTime=2023-06-01T17:46:10, updateTime=2023-06-01T17:46:10, status=已结课, masterName=阮小二), Clazz(id=7, name=大数据就业58期, room=209, beginDate=2023-08-01, endDate=2024-02-15, masterId=7, subject=3, createTime=2023-06-01T17:51:21, updateTime=2023-06-01T17:51:21, status=已结课, masterName=柴进), Clazz(id=8, name=JavaEE就业167期, room=325, beginDate=2023-11-20, endDate=2024-05-10, masterId=36, subject=1, createTime=2023-11-15T11:35:46, updateTime=2023-12-13T14:31:24, status=已结课, masterName=令狐冲), Clazz(id=9, name=覃国平就更好了, room=irurer, beginDate=2027-08-17, endDate=2026-01-10, masterId=76, subject=70, createTime=null, updateTime=2026-12-19T20:06:02, status=未开班, masterName=阿松大地方), Clazz(id=11, name=发士大对话, room=111, beginDate=2026-12-01, endDate=2026-12-31, masterId=null, subject=1, createTime=null, updateTime=2026-12-18T21:47:06, status=已开班, masterName=null), Clazz(id=12, name=爱风尘放大, room=1321, beginDate=2026-12-01, endDate=2026-12-15, masterId=null, subject=2, createTime=null, updateTime=2026-12-17T21:27:28, status=已结课, masterName=null), Clazz(id=13, name=阿凡达第三个安抚爱是, room=3233, beginDate=2026-12-03, endDate=2026-12-24, masterId=null, subject=3, createTime=null, updateTime=2026-12-17T20:42:36, status=已开班, masterName=null)])
+2026-12-20 21:29:02.474 [http-nio-8080-exec-4] INFO  com.example.controller.ClazzContoller-返回结果PageResult(total=9, rows=Page{count=true, pageNum=1, pageSize=10, startRow=0, endRow=10, total=9, pages=1, reasonable=false, pageSizeZero=false}[Clazz(id=4, name=前端就业90期, room=210, beginDate=2023-07-10, endDate=2024-01-20, masterId=3, subject=2, createTime=2023-06-01T17:45:12, updateTime=2023-06-01T17:45:12, status=已结课, masterName=卢俊义), Clazz(id=5, name=JavaEE就业165期, room=108, beginDate=2023-06-15, endDate=2023-12-25, masterId=6, subject=1, createTime=2023-06-01T17:45:40, updateTime=2023-06-01T17:45:40, status=已结课, masterName=扈三娘), Clazz(id=6, name=JavaEE就业166期, room=105, beginDate=2023-07-20, endDate=2024-02-20, masterId=20, subject=1, createTime=2023-06-01T17:46:10, updateTime=2023-06-01T17:46:10, status=已结课, masterName=阮小二), Clazz(id=7, name=大数据就业58期, room=209, beginDate=2023-08-01, endDate=2024-02-15, masterId=7, subject=3, createTime=2023-06-01T17:51:21, updateTime=2023-06-01T17:51:21, status=已结课, masterName=柴进), Clazz(id=8, name=JavaEE就业167期, room=325, beginDate=2023-11-20, endDate=2024-05-10, masterId=36, subject=1, createTime=2023-11-15T11:35:46, updateTime=2023-12-13T14:31:24, status=已结课, masterName=令狐冲), Clazz(id=9, name=覃国平就更好了, room=irurer, beginDate=2027-08-17, endDate=2026-01-10, masterId=76, subject=70, createTime=null, updateTime=2026-12-19T20:06:02, status=未开班, masterName=阿松大地方), Clazz(id=11, name=发士大对话, room=111, beginDate=2026-12-01, endDate=2026-12-31, masterId=null, subject=1, createTime=null, updateTime=2026-12-18T21:47:06, status=已开班, masterName=null), Clazz(id=12, name=爱风尘放大, room=1321, beginDate=2026-12-01, endDate=2026-12-15, masterId=null, subject=2, createTime=null, updateTime=2026-12-17T21:27:28, status=已结课, masterName=null), Clazz(id=13, name=阿凡达第三个安抚爱是, room=3233, beginDate=2026-12-03, endDate=2026-12-24, masterId=null, subject=3, createTime=null, updateTime=2026-12-17T20:42:36, status=已开班, masterName=null)])
+2026-12-20 21:29:03.048 [http-nio-8080-exec-10] INFO  com.example.filter.TokenFilter-令牌正确
+2026-12-20 21:29:03.048 [http-nio-8080-exec-8] INFO  com.example.filter.TokenFilter-令牌正确
+2026-12-20 21:29:09.133 [http-nio-8080-exec-9] INFO  com.example.filter.TokenFilter-令牌正确
+2026-12-20 21:29:09.133 [http-nio-8080-exec-2] INFO  com.example.filter.TokenFilter-令牌正确
+2026-12-20 21:29:49.753 [http-nio-8080-exec-3] INFO  com.example.filter.TokenFilter-令牌正确
+2026-12-20 21:29:49.753 [http-nio-8080-exec-1] INFO  com.example.filter.TokenFilter-令牌正确
+2026-12-20 21:29:51.745 [http-nio-8080-exec-6] INFO  com.example.filter.TokenFilter-令牌正确
+2026-12-20 21:29:51.747 [http-nio-8080-exec-6] INFO  com.example.controller.ReportController-查询员工职位信息
+2026-12-20 21:29:51.768 [http-nio-8080-exec-5] INFO  com.example.filter.TokenFilter-令牌正确
+2026-12-20 21:29:51.769 [http-nio-8080-exec-5] INFO  com.example.controller.ReportController-查询员工性别信息
+2026-12-20 21:29:55.272 [http-nio-8080-exec-7] INFO  com.example.filter.TokenFilter-令牌正确
+2026-12-20 21:29:55.272 [http-nio-8080-exec-4] INFO  com.example.filter.TokenFilter-令牌正确
+2026-12-20 21:29:55.274 [http-nio-8080-exec-7] INFO  com.example.controller.ClazzContoller-查询信息：ClazzQueryParam(name=, begin=null, end=null, page=1, pageSize=10)
+2026-12-20 21:29:55.287 [http-nio-8080-exec-7] INFO  com.example.service.impl.ClazzsServiceImpl-完整查询:Page{count=true, pageNum=1, pageSize=10, startRow=0, endRow=10, total=9, pages=1, reasonable=false, pageSizeZero=false}[Clazz(id=4, name=前端就业90期, room=210, beginDate=2023-07-10, endDate=2024-01-20, masterId=3, subject=2, createTime=2023-06-01T17:45:12, updateTime=2023-06-01T17:45:12, status=null, masterName=卢俊义), Clazz(id=5, name=JavaEE就业165期, room=108, beginDate=2023-06-15, endDate=2023-12-25, masterId=6, subject=1, createTime=2023-06-01T17:45:40, updateTime=2023-06-01T17:45:40, status=null, masterName=扈三娘), Clazz(id=6, name=JavaEE就业166期, room=105, beginDate=2023-07-20, endDate=2024-02-20, masterId=20, subject=1, createTime=2023-06-01T17:46:10, updateTime=2023-06-01T17:46:10, status=null, masterName=阮小二), Clazz(id=7, name=大数据就业58期, room=209, beginDate=2023-08-01, endDate=2024-02-15, masterId=7, subject=3, createTime=2023-06-01T17:51:21, updateTime=2023-06-01T17:51:21, status=null, masterName=柴进), Clazz(id=8, name=JavaEE就业167期, room=325, beginDate=2023-11-20, endDate=2024-05-10, masterId=36, subject=1, createTime=2023-11-15T11:35:46, updateTime=2023-12-13T14:31:24, status=null, masterName=令狐冲), Clazz(id=9, name=覃国平就更好了, room=irurer, beginDate=2027-08-17, endDate=2026-01-10, masterId=76, subject=70, createTime=null, updateTime=2026-12-19T20:06:02, status=null, masterName=阿松大地方), Clazz(id=11, name=发士大对话, room=111, beginDate=2026-12-01, endDate=2026-12-31, masterId=null, subject=1, createTime=null, updateTime=2026-12-18T21:47:06, status=null, masterName=null), Clazz(id=12, name=爱风尘放大, room=1321, beginDate=2026-12-01, endDate=2026-12-15, masterId=null, subject=2, createTime=null, updateTime=2026-12-17T21:27:28, status=null, masterName=null), Clazz(id=13, name=阿凡达第三个安抚爱是, room=3233, beginDate=2026-12-03, endDate=2026-12-24, masterId=null, subject=3, createTime=null, updateTime=2026-12-17T20:42:36, status=null, masterName=null)]
+2026-12-20 21:29:55.287 [http-nio-8080-exec-7] INFO  com.example.service.impl.ClazzsServiceImpl-总块数:9
+2026-12-20 21:29:55.287 [http-nio-8080-exec-7] INFO  com.example.service.impl.ClazzsServiceImpl-分页结果:Page{count=true, pageNum=1, pageSize=10, startRow=0, endRow=10, total=9, pages=1, reasonable=false, pageSizeZero=false}[Clazz(id=4, name=前端就业90期, room=210, beginDate=2023-07-10, endDate=2024-01-20, masterId=3, subject=2, createTime=2023-06-01T17:45:12, updateTime=2023-06-01T17:45:12, status=null, masterName=卢俊义), Clazz(id=5, name=JavaEE就业165期, room=108, beginDate=2023-06-15, endDate=2023-12-25, masterId=6, subject=1, createTime=2023-06-01T17:45:40, updateTime=2023-06-01T17:45:40, status=null, masterName=扈三娘), Clazz(id=6, name=JavaEE就业166期, room=105, beginDate=2023-07-20, endDate=2024-02-20, masterId=20, subject=1, createTime=2023-06-01T17:46:10, updateTime=2023-06-01T17:46:10, status=null, masterName=阮小二), Clazz(id=7, name=大数据就业58期, room=209, beginDate=2023-08-01, endDate=2024-02-15, masterId=7, subject=3, createTime=2023-06-01T17:51:21, updateTime=2023-06-01T17:51:21, status=null, masterName=柴进), Clazz(id=8, name=JavaEE就业167期, room=325, beginDate=2023-11-20, endDate=2024-05-10, masterId=36, subject=1, createTime=2023-11-15T11:35:46, updateTime=2023-12-13T14:31:24, status=null, masterName=令狐冲), Clazz(id=9, name=覃国平就更好了, room=irurer, beginDate=2027-08-17, endDate=2026-01-10, masterId=76, subject=70, createTime=null, updateTime=2026-12-19T20:06:02, status=null, masterName=阿松大地方), Clazz(id=11, name=发士大对话, room=111, beginDate=2026-12-01, endDate=2026-12-31, masterId=null, subject=1, createTime=null, updateTime=2026-12-18T21:47:06, status=null, masterName=null), Clazz(id=12, name=爱风尘放大, room=1321, beginDate=2026-12-01, endDate=2026-12-15, masterId=null, subject=2, createTime=null, updateTime=2026-12-17T21:27:28, status=null, masterName=null), Clazz(id=13, name=阿凡达第三个安抚爱是, room=3233, beginDate=2026-12-03, endDate=2026-12-24, masterId=null, subject=3, createTime=null, updateTime=2026-12-17T20:42:36, status=null, masterName=null)]
+2026-12-20 21:29:55.288 [http-nio-8080-exec-7] INFO  com.example.service.impl.ClazzsServiceImpl-分页结果:PageResult(total=9, rows=Page{count=true, pageNum=1, pageSize=10, startRow=0, endRow=10, total=9, pages=1, reasonable=false, pageSizeZero=false}[Clazz(id=4, name=前端就业90期, room=210, beginDate=2023-07-10, endDate=2024-01-20, masterId=3, subject=2, createTime=2023-06-01T17:45:12, updateTime=2023-06-01T17:45:12, status=已结课, masterName=卢俊义), Clazz(id=5, name=JavaEE就业165期, room=108, beginDate=2023-06-15, endDate=2023-12-25, masterId=6, subject=1, createTime=2023-06-01T17:45:40, updateTime=2023-06-01T17:45:40, status=已结课, masterName=扈三娘), Clazz(id=6, name=JavaEE就业166期, room=105, beginDate=2023-07-20, endDate=2024-02-20, masterId=20, subject=1, createTime=2023-06-01T17:46:10, updateTime=2023-06-01T17:46:10, status=已结课, masterName=阮小二), Clazz(id=7, name=大数据就业58期, room=209, beginDate=2023-08-01, endDate=2024-02-15, masterId=7, subject=3, createTime=2023-06-01T17:51:21, updateTime=2023-06-01T17:51:21, status=已结课, masterName=柴进), Clazz(id=8, name=JavaEE就业167期, room=325, beginDate=2023-11-20, endDate=2024-05-10, masterId=36, subject=1, createTime=2023-11-15T11:35:46, updateTime=2023-12-13T14:31:24, status=已结课, masterName=令狐冲), Clazz(id=9, name=覃国平就更好了, room=irurer, beginDate=2027-08-17, endDate=2026-01-10, masterId=76, subject=70, createTime=null, updateTime=2026-12-19T20:06:02, status=未开班, masterName=阿松大地方), Clazz(id=11, name=发士大对话, room=111, beginDate=2026-12-01, endDate=2026-12-31, masterId=null, subject=1, createTime=null, updateTime=2026-12-18T21:47:06, status=已开班, masterName=null), Clazz(id=12, name=爱风尘放大, room=1321, beginDate=2026-12-01, endDate=2026-12-15, masterId=null, subject=2, createTime=null, updateTime=2026-12-17T21:27:28, status=已结课, masterName=null), Clazz(id=13, name=阿凡达第三个安抚爱是, room=3233, beginDate=2026-12-03, endDate=2026-12-24, masterId=null, subject=3, createTime=null, updateTime=2026-12-17T20:42:36, status=已开班, masterName=null)])
+2026-12-20 21:29:55.288 [http-nio-8080-exec-7] INFO  com.example.controller.ClazzContoller-返回结果PageResult(total=9, rows=Page{count=true, pageNum=1, pageSize=10, startRow=0, endRow=10, total=9, pages=1, reasonable=false, pageSizeZero=false}[Clazz(id=4, name=前端就业90期, room=210, beginDate=2023-07-10, endDate=2024-01-20, masterId=3, subject=2, createTime=2023-06-01T17:45:12, updateTime=2023-06-01T17:45:12, status=已结课, masterName=卢俊义), Clazz(id=5, name=JavaEE就业165期, room=108, beginDate=2023-06-15, endDate=2023-12-25, masterId=6, subject=1, createTime=2023-06-01T17:45:40, updateTime=2023-06-01T17:45:40, status=已结课, masterName=扈三娘), Clazz(id=6, name=JavaEE就业166期, room=105, beginDate=2023-07-20, endDate=2024-02-20, masterId=20, subject=1, createTime=2023-06-01T17:46:10, updateTime=2023-06-01T17:46:10, status=已结课, masterName=阮小二), Clazz(id=7, name=大数据就业58期, room=209, beginDate=2023-08-01, endDate=2024-02-15, masterId=7, subject=3, createTime=2023-06-01T17:51:21, updateTime=2023-06-01T17:51:21, status=已结课, masterName=柴进), Clazz(id=8, name=JavaEE就业167期, room=325, beginDate=2023-11-20, endDate=2024-05-10, masterId=36, subject=1, createTime=2023-11-15T11:35:46, updateTime=2023-12-13T14:31:24, status=已结课, masterName=令狐冲), Clazz(id=9, name=覃国平就更好了, room=irurer, beginDate=2027-08-17, endDate=2026-01-10, masterId=76, subject=70, createTime=null, updateTime=2026-12-19T20:06:02, status=未开班, masterName=阿松大地方), Clazz(id=11, name=发士大对话, room=111, beginDate=2026-12-01, endDate=2026-12-31, masterId=null, subject=1, createTime=null, updateTime=2026-12-18T21:47:06, status=已开班, masterName=null), Clazz(id=12, name=爱风尘放大, room=1321, beginDate=2026-12-01, endDate=2026-12-15, masterId=null, subject=2, createTime=null, updateTime=2026-12-17T21:27:28, status=已结课, masterName=null), Clazz(id=13, name=阿凡达第三个安抚爱是, room=3233, beginDate=2026-12-03, endDate=2026-12-24, masterId=null, subject=3, createTime=null, updateTime=2026-12-17T20:42:36, status=已开班, masterName=null)])
+2026-12-20 21:30:49.835 [http-nio-8080-exec-8] INFO  com.example.filter.TokenFilter-令牌正确
+2026-12-20 21:30:49.837 [http-nio-8080-exec-8] INFO  com.example.controller.ReportController-查询员工职位信息
+2026-12-20 21:30:49.841 [http-nio-8080-exec-10] INFO  com.example.filter.TokenFilter-令牌正确
+2026-12-20 21:30:49.843 [http-nio-8080-exec-10] INFO  com.example.controller.ReportController-查询员工性别信息
+2026-12-20 21:37:11.851 [http-nio-8080-exec-9] INFO  com.example.filter.TokenFilter-令牌正确
+2026-12-20 21:37:11.851 [http-nio-8080-exec-2] INFO  com.example.filter.TokenFilter-令牌正确
+2026-12-20 21:37:11.874 [http-nio-8080-exec-9] INFO  com.example.controller.ReportController-查询员工职位信息
+2026-12-20 21:37:11.874 [http-nio-8080-exec-2] INFO  com.example.controller.ReportController-查询员工性别信息
+2026-12-20 21:40:10.640 [File Watcher] INFO  o.s.b.d.a.LocalDevToolsAutoConfiguration$RestartingClassPathChangeChangedEventListener-Restarting due to 1 class path change (0 additions, 0 deletions, 1 modification)
+2026-12-20 21:40:10.657 [Thread-153] INFO  org.springframework.boot.tomcat.GracefulShutdown-Commencing graceful shutdown. Waiting for active requests to complete
+2026-12-20 21:40:10.660 [tomcat-shutdown] INFO  org.apache.coyote.http11.Http11NioProtocol-Pausing ProtocolHandler ["http-nio-8080"]
+2026-12-20 21:40:10.803 [tomcat-shutdown] INFO  org.springframework.boot.tomcat.GracefulShutdown-Graceful shutdown complete
+2026-12-20 21:40:10.805 [Thread-153] INFO  org.apache.coyote.http11.Http11NioProtocol-Stopping ProtocolHandler ["http-nio-8080"]
+2026-12-20 21:40:10.809 [Thread-153] INFO  com.zaxxer.hikari.HikariDataSource-HikariPool-5 - Shutdown initiated...
+2026-12-20 21:40:10.821 [Thread-153] INFO  com.zaxxer.hikari.HikariDataSource-HikariPool-5 - Shutdown completed.
+2026-12-20 21:40:11.084 [restartedMain] INFO  com.example.TliasApplication-Starting TliasApplication using Java 17.0.20.1 with PID 41780 (D:\notes\notes\javaWeb\项目实战\tlias\project\tlias\target\classes started by 31337 in D:\notes\notes)
+2026-12-20 21:40:11.084 [restartedMain] INFO  com.example.TliasApplication-No active profile set, falling back to 1 default profile: "default"
+2026-12-20 21:40:11.436 [restartedMain] INFO  org.springframework.boot.tomcat.TomcatWebServer-Tomcat initialized with port 8080 (http)
+2026-12-20 21:40:11.437 [restartedMain] INFO  org.apache.coyote.http11.Http11NioProtocol-Initializing ProtocolHandler ["http-nio-8080"]
+2026-12-20 21:40:11.437 [restartedMain] INFO  org.apache.catalina.core.StandardService-Starting service [Tomcat]
+2026-12-20 21:40:11.438 [restartedMain] INFO  org.apache.catalina.core.StandardEngine-Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-12-20 21:40:11.479 [restartedMain] INFO  o.s.b.w.c.servlet.WebApplicationContextInitializer-Root WebApplicationContext: initialization completed in 391 ms
+2026-12-20 21:40:11.744 [restartedMain] INFO  org.apache.coyote.http11.Http11NioProtocol-Starting ProtocolHandler ["http-nio-8080"]
+2026-12-20 21:40:11.756 [restartedMain] INFO  org.springframework.boot.tomcat.TomcatWebServer-Tomcat started on port 8080 (http) with context path '/'
+2026-12-20 21:40:11.758 [restartedMain] INFO  com.example.TliasApplication-Started TliasApplication in 0.721 seconds (process running for 23034.554)
+2026-12-20 21:40:11.758 [restartedMain] INFO  o.s.b.d.a.ConditionEvaluationDeltaLoggingListener-Condition evaluation unchanged
+2026-12-20 21:40:13.553 [http-nio-8080-exec-1] INFO  o.a.c.core.ContainerBase.[Tomcat].[localhost].[/]-Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-20 21:40:13.553 [http-nio-8080-exec-1] INFO  org.springframework.web.servlet.DispatcherServlet-Initializing Servlet 'dispatcherServlet'
+2026-12-20 21:40:13.554 [http-nio-8080-exec-1] INFO  org.springframework.web.servlet.DispatcherServlet-Completed initialization in 1 ms
+2026-12-20 21:40:13.556 [http-nio-8080-exec-2] INFO  com.example.filter.TokenFilter-uri: /report/empGenderData, token: eyJhbGciOiJIUzI1NiJ9.eyJuYW1lIjoi5a6L5rGfIiwidXNlcm5hbWUiOiJzb25namlhbmciLCJleHAiOjE3OTc4MTY1NDB9.Z2WXiFBIxwqlypbsnCM6sEtKh0zhIi0XfqvzAPbnBaQ
+2026-12-20 21:40:13.556 [http-nio-8080-exec-1] INFO  com.example.filter.TokenFilter-uri: /report/empJobData, token: eyJhbGciOiJIUzI1NiJ9.eyJuYW1lIjoi5a6L5rGfIiwidXNlcm5hbWUiOiJzb25namlhbmciLCJleHAiOjE3OTc4MTY1NDB9.Z2WXiFBIxwqlypbsnCM6sEtKh0zhIi0XfqvzAPbnBaQ
+2026-12-20 21:40:13.556 [http-nio-8080-exec-2] INFO  com.example.filter.TokenFilter-令牌正确
+2026-12-20 21:40:13.556 [http-nio-8080-exec-1] INFO  com.example.filter.TokenFilter-令牌正确
+2026-12-20 21:40:13.559 [http-nio-8080-exec-1] INFO  com.example.controller.ReportController-查询员工职位信息
+2026-12-20 21:40:13.559 [http-nio-8080-exec-2] INFO  com.example.controller.ReportController-查询员工性别信息
+2026-12-20 21:40:13.560 [http-nio-8080-exec-2] INFO  com.zaxxer.hikari.HikariDataSource-HikariPool-6 - Starting...
+2026-12-20 21:40:13.583 [http-nio-8080-exec-2] INFO  com.zaxxer.hikari.pool.HikariPool-HikariPool-6 - Added connection com.mysql.cj.jdbc.ConnectionImpl@1876a698
+2026-12-20 21:40:13.583 [http-nio-8080-exec-2] INFO  com.zaxxer.hikari.HikariDataSource-HikariPool-6 - Start completed.
+2026-12-20 21:40:54.129 [File Watcher] INFO  o.s.b.d.a.LocalDevToolsAutoConfiguration$RestartingClassPathChangeChangedEventListener-Restarting due to 1 class path change (0 additions, 0 deletions, 1 modification)
+2026-12-20 21:40:54.131 [Thread-157] INFO  org.springframework.boot.tomcat.GracefulShutdown-Commencing graceful shutdown. Waiting for active requests to complete
+2026-12-20 21:40:54.131 [tomcat-shutdown] INFO  org.apache.coyote.http11.Http11NioProtocol-Pausing ProtocolHandler ["http-nio-8080"]
+2026-12-20 21:40:54.275 [tomcat-shutdown] INFO  org.springframework.boot.tomcat.GracefulShutdown-Graceful shutdown complete
+2026-12-20 21:40:54.276 [Thread-157] INFO  org.apache.coyote.http11.Http11NioProtocol-Stopping ProtocolHandler ["http-nio-8080"]
+2026-12-20 21:40:54.277 [Thread-157] INFO  com.zaxxer.hikari.HikariDataSource-HikariPool-6 - Shutdown initiated...
+2026-12-20 21:40:54.282 [Thread-157] INFO  com.zaxxer.hikari.HikariDataSource-HikariPool-6 - Shutdown completed.
+2026-12-20 21:40:54.401 [restartedMain] INFO  com.example.TliasApplication-Starting TliasApplication using Java 17.0.20.1 with PID 41780 (D:\notes\notes\javaWeb\项目实战\tlias\project\tlias\target\classes started by 31337 in D:\notes\notes)
+2026-12-20 21:40:54.403 [restartedMain] INFO  com.example.TliasApplication-No active profile set, falling back to 1 default profile: "default"
+2026-12-20 21:40:54.610 [restartedMain] INFO  org.springframework.boot.tomcat.TomcatWebServer-Tomcat initialized with port 8080 (http)
+2026-12-20 21:40:54.610 [restartedMain] INFO  org.apache.coyote.http11.Http11NioProtocol-Initializing ProtocolHandler ["http-nio-8080"]
+2026-12-20 21:40:54.610 [restartedMain] INFO  org.apache.catalina.core.StandardService-Starting service [Tomcat]
+2026-12-20 21:40:54.610 [restartedMain] INFO  org.apache.catalina.core.StandardEngine-Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-12-20 21:40:54.647 [restartedMain] INFO  o.s.b.w.c.servlet.WebApplicationContextInitializer-Root WebApplicationContext: initialization completed in 243 ms
+2026-12-20 21:40:54.799 [restartedMain] INFO  org.apache.coyote.http11.Http11NioProtocol-Starting ProtocolHandler ["http-nio-8080"]
+2026-12-20 21:40:54.808 [restartedMain] INFO  org.springframework.boot.tomcat.TomcatWebServer-Tomcat started on port 8080 (http) with context path '/'
+2026-12-20 21:40:54.810 [restartedMain] INFO  com.example.TliasApplication-Started TliasApplication in 0.434 seconds (process running for 23077.606)
+2026-12-20 21:40:54.811 [restartedMain] INFO  o.s.b.d.a.ConditionEvaluationDeltaLoggingListener-Condition evaluation unchanged
+2026-12-20 21:40:55.625 [http-nio-8080-exec-1] INFO  o.a.c.core.ContainerBase.[Tomcat].[localhost].[/]-Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-20 21:40:55.626 [http-nio-8080-exec-1] INFO  org.springframework.web.servlet.DispatcherServlet-Initializing Servlet 'dispatcherServlet'
+2026-12-20 21:40:55.627 [http-nio-8080-exec-1] INFO  org.springframework.web.servlet.DispatcherServlet-Completed initialization in 1 ms
+2026-12-20 21:40:55.628 [http-nio-8080-exec-1] INFO  com.example.filter.TokenFilter-看看uri与token。uri: /report/empJobData, token: eyJhbGciOiJIUzI1NiJ9.eyJuYW1lIjoi5a6L5rGfIiwidXNlcm5hbWUiOiJzb25namlhbmciLCJleHAiOjE3OTc4MTY1NDB9.Z2WXiFBIxwqlypbsnCM6sEtKh0zhIi0XfqvzAPbnBaQ
+2026-12-20 21:40:55.628 [http-nio-8080-exec-2] INFO  com.example.filter.TokenFilter-看看uri与token。uri: /report/empGenderData, token: eyJhbGciOiJIUzI1NiJ9.eyJuYW1lIjoi5a6L5rGfIiwidXNlcm5hbWUiOiJzb25namlhbmciLCJleHAiOjE3OTc4MTY1NDB9.Z2WXiFBIxwqlypbsnCM6sEtKh0zhIi0XfqvzAPbnBaQ
+2026-12-20 21:40:55.628 [http-nio-8080-exec-1] INFO  com.example.filter.TokenFilter-令牌正确
+2026-12-20 21:40:55.628 [http-nio-8080-exec-2] INFO  com.example.filter.TokenFilter-令牌正确
+2026-12-20 21:40:55.631 [http-nio-8080-exec-2] INFO  com.example.controller.ReportController-查询员工性别信息
+2026-12-20 21:40:55.631 [http-nio-8080-exec-1] INFO  com.example.controller.ReportController-查询员工职位信息
+2026-12-20 21:40:55.632 [http-nio-8080-exec-2] INFO  com.zaxxer.hikari.HikariDataSource-HikariPool-7 - Starting...
+2026-12-20 21:40:55.650 [http-nio-8080-exec-2] INFO  com.zaxxer.hikari.pool.HikariPool-HikariPool-7 - Added connection com.mysql.cj.jdbc.ConnectionImpl@3d0e77ae
+2026-12-20 21:40:55.650 [http-nio-8080-exec-2] INFO  com.zaxxer.hikari.HikariDataSource-HikariPool-7 - Start completed.
+2026-12-20 21:41:54.739 [http-nio-8080-exec-3] INFO  com.example.filter.TokenFilter-看看uri与token。uri: /report/empJobData, token: eyJhbGciOiJIUzI1NiJ9.eyJuYW1lIjoi5a6L5rGfIiwidXNlcm5hbWUiOiJzb25namlhbmciLCJleHAiOjE3OTc4MTY1NDB9.Z2WXiFBIxwqlypbsnCM6sEtKh0zhIi0XfqvzAPbnBaQ
+2026-12-20 21:41:54.739 [http-nio-8080-exec-4] INFO  com.example.filter.TokenFilter-看看uri与token。uri: /report/empGenderData, token: eyJhbGciOiJIUzI1NiJ9.eyJuYW1lIjoi5a6L5rGfIiwidXNlcm5hbWUiOiJzb25namlhbmciLCJleHAiOjE3OTc4MTY1NDB9.Z2WXiFBIxwqlypbsnCM6sEtKh0zhIi0XfqvzAPbnBaQ
+2026-12-20 21:41:54.739 [http-nio-8080-exec-3] INFO  com.example.filter.TokenFilter-令牌正确
+2026-12-20 21:41:54.739 [http-nio-8080-exec-4] INFO  com.example.filter.TokenFilter-令牌正确
+2026-12-20 21:41:54.740 [http-nio-8080-exec-4] INFO  com.example.controller.ReportController-查询员工性别信息
+2026-12-20 21:41:54.740 [http-nio-8080-exec-3] INFO  com.example.controller.ReportController-查询员工职位信息
+2026-12-20 22:35:32.653 [SpringApplicationShutdownHook] INFO  org.springframework.boot.tomcat.GracefulShutdown-Commencing graceful shutdown. Waiting for active requests to complete
+2026-12-20 22:35:32.736 [tomcat-shutdown] INFO  org.springframework.boot.tomcat.GracefulShutdown-Graceful shutdown complete
+2026-12-20 22:35:32.740 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource-HikariPool-7 - Shutdown initiated...
+2026-12-20 22:35:32.744 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource-HikariPool-7 - Shutdown completed.

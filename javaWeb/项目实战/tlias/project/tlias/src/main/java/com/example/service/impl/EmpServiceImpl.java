@@ -5,7 +5,9 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import org.springframework.beans.factory.annotation.Autowired;
 
@@ -22,6 +24,7 @@ import com.example.pojo.LoginInfo;
 import com.example.pojo.PageResult;
 import com.example.service.EmpLogService;
 import com.example.service.EmpService;
+import com.example.utils.JwtUtils;
 
 import lombok.extern.slf4j.Slf4j;
 
@@ -148,12 +151,21 @@ public class EmpServiceImpl implements EmpService {
   @Override
   public LoginInfo login(Emp emp){
     Emp e = empMapper.getEmpByUsernameAndPassword(emp);
-    String token = "";
-    if(e == null){
-      return null;
+    if(e!=null){
+      Map<String,Object> claimsMap = new HashMap<>();
+      claimsMap.put("name",e.getName());
+      claimsMap.put("username",e.getUsername());
+
+      String jwt = JwtUtils.generateJwt(claimsMap);
+      String token = jwt;
+      log.info("生成令牌：{}",token);
+
+      return new LoginInfo(e.getId(),e.getUsername(),e.getName(),token);
+
     }
     else{
-      return new LoginInfo(e.getId(),e.getUsername(),e.getName(),token);
+      return null;
     }
+
   }
 }
