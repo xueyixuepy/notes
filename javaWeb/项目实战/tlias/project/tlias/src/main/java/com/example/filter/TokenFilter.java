@@ -4,6 +4,7 @@ import java.io.IOException;
 
 import org.springframework.boot.web.server.servlet.context.ServletComponentScan;
 
+import com.example.utils.CurrentHolder;
 import com.example.utils.JwtUtils;
 
 import io.jsonwebtoken.Claims;
@@ -45,14 +46,19 @@ public class TokenFilter implements Filter{
       response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
       return;
     }
-    log.info("看看uri与token。uri: {}, token: {}", requestURI, token);
+    //log.info("看看uri与token。uri: {}, token: {}", requestURI, token);
 
     //解析令牌
     //令牌解析失败会抛出错误，捕获它就知道了是不是解析错误了
     //所以只要解析就好了，令牌信息暂时不重要
     try{
       log.info("令牌正确");
-      JwtUtils.parseJWT(token);
+      Claims claims =  JwtUtils.parseJWT(token);
+      Object id_object = claims.get("id");
+      Integer empId = Integer.parseInt(id_object.toString());
+      CurrentHolder.setCurrentId(empId);
+      log.info("当前输入的员工id为:{}",empId);
+
     }catch(Exception e){
       log.info("令牌非法");
       response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
@@ -61,6 +67,9 @@ public class TokenFilter implements Filter{
     //解析正确后，放行response和request
     filterChain.doFilter(request, response);
 
+
+    //放行之后,删掉ThreadLocal的内容
+    CurrentHolder.remove();
   }
 
 }

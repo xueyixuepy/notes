@@ -1485,3 +1485,180 @@ private String bucket;
 ### 拦截器+过滤器
 - 如果同时存在
   先过滤器再拦截器
+# SpringAOP
+## AOP
+- AOP概念
+  面向切面编程（或者叫面向方面编程）
+  只是一种思想
+- 作用
+  可以给大量方法统一加上新的操作
+  不侵入原代码
+- 比如
+  需要统计每个方法的耗时
+  如果在每个方法加上获取开始时间，获取结束时间-开始时间的代码，那很麻烦
+  可以只在AOP中做这样的方法，然后代理
+- 相关概念
+  - 连接点：JoinPoint，可以被AOP控制的方法（暗含方法执行时的相关信息）
+  - 通知：Advice，指那些重复的逻辑，也就是共性功能（最终体现为一个方法）
+  - 切入点：PointCut，匹配连接点的条件，通知仅会在切入点方法执行时被应用
+  - 切面：Aspect，描述通知与切入点的对应关系（通知+切入点）
+  - 目标对象：Target，通知所应用的对象
+## SpringAOP
+### 基本实现
+- 导入依赖
+  ```xml
+  <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-aspectj</artifactId>
+      <!-- 由 parent 统一管理版本，不需要写 version -->
+  </dependency>
+  ```
+  这个是4.0以上的SpringBoot版本的AOP，以下的名字不一样
+- 基本代码示例
+  ```java
+  @Aspect
+  @Component
+  public class RecordTimeApspect {
+
+      @Around("execution(* com.example.service.impl.*.*(..))")
+      public Object recordTime(ProceedingJoinPoint pjp) throws Throwable {
+          //long beginTime = System.currentTimeMillis();
+
+          Object result = pjp.proceed();//使用原始方法,用Object接受返回
+
+          //long endTime = System.currentTimeMillis();
+          //log.info("执行耗时：{} ms", endTime - beginTime);
+          return result;//返回原始方法的返回
+      }
+  }
+  ```
+  @Aspect表示是个AOP类
+  @Around()代理哪些方法
+  throws Throwable抛出可能原始方法带来的异常
+  可以看到作用就相当于一层代理
+- 实现方法
+  基于动态代理
+  其实是为目标对象创建一个代理对象，IOC容器把这个代理对象注入
+  该代理对象需要实现同样的接口
+  该代理对象会有AOP里的处理方法，但是原方法的实现还是调用原对象的方法
+### 通知方法
+- 根据通知方法执行时机的不同，将通知类型分为以下常见的五类：
+  1. @Around：环绕通知，此注解标注的通知方法在目标方法前、后都被执行
+  2. @Before：前置通知，此注解标注的通知方法在目标方法前被执行
+  3. @After ：后置通知，此注解标注的通知方法在目标方法后被执行，无论是否有异常都会执行
+  4. @AfterReturning： 返回后通知，此注解标注的通知方法在目标方法后被执行，有异常不会执行
+  5. @AfterThrowing ： 异常后通知，此注解标注的通知方法发生异常后执行
+  
+  示例里使用的是@Around，因为需要在目标方法前记录一次时间，在目标方法后计算一次时间
+  >只有@Around环绕通知需要自己调用 ProceedingJoinPoint.proceed() 来让原始方法执行，其他通知不需要考虑目标方法执行
+  >@Around环绕通知自己处理原始方法执行位置,也需要把目标方法运行的返回值返回.其他通知不需要
+### 切入点表达式
+- 对于一个AOP类,里面可能有多个代理方法
+  - 使用@Pointcut注解,来做一个公共切入点表达式
+    ```java
+    @Pointcut("execution(* com.example.service.impl.*.*(..))")
+    public void pt(){}//定义切入点
+
+    @Around("pt()")//导入定义好的切入点
+    public Object recordTime(ProceedingJoinPoint pjp) throws Throwable{...}
+    ```
+    public的话,pt也可以被其他类导入
+- 两种匹配方法
+  1. execution(……)：根据方法的签名来匹配
+    execution 主要根据方法的返回值、包名、类名、方法名、方法参数等信息来匹配，语法为：
+    execution(访问修饰符 返回值 包名.类名.方法名(方法参数类型全称) throws 异常)
+    其中可以省略的部分
+    1. 访问修饰符：可省略（比如：public、protected）
+    2. 包名.类名： 可省略(不建议)
+    3. throws 异常：可省略（注意是方法上声明抛出的异常，不是实际抛出的异常）
+
+    示例:@Around("execution(* com.example.service.impl.*.*(..))")
+    也可以通过接口的方式来匹配@Around("execution(* com.example.service.*.*(..))"),表示com.example.service包下的任意接口的任意实现类
+
+    逻辑运算:可以直接把两个"execution(* com.example.service.impl.*.*(..))"用&&(与)或||(或)或!(非)来做复杂匹配
+  2. @annotation(……)：根据注解匹配
+    - 定义一个自己的注解Annotation
+      用来给方法分类
+      ```java
+      @Target(ElementType.METHOD)
+      @Retention(RetentionPolicy.RUNTIME)
+      public @interface LogOperation {
+
+      }
+      ```
+      @Target,设置作用到什么上,这里是作用到方法上
+      @Retention,设置什么时候生效,这里是运行时生效
+    - 基于注解的方式,要使用注解的全类名
+- 通配符
+  可以使用通配符描述切入点
+  1. `*`：
+    单个独立的任意符号，可以通配任意返回值、包名、类名、方法名、任意类型的一个参数，也可以通配包、类、方法名的一部分
+    
+    示例:`execution(* com.*.service.*.update*(*))`
+    表示com下一级的下的service里的任一类的以update开头的有一个参数的方法
+    >update*表示以update开头的方法
+    >*也可以用来匹配以什么结尾的方法,比如`*e`,表示以e结尾的方法
+  2. `..`：
+    多个连续的任意符号，可以通配任意层级的包，或任意类型、任意个数的参数
+    示例:`execution(* com.itheima..DeptService.*(..))`
+    表示com.itheima下任一级包里的DeptService类的任一一个有任意个数参数的方法
+### 执行顺序
+- 当有多个切面的切入点都匹配到了目标方法，目标方法运行时，多个通知方法都会被执行。
+- 执行顺序：
+  - 不同切面类中，默认按照切面类的类名字母排序：
+    - 目标方法前的通知方法：字母排名靠前的先执行
+    - 目标方法后的通知方法：字母排名靠前的后执行
+  - 用 @Order(数字) 加在切面类上来控制顺序
+    - 目标方法前的通知方法：数字小的先执行
+    - 目标方法后的通知方法：数字小的后执行
+    - 示例
+      ```java
+      @Order(5)
+      @Aspect
+      @Component
+      public class RecordTimeApspect{
+        ....
+      }
+      ```
+### 连接点
+- 获取连接点的信息
+  - 对于 @Around 通知，获取连接点信息只能使用 ProceedingJoinPoint
+  - 对于其它四种通知，获取连接点信息只能使用 JoinPoint，它是 ProceedingJoinPoint 的父类型
+
+  在AOP方法里定义这个类型的参数就能用了
+### 实战(基于AOP来对增删改操作记录日志)
+- 需求:
+  日志信息包含：操作人、操作时间、执行方法的全类名、执行方法名、方法运行时参数、返回值、方法执行时长
+- 获取被AOP代理的方法名,类名,参数
+  示例:
+  ```java
+  operateLog.setClassName(pjp.getTarget().getClass().getName());
+  operateLog.setMethodParams(Arrays.toString(pjp.getArgs()));
+  operateLog.setMethodName(pjp.getSignature().getName());
+  ```
+- ThreadLocal与在方法中获取令牌信息
+  前端每发起一个请求,从经过filter到底层再到返回filter到返回前端,是一个线程
+  ThreadLocal,每一个线程独有的一份存储空间,可以进行添加,返回,删除操作
+  - 定义一个操作ThreadLocal的工具类
+    ```java
+    public class CurrentHolder {
+
+      private static final ThreadLocal<Integer> CURRENT_LOCAL = new ThreadLocal<>();
+
+      public static void setCurrentId(Integer employeeId) {
+          CURRENT_LOCAL.set(employeeId);
+      }
+
+      public static Integer getCurrentId() {
+          return CURRENT_LOCAL.get();
+      }
+
+      public static void remove() {
+          CURRENT_LOCAL.remove();
+      }
+  }
+  ```
+  令牌信息中包括员工id
+  于是需要在filter解析后把员工id放入ThreadLocal
+  然后在记录日志的地方使用CurrentHolder.getCurrentId()来获取id
+  然后返回到filter后要销毁

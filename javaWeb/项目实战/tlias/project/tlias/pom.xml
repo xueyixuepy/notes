@@ -100,6 +100,13 @@
 			<artifactId>jjwt</artifactId>
 			<version>0.9.1</version>
 		</dependency>
+
+		<dependency>
+				<groupId>org.springframework.boot</groupId>
+				<artifactId>spring-boot-starter-aspectj</artifactId>
+				<!-- 由 parent 统一管理版本，不需要写 version -->
+		</dependency>
+
 	</dependencies>
 
 	<build>

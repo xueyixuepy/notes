@@ -155,6 +155,7 @@ public class EmpServiceImpl implements EmpService {
       Map<String,Object> claimsMap = new HashMap<>();
       claimsMap.put("name",e.getName());
       claimsMap.put("username",e.getUsername());
+      claimsMap.put("id", e.getId());
 
       String jwt = JwtUtils.generateJwt(claimsMap);
       String token = jwt;

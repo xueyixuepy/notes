@@ -13,6 +13,7 @@ spring:
       max-file-size: 10MB
       #最大请求大小（包括所有文件和表单数据）
       max-request-size: 100MB
+
     
 #Mybatis的相关配置
 mybatis:
@@ -25,3 +26,6 @@ aliyun:
     endpoint: "https://oss-cn-beijing.aliyuncs.com"
     region: "cn-beijing"
     bucketName: "lpf-tlias"
+
+
+

@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 
 import org.springframework.web.bind.annotation.RestController;
 
+import com.example.anno.Log;
 import com.example.pojo.Dept;
 import com.example.pojo.Result;
 import com.example.service.DeptService;
@@ -40,12 +41,13 @@ public class DeptController {
 
   //   return Result.success();
   // }
+  @Log
   @DeleteMapping("/depts")
   public Result delete(Integer id){
     deptService.deleteById(id);
     return Result.success();
   }
-  
+  @Log
   @PostMapping("/depts")
   public Result add(@RequestBody Dept dept){
     deptService.add(dept);
@@ -58,6 +60,7 @@ public class DeptController {
     return Result.success(dept);
   }
 
+  @Log
   @PutMapping("/depts")
   public Result updateById(@RequestBody Dept dept){
     deptService.updateById(dept);
