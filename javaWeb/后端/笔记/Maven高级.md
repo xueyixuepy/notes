@@ -112,6 +112,7 @@
   </server>
   ```
   两个仓库,一个releases版本,一个snapshots版本(快照,不稳定)
+  
 - 配置pom文件的上传地址
   ```xml
   <distributionManagement>
