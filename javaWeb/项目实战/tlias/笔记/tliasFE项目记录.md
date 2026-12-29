@@ -387,3 +387,130 @@ node.js
     />
     ```
     >如何指定输出格式:
+### 小案例
+- 要求
+  实现一个分页查询界面
+  一行查询表单
+  一个分页查询表格
+- 如何实现分页查询数据
+  - 前端的方式
+    不需要在分页查询里绑定表格数据
+    而是从总的表格数据中，切分显示的部分，以表格形式显现即可
+    ```js
+    const pageData = computed(()=>{
+      const start = (currentPage.value-1)*pageSize.value;
+      const end = start + pageSize.value;
+      return tableData.value.slice(start,end);
+    })
+    ```
+    tableData是总数据
+    start和end从分页数据中计算，start从0开始
+  - 更好的方式是后端实现分页查询，直接从后端获取数据
+    需要使用axios。npm install axios
+    ```js
+    const query = async ()=>{
+      const result = await axios.get(`https://web-server.itheima.net/emps/list?name=${emp.value.name}&gender=${emp.value.gender}&job=${emp.value.job}`);
+      empList.value = result.data.data;
+    }
+    //用await确保能收到数据
+    const clear = ()=>{
+      emp.value.gender="";
+      emp.value.name="";
+      emp.value.job="";
+      query();
+    }
+    ```
+    这里查询的是所有数据，所以依旧要在前端设置分页查询
+    ```js
+    const pageData = computed(()=>{
+      const start = (currentPage.value-1)*pageSize.value;
+      const end = start + pageSize.value;
+      return empList.value.slice(start,end)
+    })
+    ```
+    使用钩子函数,进入就调用一次查询
+    ```js
+    onMounted(()=>{
+      query();
+    })
+    ```
+- 如何转换表格中的显示
+  图片网址要转成图片
+  性别和职位代号要转成对应名字
+  示例：
+  ```html
+  <el-table-column  label="头像" >
+    <template #default="scope">
+      <img :src="scope.row.image">
+    </template>
+  </el-table-column>
+  <el-table-column prop="gender" label="性别" width="150" >
+    <template #default="scope">
+      {{scope.row.gender == 1?"男":"女"}}
+    </template>
+  </el-table-column>
+  <el-table-column prop="job" label="职位" width="180" >
+    <template #default="scope">
+      <span v-if="scope.row.job==1">班主任</span> 
+      <span v-else-if="scope.row.job==2">教师</span> 
+      <span v-else-if="scope.row.job==3">校长</span> 
+      <span v-else-if="scope.row.job==4">门卫</span> 
+      <span v-else>清洁工</span> 
+    </template>
+  </el-table-column>
+  ```
+  使用了slot作用域插槽
+  ```html
+  <template #default="scope">
+    <img :src="scope.row.image">
+  </template>
+  ```
+  scope是自定义变量名
+  这里scope.row就是每行对象
+## 整体布局
+### ElementPlus布局容器
+- Container 布局容器
+  - `<el-container>`：外层容器。
+  - `<el-header>`：顶栏容器。
+  - `<el-aside>`：侧边栏容器。
+  - `<el-main>`：主要区域容器。
+  - `<el-footer>`：底栏容器。
+- 侧边菜单栏
+  ```html
+  <el-menu
+    default-active="2"
+    class="el-menu-vertical-demo"
+  >
+    <el-sub-menu index="1">
+      <template #title>
+        <el-icon><location /></el-icon>
+        <span>班级学员管理</span>
+      </template>
+      <el-menu-item index="1-1"><el-icon><HelpFilled /></el-icon>班级管理</el-menu-item>
+      <el-menu-item index="1-2">学员管理</el-menu-item>
+    </el-sub-menu>
+  </el-menu>
+  ```
+  el-menu标签,左侧菜单栏
+  el-sub-menu标签,左侧下拉菜单栏
+  el-menu-item标签,子菜单
+  el-icon标签,插入一个icon符。需要先下载
+  index，索引
+- vue路由
+  实现一个功能，点击某组件，访问某url下路径
+  - 基础做法
+    ```html
+    <router-link to="/index">
+      <!-- 首页菜单 -->
+      <el-menu-item index="/index">
+        <el-icon><Promotion /></el-icon> 首页
+      </el-menu-item>
+
+    </router-link>
+    ```
+    index可以是任意，不影响
+    使用router-link，点击后，就自动访问了/index路径
+  - ElementPlus的简化
+    直接给左侧菜单栏提供了可选参数router，类型是boolen，默认为true
+    `<el-menu router></el-menu>`
+    然后访问菜单就会自动访问index的路径

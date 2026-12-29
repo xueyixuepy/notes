@@ -1,0 +1,14 @@
+# 依赖与构建产物（不要提交进笔记仓库）
+node_modules/
+dist/
+dist-ssr/
+target/
+build/
+coverage/
+*.log
+*.local
+.DS_Store
+.idea/
+*.iml
+.vscode/*
+!.vscode/extensions.json
