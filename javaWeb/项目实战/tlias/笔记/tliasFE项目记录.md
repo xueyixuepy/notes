@@ -514,3 +514,225 @@ node.js
     直接给左侧菜单栏提供了可选参数router，类型是boolen，默认为true
     `<el-menu router></el-menu>`
     然后访问菜单就会自动访问index的路径
+  - 显示
+    - 显示位置
+      ```html
+      <router-view></router-view>
+      ```
+      直接使用标签,访问到路径,其资源就会替换到该位置
+      案例里放在layout的右侧展示区
+    - 配置路由资源
+      ```js
+      import { createRouter, createWebHistory } from 'vue-router'
+      import IndexView from '@/views/index/index.vue'
+      import ClazzView from '@/views/clazz/index.vue'
+      import DeptView from '@/views/dept/index.vue'
+      import EmpView from '@/views/emp/index.vue'
+      import LogView from '@/views/log/index.vue'
+      import StuView from '@/views/stu/index.vue'
+      import EmpReportView from '@/views/report/emp/index.vue'
+      import StuReportView from '@/views/report/stu/index.vue'
+      import LayoutView from '@/views/layout/index.vue'
+      import LoginView from '@/views/login/index.vue'
+
+
+
+      const router = createRouter({
+        history: createWebHistory(import.meta.env.BASE_URL),
+        routes: [
+          {path: '/index', name: 'index', component: IndexView},
+          {path: '/clazz', name: 'clazz', component: ClazzView},
+          {path: '/stu', name: 'stu', component: StuView},
+          {path: '/dept', name: 'dept', component: DeptView},
+          {path: '/emp', name: 'emp', component: EmpView},
+          {path: '/log', name: 'log', component: LogView},
+          {path: '/empReport', name: 'empReport', component: EmpReportView},
+          {path: '/stuReport', name: 'stuReport', component: StuReportView},
+          {path: '/login', name: 'login', component: LoginView}
+        ]
+
+      })
+
+      export default router
+
+      ```
+      配置router.js
+      导入需要的组件
+      导入其它vue
+      创建router并路径对应导入的vue组件
+      >name不能重复
+  - 嵌套路由
+    原来的做法是把所有组件放到路由里，然后在layout的index中显示
+    然后在App.vue中显示layout的index
+    但是登入界面不应当放在右侧展示栏
+    所以应当在App.vue中使用`<router-view></router-view>`
+    此时配置应当是
+    ```js
+    routes: [
+      {
+        path: '/',
+        component: LayoutView,
+        redirect: "/index",
+        name: "",
+        children: [
+          {path: '/index', name: 'index', component: IndexView},
+          {path: '/clazz', name: 'clazz', component: ClazzView},
+          {path: '/stu', name: 'stu', component: StuView},
+          {path: '/dept', name: 'dept', component: DeptView},
+          {path: '/emp', name: 'emp', component: EmpView},
+          {path: '/log', name: 'log', component: LogView},
+          {path: '/empReport', name: 'empReport', component: EmpReportView},
+          {path: '/stuReport', name: 'stuReport', component: StuReportView}
+        ]
+      },
+      {path: '/login', name: 'login', component: LoginView}
+    ]
+    ```
+    对应/index一类的，先访问到/，所以在App.vue里展示layout,然后访问到index,在layout的右侧展示框中路由访问到对应组件
+    而对于/login,直接访问到对应组件完整显示
+    redirect,只访问到`/`而没有匹配到子路由时,重定向到"/index"
+## 部门管理
+### 获取全部部门信息
+- 要求
+  不考虑分页,不考虑查询,一次显示全部
+- 数据测试
+  - 响应数据
+    ```js
+    {
+      "code": 1,
+      "msg": "success",
+      "data": [
+          {
+              "id": 1,
+              "name": "学工部",
+              "createTime": "2022-09-01T23:06:29",
+              "updateTime": "2022-09-01T23:06:29"
+          },
+          {
+              "id": 2,
+              "name": "教研部",
+              "createTime": "2022-09-01T23:06:29",
+              "updateTime": "2022-09-01T23:06:29"
+          }
+      ]
+    }
+    ```
+  - 测试响应数据（mock服务）
+    使用apifox
+    新建接口
+    编辑
+    通过json生成，导入一个json样例
+    启用mock服务，就可以在本地创建网址，返回随机的同类响应数据
+    也可以用云端mock地址，由apifox提供，但是要登录
+    高级用法，可以新建期望。
+- 示例
+  ```html
+  <h1>部门管理</h1>
+  <div class = "container">
+    <el-button type="primary">添加部门</el-button>
+  </div>
+  <div class = "container">
+    <el-table :data="tableData" border style="width: 100%">
+      <el-table-column type="index" label="序号" width="180" />
+      <el-table-column prop="name" label="部门名称" width="180" />
+      <el-table-column prop="updateTime" label="最后操作时间" />
+      <el-table-column  label="操作" >
+        <template #default="scope">
+          <el-button type="primary">编辑</el-button>
+          <el-button type="primary">删除</el-button>
+        </template>
+      </el-table-column>
+
+    </el-table>
+  </div>
+  ```
+  本质是一个表格
+  用模板嵌入的方式处理编辑和删除按钮
+  ==`type="index"`使得该列为序号,从1开始,与返回数据id无关==
+  ```js
+  onMounted(
+  ()=>{
+    search();
+  }
+  )
+
+  const search = async ()=>{
+    const result =await axios.get("http://127.0.0.1:4523/m1/9121713-8942422-default/dept");
+    if(result.data.code){
+      tableData.value = result.data.data;
+    }
+  }
+  ```
+  获取后端数据
+### 封装后端异步请求交互
+- 目的
+  封装一个模块,专门用来和后端交互与数据处理
+- 两层封装
+  定义一个请求处理的工具类 request.js
+  ```js
+  import axios from 'axios'
+  //创建axios实例对象
+  const request = axios.create({
+    baseURL: 'http://127.0.0.1:4523/m1/9121713-8942422-default',
+    timeout: 600000
+  })
+
+  //axios的响应 response 拦截器
+  request.interceptors.response.use(
+    (response) => { //成功回调
+      return response.data
+    },
+    (error) => { //失败回调
+      return Promise.reject(error)
+    }
+  )
+
+  export default request
+  ```
+  - baseURL
+    服务器地址
+  - axios响应后自动拦截
+  - export暴露给别的js使用
+  定义一个专门处理部门请求的api接口 dept.js
+  ```js
+  import request from "../utils/request";
+
+  export const queryAllApi = ()=>request.get('/dept');
+  ```
+  - 访问/dept后会自动拦截返回并返回返回值
+- 调用api
+  ```js
+  const search = async ()=>{
+    const result =await queryAllApi();
+    if(result.code){
+      tableData.value = result.data;
+    }
+  }
+  ```
+  依旧await同步,确保收到响应
+  不再需要两个data,工具里设定了返回就是后端返回的json了
+- 反代后端服务器
+  - 在baseURL中,不再显式指定后端服务器地址
+    而是使用一个代理地址,如'/api'
+  - 然后在vite.config.js配置代理服务器
+    ```js
+    server: {
+      proxy: {
+        '/api': {
+          target: 'http://localhost:8080',
+          secure: false,
+          changeOrigin: true,
+          rewrite: (path) => path.replace(/^\/api/, '')
+        }
+      }
+    }
+    ```
+    访问前端服务器'/api'路径,则会把访问路径交给目标target处理
+    因为后端实际上和前端的路径格式差不多,没有'/api',所以需要重新,去掉'/api'
+    配置位置见project的vue-tlias-management的vite.config.js
+### 前后端连桥
+- 启动之前写的后端服务器
+  target设置为该服务器地址
+  访问/depts
+  >暂时没做令牌校验,所以得把后端服务器的filter的WebFilter注解注释,暂时关闭该功能
+### 新增部门
