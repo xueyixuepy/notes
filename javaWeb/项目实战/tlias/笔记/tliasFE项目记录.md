@@ -459,7 +459,10 @@ node.js
     </template>
   </el-table-column>
   ```
-  使用了slot作用域插槽
+  >使用了slot作用域插槽
+  >#default是v-slot:default的简写，表示把内容放在default位置
+  >槽的位置是ElementPlus预留的
+  >#default="scope",里面的scope是传递进来的变量,没有的话可以省略
   ```html
   <template #default="scope">
     <img :src="scope.row.image">
@@ -736,3 +739,211 @@ node.js
   访问/depts
   >暂时没做令牌校验,所以得把后端服务器的filter的WebFilter注解注释,暂时关闭该功能
 ### 新增部门
+- 需求
+  一个按钮，点击之后打开对话框，里面是输入部门名称的表单
+- 对话框需要复用
+  对于部门管理的对话框，都共用一个
+  使用一个显示参数
+  对话框名称绑定变量
+- 页面布局示例
+  ```html
+  <div class = "container">
+    <el-button type="primary" @click="addDept">添加部门</el-button>
+
+    <el-dialog
+      v-model="dialogVisible"
+      :title="formTitle"
+      width="500"
+    >
+
+      <el-form :model="dept">
+        <el-form-item label="部门名称" label-width="80px">
+          <el-input v-model="dept.name" />
+        </el-form-item>
+      </el-form>
+      <template #footer>
+         <div class = "dialog-footer">
+
+          <el-button type="primary">取消</el-button>
+          <el-button type="primary">确定</el-button>
+        </div>  
+
+      </template>
+
+  </el-dialog>
+  </div>
+  ```
+  >使用`<template #footer></template>`插槽,就会插在组件的footer位置
+- 请求后端
+  ```js
+  export const addApi = (dept)=>request.post('/depts',dept);
+
+  ```
+  点击确定按钮后
+  调用绑定的函数
+  访问该接口并传递参数dept,dept已经绑定好了,其name绑定了输入框
+  响应成功需要做:提示成功,清除dept里的name,关闭对话框,重新获取部门信息
+- 提示信息
+  使用ElMessage而不用alert
+  ```js
+  import {ElMessage} from "element-plus"
+  ```
+  里面有方法success和error之类的,传递要提示的信息就好
+  不会阻塞,自动消失
+- 错误信息
+  后端返回数据的msg里
+  `ElMessage.error(result.msg);`就好
+
+- 表单校验
+  对于部门名称要求
+  必须填了名称，3-5个字符，
+  - 定义rules对象
+    一个存储了多条规则的对象
+    ```js
+    const rules = ref({
+      name: [
+        { required: true, message: 'Please input Activity name', trigger: 'blur' },
+        { min: 3, max: 5, message: 'Length should be 3 to 5', trigger: 'blur' },
+      ]
+    })
+    ```
+    比如这个，有一个规则叫“name”，该规则有两条要求：
+    - 必填
+      鼠标移焦后检查，违反响应message
+    - 长度为3-5
+      鼠标移焦后检查，违反响应message
+
+  - rules绑定到表单组件上
+    ```html
+    <el-form :model="dept" :rules = "rules">
+      <el-form-item label="部门名称" label-width="80px" prop="name">
+        <el-input v-model="dept.name" />
+      </el-form-item>
+    </el-form>
+    ```
+    表单绑定rules,后续表单项就可以通过prop调用
+    这里表单项绑定了name规则
+  - 绑定到提交按钮上
+    上述绑定只起到报错作用，而无法阻止提交按钮的提交数据
+    因此需要在提交按钮绑定的监测函数上对校验做处理
+    准备一个响应式对象，将其绑定到表单上,比如deptFormRef
+    ```html
+    <el-form :model="dept" :rules = "rules" ref="deptFormRef"></el-form>
+    ```
+    当发生表单校验时,deptFormRef就会有值
+    然后在提交按钮的函数中做处理
+    ```js
+    const save = async()=>{
+      if(!deptFormRef.value) return;
+      deptFormRef.value.validate(async (valid)=>{
+        if(valid){
+          //原提交或报错操作
+        }
+        else{
+          ElMessage.error('表单校验不通过')
+        }
+      })
+    }
+    ```
+    没发生校验则什么都不处理,之前做的校验监听是鼠标失焦就会校验,所以一定会发生
+    validate函数,该对象的一个方法,需要传入一个函数,需要有参数
+    参数为真表示校验通过
+
+- 重启表单
+  当每次点击新增按钮时,过去的校验信息和部门名称应当清空
+  ```js
+  const addDept = ()=>{
+    dialogVisible.value = true;
+    formTitle.value = "新增部门"
+
+    if(deptFormRef.value){
+      deptFormRef.value.resetFileds();
+    }
+    dept.value.name="";
+  }
+  ```
+  这是点击按钮后执行的函数
+  新增了清空校验信息和部门名称功能
+### 修改部门
+- 需求
+  查询回显：根据id在输入框中显示部门名称
+  提交修改
+
+- 查询回显
+  **虽然表格中没有显示id，但是表格组件里每行其实有id属性，可以通过scrope.row.id获取**
+  在编辑按钮绑定一个函数,输入参数scrope.row.id
+  修改对话框名称
+  判断是否查询成功,成功则显示,不成功报错
+  每次点开都要清空约束报错信息
+  ```js
+  export const queryByIdApi = (id)=>request.get(`/depts/${id}`);
+
+  ```
+  ```js
+  const editDept=async (id)=>{
+    formTitle.value = "编辑部门"
+    dialogVisible.value = true;
+
+    if(deptFormRef.value){
+      deptFormRef.value.resetFields();
+    }
+    const result =  await queryByIdApi(id);
+    if(result.code){
+      dept.value.name=result.data.name;
+      dept.value.id = id;
+    }
+    else{
+      ElMessage.error(result.msg);
+    }
+  }
+  ```
+- 提交修改
+  直接复用新增部门的save函数
+  做一个判断,有id则是修改,没id则是提交,这样就好
+  提交成功后需要额外去掉id信息
+
+### 删除部门
+- 需求
+  根据id删除部门
+  需要弹出确认框
+- 实现
+  不再复用之前的对话框
+  使用ElementPlus的ElMessageBox组件自带的功能，弹出一个确认框
+  ```js
+  const deleteDept = (id)=>{
+    ElMessageBox.confirm(
+      '确认要删除该部门吗?',
+      '删除部门',
+      {
+        confirmButtonText: '确认',
+        cancelButtonText: '取消',
+        type: 'warning',
+      }
+    )
+    .then(async() => {
+      const result = await deleteByIdApi(id);
+      if(result.code){
+        ElMessage({
+          type: 'success',
+          message: '删除成功',
+        });
+        search();
+      }
+      else{
+        ElMessage({
+          type: 'info',
+          message: result.msg,
+        })
+      }
+    })
+    .catch(() => {
+      ElMessage({
+        type: 'info',
+        message: '已取消',
+      })
+    })
+  }
+  ```
+  该组件方法自带标题,提示信息,取消和确认按钮
+  then中处理确认操作
+
